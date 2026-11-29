@@ -74,6 +74,16 @@
 
 ---
 
+## 📥 Installation
+
+Download the latest release from the [GitHub Releases](https://github.com/zakariaho23/Waqt/releases) page:
+
+- **`Waqt-Setup-win-x64.exe` (Recommended)**: Standard Windows 10/11 installer with Start Menu shortcut, optional auto-startup, and clean uninstaller.
+- **`Waqt-Standalone-win-x64.zip`**: Portable self-contained `.exe` (no installation or .NET runtime required).
+- **`Waqt-Portable-win-x64.zip`**: Lightweight `.exe` for PCs with the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) already installed.
+
+---
+
 ## 🚀 Building & Running from Source
 
 ### Prerequisites

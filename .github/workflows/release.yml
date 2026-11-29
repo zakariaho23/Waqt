@@ -31,6 +31,17 @@ jobs:
         dotnet publish Waqt.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o ./publish-portable
         Compress-Archive -Path ./publish-portable/Waqt.exe -DestinationPath ./Waqt-Portable-win-x64.zip
 
+    - name: Build Windows Installer (Inno Setup)
+      shell: pwsh
+      run: |
+        $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+        if (-not (Test-Path $iscc)) {
+          choco install innosetup -y --no-progress
+        }
+        $ver = "${{ github.ref_name }}".TrimStart('v', 'V')
+        & $iscc "/DAppVersion=$ver" "/DPublishDir=..\publish-standalone" "/DOutputDir=..\dist" "installer\WaqtSetup.iss"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
       with:
@@ -39,5 +50,6 @@ jobs:
         prerelease: false
         generate_release_notes: true
         files: |
+          ./dist/Waqt-Setup-win-x64.exe
           ./Waqt-Standalone-win-x64.zip
           ./Waqt-Portable-win-x64.zip
