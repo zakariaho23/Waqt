@@ -112,8 +112,9 @@ public partial class MainWindow : Window
             _prayerEngine.OnPrayerTimeReached += OnPrayerTimeReached;
             _prayerEngine.OnPreReminderReached += OnPreReminderReached;
 
-            // Hook up audio playback state change
+            // Hook up audio playback state change & toast action buttons
             _notificationService.OnPlaybackStateChanged += OnAudioPlaybackStateChanged;
+            _notificationService.OnToastAction += OnToastActionActivated;
 
             // Attach global hotkey hook early (works even when started minimized in tray)
             _hotkeyService.Attach(this);
@@ -714,6 +715,21 @@ public partial class MainWindow : Window
         private void BtnStopAudio_Click(object sender, RoutedEventArgs e)
         {
             _notificationService.StopAudio();
+        }
+
+        private void OnToastActionActivated(string action)
+        {
+            if (action == "stopAthan")
+            {
+                _notificationService.StopAudio();
+            }
+            else if (action == "muteAthan")
+            {
+                _notificationService.StopAudio();
+                _settings.IsMuted = true;
+                _settings.Save();
+                UpdateMuteUI();
+            }
         }
 
         private void BtnShuffleVerse_Click(object sender, RoutedEventArgs e)
