@@ -70,6 +70,7 @@ public partial class MainWindow : Window
         private bool _isFilteringLocation = false;
 
         private bool _isPinned = false;
+        private bool _hasShownOnce = false;
         private AppTab _currentTab = AppTab.Today;
         private bool _isFileDialogOpen = false;
         private bool _isSyncing = false;
@@ -198,7 +199,16 @@ public partial class MainWindow : Window
         {
             PositionNearTaskbar();
 
-            Visibility = Visibility.Visible;
+            if (!_hasShownOnce)
+            {
+                _hasShownOnce = true;
+                Show();
+            }
+            else
+            {
+                Visibility = Visibility.Visible;
+            }
+
             Activate();
             Focus();
 
