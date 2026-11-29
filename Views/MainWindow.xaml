@@ -922,6 +922,20 @@
                                             <ComboBoxItem Tag="20" Content="20 minutes before" />
                                         </ComboBox>
 
+                                        <TextBlock Text="Muezzin / Athan Sound" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <ComboBox x:Name="cmbMuezzin" Height="30" Margin="0,0,0,3" SelectionChanged="CmbMuezzin_SelectionChanged">
+                                            <ComboBoxItem Tag="chime" Content="Built-in Harmonic Chime (Offline)" />
+                                            <ComboBoxItem Tag="makkah" Content="Makkah al-Mukarramah (Masjid al-Haram)" />
+                                            <ComboBoxItem Tag="madinah" Content="Madinah al-Munawwarah (Masjid an-Nabawi)" />
+                                            <ComboBoxItem Tag="aqsa" Content="Al-Aqsa / Levantine Style" />
+                                            <ComboBoxItem Tag="alafasy" Content="Mishary Rashid Alafasy" />
+                                            <ComboBoxItem Tag="fajr_makkah" Content="Fajr Athan (As-Salatu Khayrun Min an-Nawm)" />
+                                            <ComboBoxItem Tag="custom" Content="Custom Audio File (.mp3 / .wav)" />
+                                        </ComboBox>
+                                        <TextBlock x:Name="txtMuezzinStatus" Text="Ready offline ✓" FontSize="9.5" Foreground="#64748B" Margin="0,0,0,6" />
+
+                                        <CheckBox x:Name="chkUseFajrAthan" Style="{StaticResource FluentToggleSwitch}" Content="Use Fajr Athan automatically at Fajr time" IsChecked="True" Margin="0,0,0,6" />
+
                                         <TextBlock Text="Custom Athan Sound File (.mp3 / .wav)" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
                                         <Grid Margin="0,0,0,6">
                                             <Grid.ColumnDefinitions>

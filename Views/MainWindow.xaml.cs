@@ -47,6 +47,9 @@ public partial class MainWindow : Window
         private CheckBox? ChkGlobalHotkey => (CheckBox?)FindName("chkGlobalHotkey");
         private TextBox? TxtHotkeyBox => (TextBox?)FindName("txtHotkeyBox");
         private TextBlock? TxtHotkeyStatus => (TextBlock?)FindName("txtHotkeyStatus");
+        private ComboBox? CmbMuezzin => (ComboBox?)FindName("cmbMuezzin");
+        private TextBlock? TxtMuezzinStatus => (TextBlock?)FindName("txtMuezzinStatus");
+        private CheckBox? ChkUseFajrAthan => (CheckBox?)FindName("chkUseFajrAthan");
 
         // ───────────────────────── Fields ─────────────────────────
         private readonly AlAdhanService _alAdhanService = new();
@@ -56,6 +59,7 @@ public partial class MainWindow : Window
         private readonly UpdateService _updateService = new();
         private readonly MediaAndCallService _mediaAndCallService = new();
         private readonly GlobalHotkeyService _hotkeyService = new();
+        private readonly MuezzinService _muezzinService = new();
         private readonly AppSettings _settings;
 
         private ModifierKeys _pendingModifiers = ModifierKeys.Alt | ModifierKeys.Shift;
@@ -840,7 +844,8 @@ public partial class MainWindow : Window
                     {
                         await _mediaAndCallService.PauseActiveMediaAsync();
                     }
-                    _notificationService.PlayAthanAudio(_settings.CustomAthanFilePath, _settings.Volume);
+                    string? audioPath = await _muezzinService.EnsureAthanAudioPathAsync(_settings, prayer);
+                    _notificationService.PlayAthanAudio(audioPath, _settings.Volume);
                 }
 
                 UpdateTrayIcon();
@@ -1375,6 +1380,22 @@ public partial class MainWindow : Window
                 }
             }
 
+            // Muezzin & Fajr Athan
+            string effectiveMuezzin = MuezzinService.ResolveEffectiveId(_settings);
+            if (CmbMuezzin is { } muezzinCmb)
+            {
+                foreach (ComboBoxItem item in muezzinCmb.Items)
+                {
+                    if (string.Equals(item.Tag?.ToString(), effectiveMuezzin, StringComparison.OrdinalIgnoreCase))
+                    {
+                        muezzinCmb.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
+            if (ChkUseFajrAthan is { } fajrChk) fajrChk.IsChecked = _settings.UseFajrAthan;
+            UpdateMuezzinStatusLabel(effectiveMuezzin);
+
             // Audio path
             txtAudioPath.Text = string.IsNullOrEmpty(_settings.CustomAthanFilePath)
                 ? "Built-in Harmonic Chime"
@@ -1560,6 +1581,48 @@ public partial class MainWindow : Window
             }
         }
 
+        private void CmbMuezzin_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            string selectedId = GetSelectedMuezzinId();
+            UpdateMuezzinStatusLabel(selectedId);
+        }
+
+        private string GetSelectedMuezzinId()
+        {
+            if (CmbMuezzin?.SelectedItem is ComboBoxItem item && item.Tag is string id)
+            {
+                return id;
+            }
+            return MuezzinService.ChimeId;
+        }
+
+        private void UpdateMuezzinStatusLabel(string presetId)
+        {
+            if (TxtMuezzinStatus is not { } statusTxt) return;
+
+            if (presetId == MuezzinService.ChimeId)
+            {
+                statusTxt.Text = "Ready offline ✓";
+                statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+            }
+            else if (presetId == MuezzinService.CustomId)
+            {
+                bool hasFile = !string.IsNullOrEmpty(_settings.CustomAthanFilePath) && File.Exists(_settings.CustomAthanFilePath);
+                statusTxt.Text = hasFile ? "Custom file ready ✓" : "Select an .mp3 or .wav file below";
+                statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hasFile ? "#10B981" : "#F59E0B"));
+            }
+            else if (MuezzinService.IsCached(presetId))
+            {
+                statusTxt.Text = "Cached offline ✓";
+                statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+            }
+            else
+            {
+                statusTxt.Text = "Downloads & caches automatically on first play";
+                statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+            }
+        }
+
         private void BtnBrowseAudio_Click(object sender, RoutedEventArgs e)
         {
             _isFileDialogOpen = true;
@@ -1575,6 +1638,8 @@ public partial class MainWindow : Window
                 {
                     _settings.CustomAthanFilePath = dialog.FileName;
                     txtAudioPath.Text = Path.GetFileName(dialog.FileName);
+                    SelectMuezzinComboItem(MuezzinService.CustomId);
+                    UpdateMuezzinStatusLabel(MuezzinService.CustomId);
                 }
             }
             finally
@@ -1586,7 +1651,23 @@ public partial class MainWindow : Window
         private void BtnResetAudio_Click(object sender, RoutedEventArgs e)
         {
             _settings.CustomAthanFilePath = null;
+            _settings.SelectedMuezzin = MuezzinService.ChimeId;
             txtAudioPath.Text = "Built-in Harmonic Chime";
+            SelectMuezzinComboItem(MuezzinService.ChimeId);
+            UpdateMuezzinStatusLabel(MuezzinService.ChimeId);
+        }
+
+        private void SelectMuezzinComboItem(string presetId)
+        {
+            if (CmbMuezzin is not { } muezzinCmb) return;
+            foreach (ComboBoxItem item in muezzinCmb.Items)
+            {
+                if (string.Equals(item.Tag?.ToString(), presetId, StringComparison.OrdinalIgnoreCase))
+                {
+                    muezzinCmb.SelectedItem = item;
+                    break;
+                }
+            }
         }
 
         private void BtnTestAlert_Click(object sender, RoutedEventArgs e) => TriggerTestAlert();
@@ -1601,11 +1682,32 @@ public partial class MainWindow : Window
             }
             if (!inActiveCall)
             {
+                // Preview whichever Muezzin is currently selected in the Settings dropdown
+                string previewId = _currentTab == AppTab.Settings
+                    ? GetSelectedMuezzinId()
+                    : MuezzinService.ResolveEffectiveId(_settings);
+
+                if (TxtMuezzinStatus is { } statusTxt && previewId != MuezzinService.ChimeId && previewId != MuezzinService.CustomId && !MuezzinService.IsCached(previewId))
+                {
+                    statusTxt.Text = "Downloading Athan audio...";
+                    statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
+                }
+
+                var previewSettings = new AppSettings
+                {
+                    SelectedMuezzin = previewId,
+                    CustomAthanFilePath = _settings.CustomAthanFilePath,
+                    UseFajrAthan = false
+                };
+
+                string? audioPath = await _muezzinService.EnsureAthanAudioPathAsync(previewSettings);
+                UpdateMuezzinStatusLabel(previewId);
+
                 if (_settings.AutoPauseMediaOnAthan)
                 {
                     await _mediaAndCallService.PauseActiveMediaAsync();
                 }
-                _notificationService.PlayAthanAudio(_settings.CustomAthanFilePath, _settings.Volume);
+                _notificationService.PlayAthanAudio(audioPath, _settings.Volume);
             }
         }
 
@@ -1632,6 +1734,8 @@ public partial class MainWindow : Window
             _settings.AutoPauseMediaOnAthan = ChkAutoPauseMedia?.IsChecked is true;
             _settings.AutoResumeMediaAfterAthan = ChkAutoResumeMedia?.IsChecked is true;
             _settings.SilentDuringCalls = ChkSilentDuringCalls?.IsChecked is true;
+            _settings.SelectedMuezzin = GetSelectedMuezzinId();
+            _settings.UseFajrAthan = ChkUseFajrAthan?.IsChecked is true;
 
             if (cmbPreReminder.SelectedItem is ComboBoxItem reminderItem &&
                 int.TryParse(reminderItem.Tag?.ToString(), out int preMins))

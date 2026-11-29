@@ -50,6 +50,8 @@ namespace Waqt.Models
         public bool ToastNotificationsEnabled { get; set; } = true;
         public bool PlayAthanEnabled { get; set; } = true;
         public int PreReminderMinutes { get; set; } = 0;
+        public string SelectedMuezzin { get; set; } = string.Empty;
+        public bool UseFajrAthan { get; set; } = true;
         public string? CustomAthanFilePath { get; set; }
         public double Volume { get; set; } = 0.8;
         public bool AutoPauseMediaOnAthan { get; set; } = true;
