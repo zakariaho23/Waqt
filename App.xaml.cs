@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
@@ -24,14 +25,14 @@ namespace Waqt
             base.OnStartup(e);
 
             // --- Single-instance guard ---
-            _mutex = new Mutex(true, @"Global\Waqt_SingleInstance_Mutex", out bool createdNew);
+            _mutex = new Mutex(true, @"Local\Waqt_SingleInstance_Mutex", out bool createdNew);
 
             if (!createdNew)
             {
                 // Another instance is already running — signal it to show its flyout and exit.
                 try
                 {
-                    using var signal = EventWaitHandle.OpenExisting(@"Global\Waqt_ShowFlyout_Event");
+                    using var signal = EventWaitHandle.OpenExisting(@"Local\Waqt_ShowFlyout_Event");
                     signal.Set();
                 }
                 catch (WaitHandleCannotBeOpenedException)
@@ -44,7 +45,7 @@ namespace Waqt
             }
 
             // --- Create the EventWaitHandle that other instances will signal ---
-            _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Global\Waqt_ShowFlyout_Event");
+            _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Waqt_ShowFlyout_Event");
 
             // Background thread: waits for the signal and marshals ShowFlyout onto the UI thread.
             _signalListenerThread = new Thread(() =>
@@ -78,9 +79,16 @@ namespace Waqt
             AppDomain.CurrentDomain.UnhandledException += OnAppDomainUnhandledException;
             DispatcherUnhandledException += OnDispatcherUnhandledException;
 
-            // --- Create MainWindow (stays hidden — it lives in the system tray) ---
+            // --- Create MainWindow ---
             var mainWindow = new MainWindow();
             MainWindow = mainWindow;
+
+            // Show the flyout on first launch unless auto-started quietly on Windows boot (--startup)
+            bool isAutoStartup = e.Args.Any(a => a.Equals("--startup", StringComparison.OrdinalIgnoreCase));
+            if (!isAutoStartup)
+            {
+                mainWindow.ShowFlyout();
+            }
 
             // Kick off async initialization (data loading, engine start, etc.)
             _ = mainWindow.InitializeAsync();

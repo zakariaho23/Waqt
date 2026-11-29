@@ -6,6 +6,7 @@ namespace Waqt.Services
     public static class StartupService
     {
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        private const string StartupApprovedKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
         private const string AppName = "Waqt";
         private const string LegacyAppName = "PrayerTray";
 
@@ -18,7 +19,30 @@ namespace Waqt.Services
             }
 
             object? value = key.GetValue(AppName);
-            return value != null;
+            if (value == null)
+            {
+                return false;
+            }
+
+            // Also verify Windows Task Manager hasn't disabled the startup entry
+            try
+            {
+                using RegistryKey? approvedKey = Registry.CurrentUser.OpenSubKey(StartupApprovedKey, false);
+                if (approvedKey?.GetValue(AppName) is byte[] bytes && bytes.Length >= 1)
+                {
+                    // Byte 0: 0x02 or 0x06 = enabled; 0x03 = disabled
+                    if (bytes[0] == 0x03)
+                    {
+                        return false;
+                    }
+                }
+            }
+            catch
+            {
+                // Ignore if StartupApproved key doesn't exist
+            }
+
+            return true;
         }
 
         public static void SetStartupEnabled(bool enabled)
@@ -47,7 +71,20 @@ namespace Waqt.Services
                 string? exePath = Environment.ProcessPath;
                 if (!string.IsNullOrEmpty(exePath))
                 {
-                    key.SetValue(AppName, exePath);
+                    // Always quote path so spaces (e.g. "Program Files") never break Windows startup,
+                    // and pass --startup so it starts quietly in the tray on boot.
+                    key.SetValue(AppName, $"\"{exePath}\" --startup");
+                }
+
+                // Ensure Windows Task Manager StartupApproved state is Enabled (0x02)
+                try
+                {
+                    using RegistryKey? approvedKey = Registry.CurrentUser.CreateSubKey(StartupApprovedKey, true);
+                    approvedKey?.SetValue(AppName, new byte[] { 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, RegistryValueKind.Binary);
+                }
+                catch
+                {
+                    // Ignore StartupApproved errors
                 }
             }
             else

@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
@@ -14,7 +15,7 @@ namespace Waqt.Services
         public bool IsPlaying { get; private set; }
         public event Action<bool>? OnPlaybackStateChanged;
 
-        public void SendPrayerToast(PrayerType prayer, string time, string city)
+        public bool SendPrayerToast(PrayerType prayer, string time, string city)
         {
             try
             {
@@ -23,14 +24,16 @@ namespace Waqt.Services
                     .AddText($"🕌 {prayer} Prayer Time")
                     .AddText($"It's time for {prayer} ({time}) in {city}")
                     .Show();
+                return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Toast notifications may not be available in all environments
+                Debug.WriteLine($"[Notification] Prayer toast failed: {ex.Message}");
+                return false;
             }
         }
 
-        public void SendPreReminderToast(PrayerType prayer, int minutesBefore, string city)
+        public bool SendPreReminderToast(PrayerType prayer, int minutesBefore, string city)
         {
             try
             {
@@ -39,11 +42,19 @@ namespace Waqt.Services
                     .AddText($"🕌 {prayer} Prayer Reminder")
                     .AddText($"{prayer} in {minutesBefore} minutes in {city}")
                     .Show();
+                return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Toast notifications may not be available in all environments
+                Debug.WriteLine($"[Notification] Pre-reminder toast failed: {ex.Message}");
+                return false;
             }
+        }
+
+        public void PlayPreReminderChime(double volume)
+        {
+            // Play the gentle 2-second harmonic chime at slightly softer volume for pre-reminders
+            PlayAthanAudio(null, Math.Clamp(volume * 0.7, 0.1, 1.0));
         }
 
         public void PlayAthanAudio(string? customFilePath, double volume)

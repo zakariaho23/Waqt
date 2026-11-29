@@ -111,6 +111,12 @@ public partial class MainWindow : Window
                 _prayerEngine.SetPreReminderMinutes(_settings.PreReminderMinutes);
                 _prayerEngine.SetPrayerOffsets(_settings.PrayerOffsets);
 
+                // Keep Windows Startup registry entry synced with current executable path
+                if (_settings.LaunchOnStartup)
+                {
+                    StartupService.SetStartupEnabled(true);
+                }
+
                 // Initialize world locations database
                 await _locationDb.InitializeAsync();
                 _allCountries = [.. _locationDb.GetCountries()];
@@ -766,7 +772,11 @@ public partial class MainWindow : Window
 
                 if (_settings.ToastNotificationsEnabled)
                 {
-                    _notificationService.SendPrayerToast(prayer, timeStr, _settings.City);
+                    bool toastSent = _notificationService.SendPrayerToast(prayer, timeStr, _settings.City);
+                    if (!toastSent)
+                    {
+                        TrayIcon.ShowNotification($"{prayer} Prayer Time", $"It's time for {prayer} ({timeStr}) in {_settings.City}");
+                    }
                 }
 
                 if (_settings.PlayAthanEnabled && !_settings.IsMuted)
@@ -782,10 +792,21 @@ public partial class MainWindow : Window
         {
             Dispatcher.Invoke(() =>
             {
-                if (!_settings.ToastNotificationsEnabled) return;
                 if (!_settings.PrayerAlerts.TryGetValue(prayer, out bool alertEnabled) || !alertEnabled) return;
 
-                _notificationService.SendPreReminderToast(prayer, _settings.PreReminderMinutes, _settings.City);
+                if (_settings.ToastNotificationsEnabled)
+                {
+                    bool toastSent = _notificationService.SendPreReminderToast(prayer, _settings.PreReminderMinutes, _settings.City);
+                    if (!toastSent)
+                    {
+                        TrayIcon.ShowNotification($"{prayer} Prayer Reminder", $"{prayer} in {_settings.PreReminderMinutes} minutes in {_settings.City}");
+                    }
+                }
+
+                if (_settings.PlayAthanEnabled && !_settings.IsMuted)
+                {
+                    _notificationService.PlayPreReminderChime(_settings.Volume);
+                }
             });
         }
 
@@ -1214,7 +1235,10 @@ public partial class MainWindow : Window
 
         private void TriggerTestAlert()
         {
-            _notificationService.SendPrayerToast(PrayerType.Dhuhr, "12:24", _settings.City);
+            if (!_notificationService.SendPrayerToast(PrayerType.Dhuhr, "12:24", _settings.City))
+            {
+                TrayIcon.ShowNotification("Dhuhr Prayer Time", $"It's time for Dhuhr (12:24) in {_settings.City}");
+            }
             _notificationService.PlayAthanAudio(_settings.CustomAthanFilePath, _settings.Volume);
         }
 
