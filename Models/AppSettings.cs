@@ -29,6 +29,7 @@ namespace Waqt.Models
         public int AsrJuristic { get; set; } = 0;
 
         // ── Display & Formatting ─────────────────────────────────────────
+        public string Language { get; set; } = "en";
         public bool Use12HourFormat { get; set; } = false;
         public bool ShowFastingCard { get; set; } = false;
         public bool ShowDailyVerse { get; set; } = true;

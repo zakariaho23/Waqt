@@ -50,6 +50,7 @@ public partial class MainWindow : Window
         private ComboBox? CmbMuezzin => (ComboBox?)FindName("cmbMuezzin");
         private TextBlock? TxtMuezzinStatus => (TextBlock?)FindName("txtMuezzinStatus");
         private CheckBox? ChkUseFajrAthan => (CheckBox?)FindName("chkUseFajrAthan");
+        private ComboBox? CmbLanguage => (ComboBox?)FindName("cmbLanguage");
 
         // ───────────────────────── Fields ─────────────────────────
         private readonly AlAdhanService _alAdhanService = new();
@@ -92,6 +93,7 @@ public partial class MainWindow : Window
             InitializeComponent();
 
             _settings = AppSettings.Load();
+            LocalizationService.ApplyLanguage(_settings.Language, this);
 
             // Set up tooltip timer (ticking every 1s)
             _tooltipTimer = new DispatcherTimer
@@ -342,7 +344,7 @@ public partial class MainWindow : Window
                 // Next prayer hero countdown
                 if (_prayerEngine.NextPrayerType.HasValue && _prayerEngine.NextPrayerDateTime.HasValue)
                 {
-                    txtHeroPrayerName.Text = _prayerEngine.NextPrayerType.Value.ToString();
+                    txtHeroPrayerName.Text = LocalizationService.GetPrayerName(_prayerEngine.NextPrayerType.Value);
                     txtHeroPrayerTime.Text = FormatTime(TimeOnly.FromDateTime(_prayerEngine.NextPrayerDateTime.Value));
 
                     TimeSpan remaining = _prayerEngine.TimeUntilNext ?? TimeSpan.Zero;
@@ -501,7 +503,7 @@ public partial class MainWindow : Window
 
             txtQiblaDegrees.Text = $"{qibla.BearingDegrees:0.0}°";
             txtQiblaCardinal.Text = qibla.CardinalDirection;
-            txtQiblaDistance.Text = $"{qibla.DistanceKm:N0} km to Holy Kaaba, Makkah";
+            txtQiblaDistance.Text = LocalizationService.Format("Qibla_Distance", $"{qibla.DistanceKm:N0}");
             txtQiblaCoordinates.Text = $"{_settings.City}, {_settings.Country} ({lat:0.0000}° N, {lon:0.0000}° E)";
 
             ApplyCompassRotation(animate: true);
@@ -522,7 +524,7 @@ public partial class MainWindow : Window
                 if (BadgeQiblaAlignment is { } badge) badge.Visibility = Visibility.Visible;
                 if (TxtTurnGuidance is { } guidance)
                 {
-                    guidance.Text = "You are directly facing the Holy Kaaba! ✓";
+                    guidance.Text = LocalizationService.Get("Qibla_AlignedMsg");
                     guidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
                 }
             }
@@ -534,12 +536,12 @@ public partial class MainWindow : Window
                     guidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
                     if (relativeAngle <= 180.0)
                     {
-                        guidance.Text = $"Turn {relativeAngle:0}° to your right to face the Kaaba";
+                        guidance.Text = LocalizationService.Format("Qibla_TurnRight", $"{relativeAngle:0}");
                     }
                     else
                     {
                         double turnLeft = 360.0 - relativeAngle;
-                        guidance.Text = $"Turn {turnLeft:0}° to your left to face the Kaaba";
+                        guidance.Text = LocalizationService.Format("Qibla_TurnLeft", $"{turnLeft:0}");
                     }
                 }
             }
@@ -587,14 +589,14 @@ public partial class MainWindow : Window
         private static string GetHeadingCardinalText(double heading)
         {
             heading = ((heading % 360.0) + 360.0) % 360.0;
-            if (heading >= 337.5 || heading < 22.5) return "Facing North";
-            if (heading < 67.5) return "Facing NE";
-            if (heading < 112.5) return "Facing East";
-            if (heading < 157.5) return "Facing SE";
-            if (heading < 202.5) return "Facing South";
-            if (heading < 247.5) return "Facing SW";
-            if (heading < 292.5) return "Facing West";
-            return "Facing NW";
+            if (heading >= 337.5 || heading < 22.5) return LocalizationService.Get("Qibla_FaceN");
+            if (heading < 67.5) return LocalizationService.Get("Qibla_FaceNE");
+            if (heading < 112.5) return LocalizationService.Get("Qibla_FaceE");
+            if (heading < 157.5) return LocalizationService.Get("Qibla_FaceSE");
+            if (heading < 202.5) return LocalizationService.Get("Qibla_FaceS");
+            if (heading < 247.5) return LocalizationService.Get("Qibla_FaceSW");
+            if (heading < 292.5) return LocalizationService.Get("Qibla_FaceW");
+            return LocalizationService.Get("Qibla_FaceNW");
         }
 
         // ───────────────────────── Monthly Timetable Logic ─────────────────────────
@@ -603,7 +605,7 @@ public partial class MainWindow : Window
             if (_currentMonth == null || _currentMonth.Days == null) return;
 
             DateTime now = DateTime.Now;
-            txtMonthlyTitle.Text = $"{now:MMMM yyyy} Imsakiyah";
+            txtMonthlyTitle.Text = LocalizationService.Format("Monthly_TitleFmt", $"{now:MMMM yyyy}");
 
             var firstDay = _currentMonth.Days.FirstOrDefault();
             if (firstDay != null && !string.IsNullOrEmpty(firstDay.Hijri?.Month))
@@ -792,13 +794,13 @@ public partial class MainWindow : Window
             {
                 if (_prayerEngine.NextPrayerType.HasValue && _prayerEngine.NextPrayerDateTime.HasValue)
                 {
-                    string prayer = _prayerEngine.NextPrayerType.Value.ToString();
+                    string prayer = LocalizationService.GetPrayerName(_prayerEngine.NextPrayerType.Value);
                     TimeSpan rem = _prayerEngine.TimeUntilNext ?? TimeSpan.Zero;
                     string remStr = rem.ToString(@"hh\:mm\:ss");
                     string timeStr = FormatTime(TimeOnly.FromDateTime(_prayerEngine.NextPrayerDateTime.Value));
 
-                    TrayIcon.ToolTipText = $"Waqt • {prayer} in {remStr} ({timeStr}) | {_settings.City}, {_settings.Country}";
-                    trayMenuNextPrayer.Header = $"🕌 Next: {prayer} in {remStr} ({timeStr})";
+                    TrayIcon.ToolTipText = $"Waqt • {prayer} ({remStr} | {timeStr}) • {_settings.City}";
+                    trayMenuNextPrayer.Header = $"🕌 {LocalizationService.Get("Tray_NextPrefix")}: {prayer} ({remStr} • {timeStr})";
                 }
                 else
                 {
@@ -819,7 +821,7 @@ public partial class MainWindow : Window
                 ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EF4444"))
                 : new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
 
-            menuMuteToggle.Header = muted ? "Unmute Athan" : "Mute Athan";
+            menuMuteToggle.Header = LocalizationService.Get(muted ? "Tray_Unmute" : "Tray_Mute");
             sliderVolume.Value = _settings.Volume;
         }
 
@@ -828,7 +830,7 @@ public partial class MainWindow : Window
             dotSyncStatus.Fill = isOnline
                 ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"))
                 : new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
-            txtSyncStatus.Text = isOnline ? "Online" : "Cached";
+            txtSyncStatus.Text = LocalizationService.Get(isOnline ? "Dash_Online" : "Dash_Cached");
         }
 
         // ───────────────────────── Audio & Notification Handlers ─────────────────────────
@@ -1375,7 +1377,26 @@ public partial class MainWindow : Window
                 }
             }
 
-            // Display toggles
+            // Display toggles & Language
+            _isFilteringLocation = true;
+            try
+            {
+                if (CmbLanguage is { } langCmb)
+                {
+                    foreach (ComboBoxItem item in langCmb.Items)
+                    {
+                        if (string.Equals(item.Tag?.ToString(), _settings.Language, StringComparison.OrdinalIgnoreCase))
+                        {
+                            langCmb.SelectedItem = item;
+                            break;
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                _isFilteringLocation = false;
+            }
             chk12HourFormat.IsChecked = _settings.Use12HourFormat;
             chkShowDailyVerse.IsChecked = _settings.ShowDailyVerse;
 
@@ -1727,6 +1748,23 @@ public partial class MainWindow : Window
             }
         }
 
+        private void CmbLanguage_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_isFilteringLocation) return;
+            string langCode = GetSelectedLanguageCode();
+            LocalizationService.ApplyLanguage(langCode, this);
+            UpdateUI();
+        }
+
+        private string GetSelectedLanguageCode()
+        {
+            if (CmbLanguage?.SelectedItem is ComboBoxItem item && item.Tag is string code)
+            {
+                return code;
+            }
+            return "en";
+        }
+
         private async void BtnSaveSettings_Click(object sender, RoutedEventArgs e)
         {
             string city = (cmbCity.SelectedItem as string ?? cmbCity.Text).Trim();
@@ -1742,6 +1780,8 @@ public partial class MainWindow : Window
             _settings.Country = country;
             _settings.CalculationMethod = GetSelectedMethodId();
             _settings.AsrJuristic = GetSelectedSchoolId();
+            _settings.Language = GetSelectedLanguageCode();
+            LocalizationService.ApplyLanguage(_settings.Language, this);
             _settings.Use12HourFormat = chk12HourFormat.IsChecked is true;
             _settings.ShowFastingCard = false;
             _settings.ShowDailyVerse = chkShowDailyVerse.IsChecked is true;
