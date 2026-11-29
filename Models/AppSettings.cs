@@ -17,6 +17,7 @@ namespace Waqt.Models
         public string Country { get; set; } = "Turkey";
         public double? Latitude { get; set; } = 37.1674;
         public double? Longitude { get; set; } = 38.7955;
+        public bool TravelAutoDetectEnabled { get; set; } = true;
 
         /// <summary>
         /// Al-Adhan calculation method ID.  13 = Diyanet İşleri Başkanlığı (Turkey).

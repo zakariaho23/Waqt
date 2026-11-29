@@ -298,6 +298,32 @@
                                     </DockPanel>
                                 </Border>
 
+                                <!-- Travel Auto-Detection Banner -->
+                                <Border x:Name="bannerTravelDetected" Visibility="Collapsed" Margin="0,0,0,8"
+                                        Background="#132238" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="8" Padding="10,6">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Width="12" Height="12" Stretch="Uniform" Fill="#38BDF8" Margin="0,0,6,0"
+                                                  Data="M21,16V14L13,9V3.5A1.5,1.5 0 0,0 11.5,2A1.5,1.5 0 0,0 10,3.5V9L2,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L21,16Z" />
+                                            <TextBlock x:Name="txtTravelBannerText" Text="Moved to Istanbul, Turkey?" FontSize="11" FontWeight="SemiBold" Foreground="#38BDF8" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button x:Name="btnApplyTravel" Content="{DynamicResource Loc_Dash_TravelUpdate}" Click="BtnApplyTravel_Click"
+                                                    Background="#38BDF8" Foreground="#0B0F17" BorderThickness="0" Height="22" Padding="8,0" FontSize="10" FontWeight="Bold" Cursor="Hand" Margin="0,0,4,0">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Content="✕" Click="BtnDismissTravel_Click" ToolTip="Dismiss"
+                                                    Background="Transparent" Foreground="#94A3B8" BorderThickness="0" Width="20" Height="22" FontSize="10" Cursor="Hand" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+
                                 <!-- Hero Next-Prayer Countdown Card -->
                                 <Border Margin="0,0,0,8"
                                         BorderThickness="1"
@@ -863,13 +889,15 @@
                                             </StackPanel>
                                         </Grid>
 
-                                        <DockPanel Margin="0,4,0,0">
+                                        <DockPanel Margin="0,4,0,6">
                                             <Button x:Name="btnVerifyLocation" DockPanel.Dock="Left" Content="{DynamicResource Loc_Set_FetchVerify}" Click="BtnVerifyLocation_Click"
                                                     Background="#1A2232" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
                                                     Height="24" Padding="9,0" FontSize="10.5" FontWeight="SemiBold" Cursor="Hand" />
                                             <TextBlock x:Name="lblResolvedTimezone" DockPanel.Dock="Right" Text="Europe/Istanbul" 
                                                        FontSize="10" Foreground="#94A3B8" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                         </DockPanel>
+
+                                        <CheckBox x:Name="chkTravelAutoDetect" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_TravelAutoDetect}" IsChecked="True" />
                                     </StackPanel>
                                 </Border>
 

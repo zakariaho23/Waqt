@@ -51,6 +51,10 @@ public partial class MainWindow : Window
         private TextBlock? TxtMuezzinStatus => (TextBlock?)FindName("txtMuezzinStatus");
         private CheckBox? ChkUseFajrAthan => (CheckBox?)FindName("chkUseFajrAthan");
         private ComboBox? CmbLanguage => (ComboBox?)FindName("cmbLanguage");
+        private Border? BannerTravelDetected => (Border?)FindName("bannerTravelDetected");
+        private TextBlock? TxtTravelBannerText => (TextBlock?)FindName("txtTravelBannerText");
+        private Button? BtnApplyTravel => (Button?)FindName("btnApplyTravel");
+        private CheckBox? ChkTravelAutoDetect => (CheckBox?)FindName("chkTravelAutoDetect");
 
         // ───────────────────────── Fields ─────────────────────────
         private readonly AlAdhanService _alAdhanService = new();
@@ -62,6 +66,9 @@ public partial class MainWindow : Window
         private readonly GlobalHotkeyService _hotkeyService = new();
         private readonly MuezzinService _muezzinService = new();
         private readonly AppSettings _settings;
+
+        private (string Country, string City)? _detectedTravelLocation;
+        private string? _dismissedTravelCity;
 
         private ModifierKeys _pendingModifiers = ModifierKeys.Alt | ModifierKeys.Shift;
         private Key _pendingKey = Key.W;
@@ -192,8 +199,9 @@ public partial class MainWindow : Window
                 // Update online/cached indicator
                 UpdateSyncStatusBadge(_currentMonth != null);
 
-                // Silently check GitHub Releases for updates in the background
+                // Silently check GitHub Releases for updates & travel location in the background
                 _ = CheckForUpdatesSilentlyAsync();
+                _ = CheckForTravelLocationAsync();
             }
             catch (Exception ex)
             {
@@ -1168,6 +1176,98 @@ public partial class MainWindow : Window
             }
         }
 
+        // ───────────────────────── Travel Auto-Detection ─────────────────────────
+        private async Task CheckForTravelLocationAsync()
+        {
+            if (!_settings.TravelAutoDetectEnabled) return;
+
+            await Task.Delay(TimeSpan.FromSeconds(6));
+            (string Country, string City)? detected = await _locationDb.AutoDetectLocationAsync();
+            if (!detected.HasValue) return;
+
+            string normDetectedCity = NormalizeCityForCompare(detected.Value.City);
+            string normCurrentCity = NormalizeCityForCompare(_settings.City);
+
+            if (string.IsNullOrEmpty(normDetectedCity) ||
+                normDetectedCity == normCurrentCity ||
+                normDetectedCity == _dismissedTravelCity)
+            {
+                return;
+            }
+
+            _detectedTravelLocation = detected.Value;
+            Dispatcher.Invoke(() =>
+            {
+                if (TxtTravelBannerText is { } txt)
+                {
+                    txt.Text = LocalizationService.Format("Dash_TravelPrompt", detected.Value.City, detected.Value.Country);
+                }
+                if (BannerTravelDetected is { } banner)
+                {
+                    banner.Visibility = Visibility.Visible;
+                }
+            });
+        }
+
+        private async void BtnApplyTravel_Click(object sender, RoutedEventArgs e)
+        {
+            if (_detectedTravelLocation is not { } target) return;
+
+            if (BtnApplyTravel is { } btn) btn.IsEnabled = false;
+            try
+            {
+                _settings.City = target.City;
+                _settings.Country = target.Country;
+                _settings.Latitude = null;
+                _settings.Longitude = null;
+                _settings.Save();
+
+                await TriggerSyncAsync();
+                UpdateQiblaUI();
+                UpdateMonthlyTimetableUI();
+                SyncSettingsToUI();
+
+                if (BannerTravelDetected is { } banner)
+                {
+                    banner.Visibility = Visibility.Collapsed;
+                }
+            }
+            finally
+            {
+                if (BtnApplyTravel is { } btn2) btn2.IsEnabled = true;
+            }
+        }
+
+        private void BtnDismissTravel_Click(object sender, RoutedEventArgs e)
+        {
+            if (_detectedTravelLocation.HasValue)
+            {
+                _dismissedTravelCity = NormalizeCityForCompare(_detectedTravelLocation.Value.City);
+            }
+            if (BannerTravelDetected is { } banner)
+            {
+                banner.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private static string NormalizeCityForCompare(string? city)
+        {
+            if (string.IsNullOrWhiteSpace(city)) return string.Empty;
+            return city.Trim()
+                .ToLowerInvariant()
+                .Replace("ş", "s")
+                .Replace("ı", "i")
+                .Replace("ğ", "g")
+                .Replace("ü", "u")
+                .Replace("ö", "o")
+                .Replace("ç", "c")
+                .Replace("â", "a")
+                .Replace("î", "i")
+                .Replace("û", "u")
+                .Replace("-", "")
+                .Replace(" ", "");
+        }
+
         // ───────────────────────── Global Hotkey ─────────────────────────
         private void InitializeGlobalHotkey()
         {
@@ -1399,6 +1499,7 @@ public partial class MainWindow : Window
             }
             chk12HourFormat.IsChecked = _settings.Use12HourFormat;
             chkShowDailyVerse.IsChecked = _settings.ShowDailyVerse;
+            if (ChkTravelAutoDetect is { } travelChk) travelChk.IsChecked = _settings.TravelAutoDetectEnabled;
 
             // Notification toggles
             chkToastEnabled.IsChecked = _settings.ToastNotificationsEnabled;
@@ -1779,6 +1880,7 @@ public partial class MainWindow : Window
 
             _settings.City = city;
             _settings.Country = country;
+            _settings.TravelAutoDetectEnabled = ChkTravelAutoDetect?.IsChecked is true;
             _settings.CalculationMethod = GetSelectedMethodId();
             _settings.AsrJuristic = GetSelectedSchoolId();
             _settings.Language = GetSelectedLanguageCode();
