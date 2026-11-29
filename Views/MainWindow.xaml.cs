@@ -1620,6 +1620,7 @@ public partial class MainWindow : Window
 
         private void CmbMuezzin_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (!IsLoaded || _isFilteringLocation || _settings == null) return;
             string selectedId = GetSelectedMuezzinId();
             UpdateMuezzinStatusLabel(selectedId);
         }
@@ -1750,7 +1751,7 @@ public partial class MainWindow : Window
 
         private void CmbLanguage_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_isFilteringLocation) return;
+            if (!IsLoaded || _isFilteringLocation || _settings == null) return;
             string langCode = GetSelectedLanguageCode();
             LocalizationService.ApplyLanguage(langCode, this);
             UpdateUI();
