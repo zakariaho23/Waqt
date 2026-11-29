@@ -4,14 +4,14 @@ using System.Linq;
 using System.Windows.Threading;
 using Waqt.Models;
 
-namespace Waqt.Services
+namespace Waqt.Services;
+
+/// <summary>
+/// The core prayer timing engine. Ticks every 250ms, determines current/next prayer,
+/// calculates countdown and progress, and fires events for UI updates and notifications.
+/// </summary>
+public class PrayerEngineService
 {
-    /// <summary>
-    /// The core prayer timing engine. Ticks every 250ms, determines current/next prayer,
-    /// calculates countdown and progress, and fires events for UI updates and notifications.
-    /// </summary>
-    public class PrayerEngineService
-    {
         // ───────────────────────── Events ─────────────────────────
 
         /// <summary>Fires every tick (250ms) so the UI can refresh.</summary>
@@ -53,10 +53,10 @@ namespace Waqt.Services
         private MonthlySchedule? _nextMonth;
 
         /// <summary>Tracks fired prayer alerts as "yyyy-MM-dd_PrayerType" to avoid duplicates.</summary>
-        private readonly HashSet<string> _firedAlerts = new();
+        private readonly HashSet<string> _firedAlerts = [];
 
         /// <summary>Tracks fired pre-reminders as "yyyy-MM-dd_PrayerType_pre" to avoid duplicates.</summary>
-        private readonly HashSet<string> _firedReminders = new();
+        private readonly HashSet<string> _firedReminders = [];
 
         /// <summary>Pre-reminder lead time in minutes (read from settings on each tick).</summary>
         private int _preReminderMinutes;
@@ -66,14 +66,14 @@ namespace Waqt.Services
 
         // The ordered list of alertable prayer types (Sunrise excluded from alerts but included in timeline).
         private static readonly PrayerType[] AllPrayerTypesOrdered =
-        {
+        [
             PrayerType.Fajr,
             PrayerType.Sunrise,
             PrayerType.Dhuhr,
             PrayerType.Asr,
             PrayerType.Maghrib,
             PrayerType.Isha
-        };
+        ];
 
         // ───────────────────────── Constructor ─────────────────────────
 
@@ -440,7 +440,7 @@ namespace Waqt.Services
         /// </summary>
         private List<(PrayerType Type, DateTime Time)> BuildTimeline(DailySchedule day)
         {
-            var timeline = new List<(PrayerType Type, DateTime Time)>();
+            List<(PrayerType Type, DateTime Time)> timeline = [];
 
             foreach (PrayerType pt in AllPrayerTypesOrdered)
             {
@@ -474,5 +474,4 @@ namespace Waqt.Services
             _firedAlerts.RemoveWhere(key => !key.StartsWith(todayPrefix) && !key.StartsWith(tomorrowPrefix));
             _firedReminders.RemoveWhere(key => !key.StartsWith(todayPrefix) && !key.StartsWith(tomorrowPrefix));
         }
-    }
 }

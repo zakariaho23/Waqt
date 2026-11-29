@@ -100,14 +100,14 @@ public partial class MainWindow : Window
             {
                 Interval = TimeSpan.FromSeconds(1)
             };
-            _tooltipTimer.Tick += (s, e) => UpdateTooltip();
+            _tooltipTimer.Tick += (_, _) => UpdateTooltip();
 
             // Set up dynamic tray icon timer (ticking every 60s)
             _iconTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(60)
             };
-            _iconTimer.Tick += (s, e) => UpdateTrayIcon();
+            _iconTimer.Tick += (_, _) => UpdateTrayIcon();
 
             // Hook up engine events
             _prayerEngine.OnStateUpdated += OnEngineStateUpdated;
@@ -613,7 +613,7 @@ public partial class MainWindow : Window
                 txtMonthlyHijri.Text = $"{firstDay.Hijri.Month} {firstDay.Hijri.Year} AH";
             }
 
-            var rows = new List<MonthlyDayRow>();
+            List<MonthlyDayRow> rows = [];
             foreach (var d in _currentMonth.Days)
             {
                 var row = new MonthlyDayRow
@@ -674,7 +674,7 @@ public partial class MainWindow : Window
 
             txtCopyFeedback.Visibility = Visibility.Visible;
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.8) };
-            timer.Tick += (s, ev) =>
+            timer.Tick += (_, _) =>
             {
                 txtCopyFeedback.Visibility = Visibility.Collapsed;
                 timer.Stop();
@@ -1841,7 +1841,7 @@ public partial class MainWindow : Window
 
             lblSaveStatus.Visibility = Visibility.Visible;
             var statusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.8) };
-            statusTimer.Tick += (s, ev) =>
+            statusTimer.Tick += (_, _) =>
             {
                 lblSaveStatus.Visibility = Visibility.Collapsed;
                 statusTimer.Stop();
