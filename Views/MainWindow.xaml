@@ -908,7 +908,10 @@
                                     <StackPanel>
                                         <TextBlock Text="NOTIFICATIONS &amp; ATHAN AUDIO" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,6" />
                                         <CheckBox x:Name="chkToastEnabled" Style="{StaticResource FluentToggleSwitch}" Content="Windows 11 Toast Notifications" IsChecked="True" Margin="0,0,0,4" />
-                                        <CheckBox x:Name="chkAthanEnabled" Style="{StaticResource FluentToggleSwitch}" Content="Play Athan Audio at Prayer Time" IsChecked="True" Margin="0,0,0,8" />
+                                        <CheckBox x:Name="chkAthanEnabled" Style="{StaticResource FluentToggleSwitch}" Content="Play Athan Audio at Prayer Time" IsChecked="True" Margin="0,0,0,4" />
+                                        <CheckBox x:Name="chkAutoPauseMedia" Style="{StaticResource FluentToggleSwitch}" Content="Auto-pause media when Athan plays" IsChecked="True" Margin="0,0,0,4" />
+                                        <CheckBox x:Name="chkAutoResumeMedia" Style="{StaticResource FluentToggleSwitch}" Content="Resume media after Athan finishes" IsChecked="True" Margin="0,0,0,4" />
+                                        <CheckBox x:Name="chkSilentDuringCalls" Style="{StaticResource FluentToggleSwitch}" Content="Silent mode (toast only) during active calls" IsChecked="True" Margin="0,0,0,8" />
 
                                         <TextBlock Text="Pre-Prayer Reminder" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbPreReminder" Height="30" Margin="0,0,0,8">

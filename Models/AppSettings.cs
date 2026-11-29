@@ -52,6 +52,9 @@ namespace Waqt.Models
         public int PreReminderMinutes { get; set; } = 0;
         public string? CustomAthanFilePath { get; set; }
         public double Volume { get; set; } = 0.8;
+        public bool AutoPauseMediaOnAthan { get; set; } = true;
+        public bool AutoResumeMediaAfterAthan { get; set; } = true;
+        public bool SilentDuringCalls { get; set; } = true;
 
         // ── Behaviour ────────────────────────────────────────────────────
         public bool LaunchOnStartup { get; set; } = false;

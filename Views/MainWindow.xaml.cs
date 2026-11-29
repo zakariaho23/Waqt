@@ -40,6 +40,9 @@ public partial class MainWindow : Window
         private TextBlock? TxtAppVersion => (TextBlock?)FindName("txtAppVersion");
         private TextBlock? TxtUpdateStatus => (TextBlock?)FindName("txtUpdateStatus");
         private Button? BtnCheckUpdates => (Button?)FindName("btnCheckUpdates");
+        private CheckBox? ChkAutoPauseMedia => (CheckBox?)FindName("chkAutoPauseMedia");
+        private CheckBox? ChkAutoResumeMedia => (CheckBox?)FindName("chkAutoResumeMedia");
+        private CheckBox? ChkSilentDuringCalls => (CheckBox?)FindName("chkSilentDuringCalls");
 
         // ───────────────────────── Fields ─────────────────────────
         private readonly AlAdhanService _alAdhanService = new();
@@ -47,6 +50,7 @@ public partial class MainWindow : Window
         private readonly NotificationAndAudioService _notificationService = new();
         private readonly LocationDatabaseService _locationDb = new();
         private readonly UpdateService _updateService = new();
+        private readonly MediaAndCallService _mediaAndCallService = new();
         private readonly AppSettings _settings;
 
         private UpdateCheckResult? _availableUpdate;
@@ -664,7 +668,14 @@ public partial class MainWindow : Window
         // ───────────────────────── Audio Handlers ─────────────────────────
         private void OnAudioPlaybackStateChanged(bool isPlaying)
         {
-            Dispatcher.Invoke(() => bannerAudioPlaying.Visibility = isPlaying ? Visibility.Visible : Visibility.Collapsed);
+            Dispatcher.Invoke(() =>
+            {
+                bannerAudioPlaying.Visibility = isPlaying ? Visibility.Visible : Visibility.Collapsed;
+                if (!isPlaying && _settings.AutoResumeMediaAfterAthan)
+                {
+                    _ = _mediaAndCallService.ResumePausedMediaAsync();
+                }
+            });
         }
 
         private void BtnStopAudio_Click(object sender, RoutedEventArgs e)
@@ -774,7 +785,7 @@ public partial class MainWindow : Window
         // ───────────────────────── Audio & Notification Handlers ─────────────────────────
         private void OnPrayerTimeReached(PrayerType prayer)
         {
-            Dispatcher.Invoke(() =>
+            Dispatcher.Invoke(async () =>
             {
                 if (!_settings.PrayerAlerts.TryGetValue(prayer, out bool alertEnabled) || !alertEnabled)
                 {
@@ -782,18 +793,24 @@ public partial class MainWindow : Window
                 }
 
                 string timeStr = DateTime.Now.ToString("HH:mm");
+                bool inActiveCall = _settings.SilentDuringCalls && _mediaAndCallService.IsMicrophoneInUse();
 
                 if (_settings.ToastNotificationsEnabled)
                 {
-                    bool toastSent = _notificationService.SendPrayerToast(prayer, timeStr, _settings.City);
+                    string cityNote = inActiveCall ? $"{_settings.City} • Silent (call active)" : _settings.City;
+                    bool toastSent = _notificationService.SendPrayerToast(prayer, timeStr, cityNote);
                     if (!toastSent)
                     {
-                        TrayIcon.ShowNotification($"{prayer} Prayer Time", $"It's time for {prayer} ({timeStr}) in {_settings.City}");
+                        TrayIcon.ShowNotification($"{prayer} Prayer Time", $"It's time for {prayer} ({timeStr}) in {cityNote}");
                     }
                 }
 
-                if (_settings.PlayAthanEnabled && !_settings.IsMuted)
+                if (_settings.PlayAthanEnabled && !_settings.IsMuted && !inActiveCall)
                 {
+                    if (_settings.AutoPauseMediaOnAthan)
+                    {
+                        await _mediaAndCallService.PauseActiveMediaAsync();
+                    }
                     _notificationService.PlayAthanAudio(_settings.CustomAthanFilePath, _settings.Volume);
                 }
 
@@ -807,6 +824,8 @@ public partial class MainWindow : Window
             {
                 if (!_settings.PrayerAlerts.TryGetValue(prayer, out bool alertEnabled) || !alertEnabled) return;
 
+                bool inActiveCall = _settings.SilentDuringCalls && _mediaAndCallService.IsMicrophoneInUse();
+
                 if (_settings.ToastNotificationsEnabled)
                 {
                     bool toastSent = _notificationService.SendPreReminderToast(prayer, _settings.PreReminderMinutes, _settings.City);
@@ -816,7 +835,7 @@ public partial class MainWindow : Window
                     }
                 }
 
-                if (_settings.PlayAthanEnabled && !_settings.IsMuted)
+                if (_settings.PlayAthanEnabled && !_settings.IsMuted && !inActiveCall)
                 {
                     _notificationService.PlayPreReminderChime(_settings.Volume);
                 }
@@ -1184,6 +1203,9 @@ public partial class MainWindow : Window
             // Notification toggles
             chkToastEnabled.IsChecked = _settings.ToastNotificationsEnabled;
             chkAthanEnabled.IsChecked = _settings.PlayAthanEnabled;
+            if (ChkAutoPauseMedia is { } pauseChk) pauseChk.IsChecked = _settings.AutoPauseMediaOnAthan;
+            if (ChkAutoResumeMedia is { } resumeChk) resumeChk.IsChecked = _settings.AutoResumeMediaAfterAthan;
+            if (ChkSilentDuringCalls is { } callChk) callChk.IsChecked = _settings.SilentDuringCalls;
 
             // Pre-reminder
             foreach (ComboBoxItem item in cmbPreReminder.Items)
@@ -1404,13 +1426,22 @@ public partial class MainWindow : Window
 
         private void BtnTestAlert_Click(object sender, RoutedEventArgs e) => TriggerTestAlert();
 
-        private void TriggerTestAlert()
+        private async void TriggerTestAlert()
         {
-            if (!_notificationService.SendPrayerToast(PrayerType.Dhuhr, "12:24", _settings.City))
+            bool inActiveCall = _settings.SilentDuringCalls && _mediaAndCallService.IsMicrophoneInUse();
+            string cityNote = inActiveCall ? $"{_settings.City} • Silent (call active)" : _settings.City;
+            if (!_notificationService.SendPrayerToast(PrayerType.Dhuhr, "12:24", cityNote))
             {
-                TrayIcon.ShowNotification("Dhuhr Prayer Time", $"It's time for Dhuhr (12:24) in {_settings.City}");
+                TrayIcon.ShowNotification("Dhuhr Prayer Time", $"It's time for Dhuhr (12:24) in {cityNote}");
             }
-            _notificationService.PlayAthanAudio(_settings.CustomAthanFilePath, _settings.Volume);
+            if (!inActiveCall)
+            {
+                if (_settings.AutoPauseMediaOnAthan)
+                {
+                    await _mediaAndCallService.PauseActiveMediaAsync();
+                }
+                _notificationService.PlayAthanAudio(_settings.CustomAthanFilePath, _settings.Volume);
+            }
         }
 
         private async void BtnSaveSettings_Click(object sender, RoutedEventArgs e)
@@ -1433,6 +1464,9 @@ public partial class MainWindow : Window
             _settings.ShowDailyVerse = chkShowDailyVerse.IsChecked is true;
             _settings.ToastNotificationsEnabled = chkToastEnabled.IsChecked is true;
             _settings.PlayAthanEnabled = chkAthanEnabled.IsChecked is true;
+            _settings.AutoPauseMediaOnAthan = ChkAutoPauseMedia?.IsChecked is true;
+            _settings.AutoResumeMediaAfterAthan = ChkAutoResumeMedia?.IsChecked is true;
+            _settings.SilentDuringCalls = ChkSilentDuringCalls?.IsChecked is true;
 
             if (cmbPreReminder.SelectedItem is ComboBoxItem reminderItem &&
                 int.TryParse(reminderItem.Tag?.ToString(), out int preMins))
