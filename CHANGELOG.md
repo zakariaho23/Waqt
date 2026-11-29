@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to **Waqt** are documented in this file.
+
+---
+
+## [1.1.0] — 2026-11-29
+
+### ✨ New Features
+- **Windows Installer (`Waqt-Setup-win-x64.exe`)**: Added an Inno Setup 6 installer script (`installer/WaqtSetup.iss`) with per-user install (no admin UAC required), Start Menu shortcut (`AppUserModelID`), optional desktop shortcut, optional Windows auto-startup, and clean Apps & Features uninstaller. Updated GitHub Actions CI to automatically build and attach the installer to every release.
+- **In-App Auto-Updater (`UpdateService`)**: Checks GitHub Releases silently on startup and manually from **Settings → System Integration**. Shows a live update banner with download percentage, matches Standalone vs. Portable `.zip` builds automatically, swaps `Waqt.exe` cleanly, and restarts.
+- **Multi-Language + RTL Support (`LocalizationService`)**: Live switching between **English**, **Arabic (العربية — full Right-to-Left layout)**, and **Turkish (Türkçe)** without restarting, while keeping the Qibla compass dial and numeric countdowns properly oriented.
+- **Built-In Muezzin Selector (`MuezzinService`)**: Choose from **Built-in Harmonic Chime**, **Makkah al-Mukarramah**, **Madinah al-Munawwarah**, **Al-Aqsa / Levantine Style**, **Mishary Rashid Alafasy**, **Fajr Athan**, or a **Custom Audio File**. Recitations download and cache locally in `%LocalAppData%\Waqt\athans` for offline use, with an automatic **Fajr Athan** toggle.
+- **Gentle Fade-In Athan & Notification Controls**: Athan audio smoothly fades in from `10%` to your target volume over 5 seconds. Windows toast notifications now include **Stop Athan** and **Mute** action buttons directly on the banner.
+- **Media Auto-Pause & Active Call Awareness (`MediaAndCallService`)**: Automatically pauses playing media (Spotify, browsers, YouTube, etc.) when Athan begins and resumes it once Athan ends or is stopped. Detects active microphone/call sessions (Zoom, Teams, Discord, Meet) and switches to toast-only silent mode during calls.
+- **Customizable Global Hotkey (`GlobalHotkeyService`)**: Toggle Waqt open or closed from anywhere in Windows using **`Alt + Shift + W`** (customizable in Settings with live conflict detection if a shortcut is already taken by another app).
+- **Travel Auto-Detection**: Silently detects city changes on startup and displays a non-intrusive banner (*"Moved to \<City\>, \<Country\>?"*) with one-click **Switch City** or **Dismiss**.
+
+### 🐛 Bug Fixes & Improvements
+- **ComboBox Dropdown Layout**: Fixed `ComboBox` `ControlTemplate` in `Resources/Theme.xaml` so the dropdown toggle spans full width and selected text is clipped cleanly away from the chevron arrow.
+- **First-Launch Window Activation**: Fixed `InvalidOperationException` (`Cannot call DragMove or Activate before a Window is shown`) by calling `Show()` on the first `ShowFlyout()`.
+- **Startup Initialization Guard**: Guarded `CmbLanguage_SelectionChanged` and `CmbMuezzin_SelectionChanged` against firing during `InitializeComponent()` before settings are loaded.
+- **Code Quality**: Resolved Roslynator and `.NET` analyzer diagnostics (`IDE0161`, `IDE0028`, `IDE0300`, `RCS1163`) across `MainWindow.xaml.cs` and `PrayerEngineService.cs`.
+
+---
+
+## [1.0.1] — 2026-11-29
+
+### 🐛 Bug Fixes
+- **Pre-Prayer Reminder**: Added `TrayIcon.ShowNotification` fallback when UWP `ToastContentBuilder` fails on unpackaged `.exe` builds, plus a gentle 2-second harmonic chime on pre-reminders.
+- **Windows Auto-Startup**: Properly quoted the executable path in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` with `--startup`, ensured Task Manager's `StartupApproved\Run` state is enabled, and synced the path on launch.
+- **First-Click Launch**: Opening `Waqt.exe` manually now opens the flyout immediately on the first launch, while `--startup` launches quietly in the system tray.
+
+---
+
+## [1.0.0] — 2026-11-20
+
+### 🎉 Initial Release
+- Windows 11 Fluent 2 system tray prayer times utility with live countdown hero card, 6 daily prayer rows, interactive Qibla compass, 30-day Monthly Imsakiyah timetable with clipboard export, Daily Quran Ayah card, custom Athan audio, and local mosque minute calibration.
