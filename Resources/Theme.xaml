@@ -677,23 +677,35 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBox">
-                    <Grid x:Name="MainGrid" SnapsToDevicePixels="True">
+                    <Grid x:Name="MainGrid" SnapsToDevicePixels="True" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="28" />
+                        </Grid.ColumnDefinitions>
+
                         <!-- The toggle button spans the full control -->
                         <ToggleButton x:Name="ToggleButton"
+                                      Grid.ColumnSpan="2"
+                                      Style="{x:Null}"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Stretch"
                                       Template="{StaticResource ComboBoxToggleButtonTemplate}"
                                       Focusable="False"
                                       ClickMode="Press"
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
 
-                        <!-- Selected item display -->
-                        <ContentPresenter x:Name="ContentSite"
-                                          IsHitTestVisible="False"
-                                          Content="{TemplateBinding SelectionBoxItem}"
-                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                          ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
-                                          Margin="12,4,30,4"
-                                          VerticalAlignment="Center"
-                                          HorizontalAlignment="Left" />
+                        <!-- Selected item display (clipped to column 0 so it never touches the arrow) -->
+                        <Border Grid.Column="0" ClipToBounds="True" IsHitTestVisible="False" Margin="10,2,4,2">
+                            <ContentPresenter x:Name="ContentSite"
+                                              IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left" />
+                        </Border>
 
                         <!-- Editable TextBox (only shown in editable mode) -->
                         <TextBox x:Name="PART_EditableTextBox"
