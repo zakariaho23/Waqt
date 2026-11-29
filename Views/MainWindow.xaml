@@ -272,6 +272,32 @@
                                     </DockPanel>
                                 </Border>
 
+                                <!-- In-App Update Available Banner -->
+                                <Border x:Name="bannerUpdateAvailable" Visibility="Collapsed" Margin="0,0,0,8"
+                                        Background="#0E2D27" BorderBrush="#10B981" BorderThickness="1" CornerRadius="8" Padding="10,6">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Path Width="13" Height="13" Stretch="Uniform" Fill="#10B981" Margin="0,0,6,0"
+                                                  Data="M13,5V11H14.17L12,13.17L9.83,11H11V5H13M15,3H9V9H5L12,16L19,9H15V3M19,18H5V20H19V18Z" />
+                                            <TextBlock x:Name="txtUpdateBannerText" Text="Update v1.0.2 available" FontSize="11" FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button x:Name="btnUpdateNow" Content="Update" Click="BtnUpdateNow_Click"
+                                                    Background="#10B981" Foreground="#0B0F17" BorderThickness="0" Height="22" Padding="9,0" FontSize="10" FontWeight="Bold" Cursor="Hand" Margin="0,0,4,0">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button x:Name="btnDismissUpdate" Content="✕" Click="BtnDismissUpdate_Click" ToolTip="Dismiss"
+                                                    Background="Transparent" Foreground="#94A3B8" BorderThickness="0" Width="20" Height="22" FontSize="10" Cursor="Hand" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+
                                 <!-- Hero Next-Prayer Countdown Card -->
                                 <Border Margin="0,0,0,8"
                                         BorderThickness="1"
@@ -964,7 +990,18 @@
                                 <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,6">
                                     <StackPanel>
                                         <TextBlock Text="SYSTEM INTEGRATION" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,6" />
-                                        <CheckBox x:Name="chkLaunchStartup" Style="{StaticResource FluentToggleSwitch}" Content="Launch Waqt automatically when Windows starts" IsChecked="False" Margin="0,0,0,6" />
+                                        <CheckBox x:Name="chkLaunchStartup" Style="{StaticResource FluentToggleSwitch}" Content="Launch Waqt automatically when Windows starts" IsChecked="False" Margin="0,0,0,8" />
+
+                                        <!-- App Version & Check for Updates -->
+                                        <DockPanel Margin="0,0,0,6">
+                                            <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                                                <TextBlock x:Name="txtAppVersion" Text="Version 1.0.1" FontSize="11" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                                                <TextBlock x:Name="txtUpdateStatus" Text="Check GitHub for new releases" FontSize="9.5" Foreground="#64748B" />
+                                            </StackPanel>
+                                            <Button x:Name="btnCheckUpdates" DockPanel.Dock="Right" Content="Check for Updates" Click="BtnCheckUpdates_Click"
+                                                    Background="#1A2232" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
+                                                    Height="26" Padding="10,0" FontSize="10.5" FontWeight="SemiBold" Cursor="Hand" HorizontalAlignment="Right" />
+                                        </DockPanel>
 
                                         <!-- Attribution Line -->
                                         <Button Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnAttribution_Click" HorizontalAlignment="Center" Margin="0,4,0,0">

@@ -34,13 +34,23 @@ public partial class MainWindow : Window
         private TextBlock? TxtTurnGuidance => (TextBlock?)FindName("txtTurnGuidance");
         private TextBlock? TxtCurrentHeading => (TextBlock?)FindName("txtCurrentHeading");
         private TextBlock? TxtVerseCopyFeedback => (TextBlock?)FindName("txtVerseCopyFeedback");
+        private Border? BannerUpdateAvailable => (Border?)FindName("bannerUpdateAvailable");
+        private TextBlock? TxtUpdateBannerText => (TextBlock?)FindName("txtUpdateBannerText");
+        private Button? BtnUpdateNow => (Button?)FindName("btnUpdateNow");
+        private TextBlock? TxtAppVersion => (TextBlock?)FindName("txtAppVersion");
+        private TextBlock? TxtUpdateStatus => (TextBlock?)FindName("txtUpdateStatus");
+        private Button? BtnCheckUpdates => (Button?)FindName("btnCheckUpdates");
 
         // ───────────────────────── Fields ─────────────────────────
         private readonly AlAdhanService _alAdhanService = new();
         private readonly PrayerEngineService _prayerEngine = new();
         private readonly NotificationAndAudioService _notificationService = new();
         private readonly LocationDatabaseService _locationDb = new();
+        private readonly UpdateService _updateService = new();
         private readonly AppSettings _settings;
+
+        private UpdateCheckResult? _availableUpdate;
+        private bool _isUpdating = false;
 
         private List<string> _allCountries = [];
         private List<string> _currentCountryCities = [];
@@ -150,6 +160,9 @@ public partial class MainWindow : Window
 
                 // Update online/cached indicator
                 UpdateSyncStatusBadge(_currentMonth != null);
+
+                // Silently check GitHub Releases for updates in the background
+                _ = CheckForUpdatesSilentlyAsync();
             }
             catch (Exception ex)
             {
@@ -930,6 +943,160 @@ public partial class MainWindow : Window
             }
         }
 
+        // ───────────────────────── In-App Auto-Updater ─────────────────────────
+        private async Task CheckForUpdatesSilentlyAsync()
+        {
+            await Task.Delay(TimeSpan.FromSeconds(4));
+            UpdateCheckResult result = await _updateService.CheckForUpdatesAsync();
+            if (result.IsUpdateAvailable)
+            {
+                Dispatcher.Invoke(() => ApplyUpdateCheckResult(result));
+            }
+        }
+
+        private async void BtnCheckUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            if (BtnCheckUpdates is { } checkBtn) checkBtn.IsEnabled = false;
+            if (TxtUpdateStatus is { } statusTxt)
+            {
+                statusTxt.Text = "Checking GitHub Releases...";
+                statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+            }
+
+            try
+            {
+                UpdateCheckResult result = await _updateService.CheckForUpdatesAsync();
+                ApplyUpdateCheckResult(result);
+            }
+            finally
+            {
+                if (BtnCheckUpdates is { } checkBtn2) checkBtn2.IsEnabled = true;
+            }
+        }
+
+        private void ApplyUpdateCheckResult(UpdateCheckResult result)
+        {
+            if (!string.IsNullOrEmpty(result.ErrorMessage))
+            {
+                if (TxtUpdateStatus is { } errTxt)
+                {
+                    errTxt.Text = result.ErrorMessage;
+                    errTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
+                }
+                return;
+            }
+
+            if (result.IsUpdateAvailable)
+            {
+                _availableUpdate = result;
+                if (TxtUpdateBannerText is { } bannerTxt)
+                {
+                    bannerTxt.Text = $"Update v{result.LatestVersion} available";
+                }
+                if (BannerUpdateAvailable is { } banner)
+                {
+                    banner.Visibility = Visibility.Visible;
+                }
+                if (TxtUpdateStatus is { } statusTxt)
+                {
+                    statusTxt.Text = $"v{result.LatestVersion} available — see Today tab to update";
+                    statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+                }
+            }
+            else
+            {
+                if (TxtUpdateStatus is { } statusTxt)
+                {
+                    statusTxt.Text = $"Up to date (v{result.CurrentVersion}) ✓";
+                    statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+                }
+            }
+        }
+
+        private async void BtnUpdateNow_Click(object sender, RoutedEventArgs e)
+        {
+            if (_isUpdating || _availableUpdate == null) return;
+
+            if (!UpdateService.CanSelfUpdate() || string.IsNullOrWhiteSpace(_availableUpdate.DownloadUrl))
+            {
+                // Running via dotnet run / dev environment or no zip asset found: open release page
+                try
+                {
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = string.IsNullOrWhiteSpace(_availableUpdate.ReleaseUrl)
+                            ? "https://github.com/zakariaho23/Waqt/releases"
+                            : _availableUpdate.ReleaseUrl,
+                        UseShellExecute = true
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"[MainWindow] Could not open release URL: {ex.Message}");
+                }
+                return;
+            }
+
+            _isUpdating = true;
+            if (BtnUpdateNow is { } updateBtn) updateBtn.IsEnabled = false;
+
+            try
+            {
+                var progress = new Progress<double>(pct =>
+                {
+                    if (TxtUpdateBannerText is { } bannerTxt)
+                    {
+                        bannerTxt.Text = $"Downloading v{_availableUpdate.LatestVersion}... {pct:0}%";
+                    }
+                });
+
+                if (TxtUpdateBannerText is { } startTxt)
+                {
+                    startTxt.Text = $"Downloading v{_availableUpdate.LatestVersion}...";
+                }
+
+                bool launched = await _updateService.DownloadAndApplyUpdateAsync(_availableUpdate, progress);
+                if (launched)
+                {
+                    if (TxtUpdateBannerText is { } restartTxt)
+                    {
+                        restartTxt.Text = "Installing update & restarting...";
+                    }
+                    _notificationService.StopAudio();
+                    System.Windows.Application.Current.Shutdown();
+                }
+                else
+                {
+                    if (TxtUpdateBannerText is { } failTxt)
+                    {
+                        failTxt.Text = "Update failed — try downloading from GitHub";
+                    }
+                    if (BtnUpdateNow is { } btn) btn.IsEnabled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[MainWindow] Update error: {ex.Message}");
+                if (TxtUpdateBannerText is { } errTxt)
+                {
+                    errTxt.Text = "Update download failed";
+                }
+                if (BtnUpdateNow is { } btn) btn.IsEnabled = true;
+            }
+            finally
+            {
+                _isUpdating = false;
+            }
+        }
+
+        private void BtnDismissUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            if (BannerUpdateAvailable is { } banner)
+            {
+                banner.Visibility = Visibility.Collapsed;
+            }
+        }
+
         private void BtnAttribution_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -1040,8 +1207,12 @@ public partial class MainWindow : Window
             SetSliderOffset(sliderOffsetMaghrib, txtOffsetMaghrib, PrayerType.Maghrib);
             SetSliderOffset(sliderOffsetIsha, txtOffsetIsha, PrayerType.Isha);
 
-            // Startup
+            // Startup & Version
             chkLaunchStartup.IsChecked = StartupService.IsStartupEnabled();
+            if (TxtAppVersion is { } verTxt)
+            {
+                verTxt.Text = $"Version {UpdateService.GetCurrentVersionString()}";
+            }
         }
 
         private void SetSliderOffset(Slider slider, TextBlock text, PrayerType type)
