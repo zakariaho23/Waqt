@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
@@ -43,6 +44,9 @@ public partial class MainWindow : Window
         private CheckBox? ChkAutoPauseMedia => (CheckBox?)FindName("chkAutoPauseMedia");
         private CheckBox? ChkAutoResumeMedia => (CheckBox?)FindName("chkAutoResumeMedia");
         private CheckBox? ChkSilentDuringCalls => (CheckBox?)FindName("chkSilentDuringCalls");
+        private CheckBox? ChkGlobalHotkey => (CheckBox?)FindName("chkGlobalHotkey");
+        private TextBox? TxtHotkeyBox => (TextBox?)FindName("txtHotkeyBox");
+        private TextBlock? TxtHotkeyStatus => (TextBlock?)FindName("txtHotkeyStatus");
 
         // ───────────────────────── Fields ─────────────────────────
         private readonly AlAdhanService _alAdhanService = new();
@@ -51,7 +55,11 @@ public partial class MainWindow : Window
         private readonly LocationDatabaseService _locationDb = new();
         private readonly UpdateService _updateService = new();
         private readonly MediaAndCallService _mediaAndCallService = new();
+        private readonly GlobalHotkeyService _hotkeyService = new();
         private readonly AppSettings _settings;
+
+        private ModifierKeys _pendingModifiers = ModifierKeys.Alt | ModifierKeys.Shift;
+        private Key _pendingKey = Key.W;
 
         private UpdateCheckResult? _availableUpdate;
         private bool _isUpdating = false;
@@ -101,6 +109,17 @@ public partial class MainWindow : Window
 
             // Hook up audio playback state change
             _notificationService.OnPlaybackStateChanged += OnAudioPlaybackStateChanged;
+
+            // Attach global hotkey hook early (works even when started minimized in tray)
+            _hotkeyService.Attach(this);
+            _hotkeyService.OnHotkeyPressed += OnGlobalHotkeyPressed;
+            InitializeGlobalHotkey();
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _hotkeyService.Dispose();
+            base.OnClosed(e);
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -1116,6 +1135,135 @@ public partial class MainWindow : Window
             }
         }
 
+        // ───────────────────────── Global Hotkey ─────────────────────────
+        private void InitializeGlobalHotkey()
+        {
+            _pendingModifiers = GlobalHotkeyService.ParseModifiers(_settings.HotkeyModifiers);
+            _pendingKey = GlobalHotkeyService.ParseKey(_settings.HotkeyKey);
+
+            if (!_settings.GlobalHotkeyEnabled)
+            {
+                UpdateHotkeyStatus("Global shortcut disabled", "#64748B");
+                return;
+            }
+
+            (bool success, string? error) = _hotkeyService.Register(_pendingModifiers, _pendingKey);
+            if (success)
+            {
+                UpdateHotkeyStatus($"✓ Active: {GlobalHotkeyService.FormatHotkey(_pendingModifiers, _pendingKey)}", "#10B981");
+            }
+            else
+            {
+                UpdateHotkeyStatus($"⚠ {error}", "#EF4444");
+            }
+        }
+
+        private void OnGlobalHotkeyPressed()
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                HideFlyout();
+            }
+            else
+            {
+                ShowFlyout();
+            }
+        }
+
+        private void TxtHotkeyBox_GotFocus(object sender, RoutedEventArgs e)
+        {
+            if (TxtHotkeyBox is { } box)
+            {
+                box.Text = "Press key combination...";
+            }
+        }
+
+        private void TxtHotkeyBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (TxtHotkeyBox is { } box)
+            {
+                box.Text = GlobalHotkeyService.FormatHotkey(_pendingModifiers, _pendingKey);
+            }
+        }
+
+        private void TxtHotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            e.Handled = true;
+
+            Key key = e.Key == Key.System ? e.SystemKey : e.Key;
+            if (GlobalHotkeyService.IsModifierOnlyKey(key))
+            {
+                return;
+            }
+
+            ModifierKeys mods = Keyboard.Modifiers;
+
+            if (key == Key.Escape && mods == ModifierKeys.None)
+            {
+                Keyboard.ClearFocus();
+                return;
+            }
+
+            if (mods == ModifierKeys.None)
+            {
+                UpdateHotkeyStatus("⚠ Include Ctrl, Alt, or Shift (e.g. Alt + Shift + W).", "#F59E0B");
+                return;
+            }
+
+            // Immediately test registration to detect if Windows or another app already took this shortcut
+            (bool ok, string? err) = _hotkeyService.Register(mods, key);
+            if (ok)
+            {
+                _pendingModifiers = mods;
+                _pendingKey = key;
+                if (TxtHotkeyBox is { } box)
+                {
+                    box.Text = GlobalHotkeyService.FormatHotkey(mods, key);
+                }
+                UpdateHotkeyStatus($"✓ Active: {GlobalHotkeyService.FormatHotkey(mods, key)}", "#10B981");
+                Keyboard.ClearFocus();
+            }
+            else
+            {
+                if (TxtHotkeyBox is { } box)
+                {
+                    box.Text = GlobalHotkeyService.FormatHotkey(_pendingModifiers, _pendingKey);
+                }
+                UpdateHotkeyStatus($"⚠ {err}", "#EF4444");
+            }
+        }
+
+        private void BtnResetHotkey_Click(object sender, RoutedEventArgs e)
+        {
+            const ModifierKeys defaultMods = ModifierKeys.Alt | ModifierKeys.Shift;
+            const Key defaultKey = Key.W;
+
+            (bool ok, string? err) = _hotkeyService.Register(defaultMods, defaultKey);
+            if (ok)
+            {
+                _pendingModifiers = defaultMods;
+                _pendingKey = defaultKey;
+                if (TxtHotkeyBox is { } box)
+                {
+                    box.Text = GlobalHotkeyService.FormatHotkey(defaultMods, defaultKey);
+                }
+                UpdateHotkeyStatus($"✓ Active: {GlobalHotkeyService.FormatHotkey(defaultMods, defaultKey)}", "#10B981");
+            }
+            else
+            {
+                UpdateHotkeyStatus($"⚠ {err}", "#EF4444");
+            }
+        }
+
+        private void UpdateHotkeyStatus(string message, string hexColor)
+        {
+            if (TxtHotkeyStatus is { } statusTxt)
+            {
+                statusTxt.Text = message;
+                statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hexColor));
+            }
+        }
+
         private void BtnAttribution_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -1229,8 +1377,15 @@ public partial class MainWindow : Window
             SetSliderOffset(sliderOffsetMaghrib, txtOffsetMaghrib, PrayerType.Maghrib);
             SetSliderOffset(sliderOffsetIsha, txtOffsetIsha, PrayerType.Isha);
 
-            // Startup & Version
+            // Startup, Hotkey & Version
             chkLaunchStartup.IsChecked = StartupService.IsStartupEnabled();
+            if (ChkGlobalHotkey is { } hkChk) hkChk.IsChecked = _settings.GlobalHotkeyEnabled;
+            _pendingModifiers = GlobalHotkeyService.ParseModifiers(_settings.HotkeyModifiers);
+            _pendingKey = GlobalHotkeyService.ParseKey(_settings.HotkeyKey);
+            if (TxtHotkeyBox is { } hkBox)
+            {
+                hkBox.Text = GlobalHotkeyService.FormatHotkey(_pendingModifiers, _pendingKey);
+            }
             if (TxtAppVersion is { } verTxt)
             {
                 verTxt.Text = $"Version {UpdateService.GetCurrentVersionString()}";
@@ -1484,6 +1639,28 @@ public partial class MainWindow : Window
             bool startup = chkLaunchStartup.IsChecked is true;
             _settings.LaunchOnStartup = startup;
             StartupService.SetStartupEnabled(startup);
+
+            bool hotkeyEnabled = ChkGlobalHotkey?.IsChecked is true;
+            _settings.GlobalHotkeyEnabled = hotkeyEnabled;
+            if (hotkeyEnabled)
+            {
+                (bool ok, string? err) = _hotkeyService.Register(_pendingModifiers, _pendingKey);
+                if (ok)
+                {
+                    _settings.HotkeyModifiers = GlobalHotkeyService.SerializeModifiers(_pendingModifiers);
+                    _settings.HotkeyKey = _pendingKey.ToString();
+                    UpdateHotkeyStatus($"✓ Active: {GlobalHotkeyService.FormatHotkey(_pendingModifiers, _pendingKey)}", "#10B981");
+                }
+                else
+                {
+                    UpdateHotkeyStatus($"⚠ {err}", "#EF4444");
+                }
+            }
+            else
+            {
+                _hotkeyService.Unregister();
+                UpdateHotkeyStatus("Global shortcut disabled", "#64748B");
+            }
 
             _settings.Save();
             _prayerEngine.SetPreReminderMinutes(_settings.PreReminderMinutes);

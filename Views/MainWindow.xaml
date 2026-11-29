@@ -993,7 +993,23 @@
                                 <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,6">
                                     <StackPanel>
                                         <TextBlock Text="SYSTEM INTEGRATION" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,6" />
-                                        <CheckBox x:Name="chkLaunchStartup" Style="{StaticResource FluentToggleSwitch}" Content="Launch Waqt automatically when Windows starts" IsChecked="False" Margin="0,0,0,8" />
+                                        <CheckBox x:Name="chkLaunchStartup" Style="{StaticResource FluentToggleSwitch}" Content="Launch Waqt automatically when Windows starts" IsChecked="False" Margin="0,0,0,6" />
+                                        <CheckBox x:Name="chkGlobalHotkey" Style="{StaticResource FluentToggleSwitch}" Content="Enable Global Shortcut to Open/Hide Waqt" IsChecked="True" Margin="0,0,0,6" />
+
+                                        <!-- Global Hotkey Recorder -->
+                                        <TextBlock Text="Global Shortcut (click box and press new key combo)" FontSize="10.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="6" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="txtHotkeyBox" Text="Alt + Shift + W" IsReadOnly="True" Height="28" VerticalContentAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#00D2B4" Cursor="Hand"
+                                                     PreviewKeyDown="TxtHotkeyBox_PreviewKeyDown" GotFocus="TxtHotkeyBox_GotFocus" LostFocus="TxtHotkeyBox_LostFocus"
+                                                     ToolTip="Click here and press a shortcut like Alt + Shift + W" />
+                                            <Button Grid.Column="2" Content="Reset" Click="BtnResetHotkey_Click" Height="28" Padding="9,0" Background="#1A2232" Foreground="#F8FAFC" BorderBrush="#1E2638" BorderThickness="1" Cursor="Hand" ToolTip="Reset to Alt + Shift + W" />
+                                        </Grid>
+                                        <TextBlock x:Name="txtHotkeyStatus" Text="Active: Alt + Shift + W" FontSize="9.5" Foreground="#10B981" TextWrapping="Wrap" Margin="0,0,0,8" />
 
                                         <!-- App Version & Check for Updates -->
                                         <DockPanel Margin="0,0,0,6">

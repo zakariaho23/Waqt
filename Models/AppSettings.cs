@@ -59,6 +59,9 @@ namespace Waqt.Models
         // ── Behaviour ────────────────────────────────────────────────────
         public bool LaunchOnStartup { get; set; } = false;
         public bool IsMuted { get; set; } = false;
+        public bool GlobalHotkeyEnabled { get; set; } = true;
+        public string HotkeyModifiers { get; set; } = "Alt+Shift";
+        public string HotkeyKey { get; set; } = "W";
 
         /// <summary>
         /// Per-prayer alert toggles.  Sunrise is off by default.
