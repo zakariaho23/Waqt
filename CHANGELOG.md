@@ -4,6 +4,13 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.2] — 2026-12-02
+
+### 🎨 Visual & Assets
+- **Updated App Icon**: Replaced `app.ico` with the updated multi-resolution icon across the executable, system tray, window, and Windows installer.
+
+---
+
 ## [1.1.1] — 2026-12-02
 
 ### 🐛 Bug Fixes
