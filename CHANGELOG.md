@@ -4,6 +4,13 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.1] — 2026-12-02
+
+### 🐛 Bug Fixes
+- **System Tray Icon on Windows Startup**: Fixed an issue where launching `Waqt.exe --startup` at Windows login ran the process in the background without showing the tray icon (`TrayIcon.ForceCreate(enablesEfficiencyMode: false)` + default `IconSource` on `TrayIcon` in `MainWindow`).
+
+---
+
 ## [1.1.0] — 2026-11-29
 
 ### ✨ New Features

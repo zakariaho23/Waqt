@@ -130,6 +130,7 @@
     <Grid>
         <!-- Windows 11 System Tray TaskbarIcon -->
         <tb:TaskbarIcon x:Name="TrayIcon"
+                        IconSource="pack://application:,,,/app.ico"
                         ToolTipText="Waqt • Loading prayer times..."
                         TrayLeftMouseDown="TrayIcon_TrayLeftMouseDown">
             <tb:TaskbarIcon.ContextMenu>

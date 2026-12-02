@@ -102,6 +102,10 @@ public partial class MainWindow : Window
             _settings = AppSettings.Load();
             LocalizationService.ApplyLanguage(_settings.Language, this);
 
+            // Force-create the tray icon immediately so it appears even when launched
+            // quietly with --startup (before MainWindow.Show() is ever called).
+            TrayIcon.ForceCreate(enablesEfficiencyMode: false);
+
             // Set up tooltip timer (ticking every 1s)
             _tooltipTimer = new DispatcherTimer
             {
