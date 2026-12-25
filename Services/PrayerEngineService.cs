@@ -224,7 +224,12 @@ public class PrayerEngineService
                     PrayerTime? yesterdayIsha = yesterdaySchedule.GetPrayer(PrayerType.Isha);
                     if (yesterdayIsha != null)
                     {
-                        previousPrayerDt = now.Date.AddDays(-1) + yesterdayIsha.Time.ToTimeSpan();
+                        DateTime yDt = now.Date.AddDays(-1) + yesterdayIsha.Time.ToTimeSpan();
+                        if (_prayerOffsets != null && _prayerOffsets.TryGetValue(PrayerType.Isha, out int yOffset) && yOffset != 0)
+                        {
+                            yDt = yDt.AddMinutes(yOffset);
+                        }
+                        previousPrayerDt = yDt;
                     }
                 }
 
@@ -238,7 +243,7 @@ public class PrayerEngineService
             {
                 // We're past the last prayer of the day (Isha).
                 currentPrayer = PrayerType.Isha;
-                previousPrayerDt ??= todayTimeline.Last().Time;
+                previousPrayerDt ??= todayTimeline[^1].Time;
 
                 // Next prayer is tomorrow's Fajr.
                 nextPrayer = PrayerType.Fajr;
@@ -301,18 +306,13 @@ public class PrayerEngineService
 
                 // ── Prayer-time alert ──
                 string alertKey = $"{dateKey}_{type}";
-                if (!_firedAlerts.Contains(alertKey))
+                if (now >= prayerDt && _firedAlerts.Add(alertKey))
                 {
-                    if (now >= prayerDt)
+                    // Only notify if the prayer time arrived in real-time (within the last 2 minutes).
+                    // Never fire notifications or athan for previous prayers that already passed.
+                    if (now <= prayerDt.AddMinutes(2))
                     {
-                        _firedAlerts.Add(alertKey);
-
-                        // Only notify if the prayer time arrived in real-time (within the last 2 minutes).
-                        // Never fire notifications or athan for previous prayers that already passed.
-                        if (now <= prayerDt.AddMinutes(2))
-                        {
-                            OnPrayerTimeReached?.Invoke(type);
-                        }
+                        OnPrayerTimeReached?.Invoke(type);
                     }
                 }
 
@@ -322,17 +322,9 @@ public class PrayerEngineService
                     string reminderKey = $"{dateKey}_{type}_pre";
                     DateTime reminderThreshold = prayerDt.AddMinutes(-_preReminderMinutes);
 
-                    if (!_firedReminders.Contains(reminderKey))
+                    if (now >= reminderThreshold && _firedReminders.Add(reminderKey) && now < prayerDt)
                     {
-                        if (now >= reminderThreshold)
-                        {
-                            _firedReminders.Add(reminderKey);
-
-                            if (now < prayerDt)
-                            {
-                                OnPreReminderReached?.Invoke(type);
-                            }
-                        }
+                        OnPreReminderReached?.Invoke(type);
                     }
                 }
             }
@@ -347,17 +339,9 @@ public class PrayerEngineService
                     string reminderKey = $"{tomorrowDateKey}_{PrayerType.Fajr}_pre";
                     DateTime reminderThreshold = tomorrowFajrDt.Value.AddMinutes(-_preReminderMinutes);
 
-                    if (!_firedReminders.Contains(reminderKey))
+                    if (now >= reminderThreshold && _firedReminders.Add(reminderKey) && now < tomorrowFajrDt.Value)
                     {
-                        if (now >= reminderThreshold)
-                        {
-                            _firedReminders.Add(reminderKey);
-
-                            if (now < tomorrowFajrDt.Value)
-                            {
-                                OnPreReminderReached?.Invoke(PrayerType.Fajr);
-                            }
-                        }
+                        OnPreReminderReached?.Invoke(PrayerType.Fajr);
                     }
                 }
             }
@@ -396,11 +380,8 @@ public class PrayerEngineService
         /// </summary>
         private DailySchedule? FindDaySchedule(DateTime date)
         {
-            DailySchedule? found = _currentMonth?.Days.FirstOrDefault(d => d.Date.Date == date.Date);
-            if (found != null)
-                return found;
-
-            return _nextMonth?.Days.FirstOrDefault(d => d.Date.Date == date.Date);
+            return _currentMonth?.Days.FirstOrDefault(d => d.Date.Date == date.Date)
+                ?? _nextMonth?.Days.FirstOrDefault(d => d.Date.Date == date.Date);
         }
 
         /// <summary>
@@ -409,11 +390,8 @@ public class PrayerEngineService
         /// </summary>
         private DateTime? GetTomorrowFajrDateTime(DateTime now)
         {
-            if (TomorrowSchedule == null)
-            {
-                // Try to find it again — it may have become available.
-                TomorrowSchedule = FindDaySchedule(now.Date.AddDays(1));
-            }
+            // Try to find it again — it may have become available.
+            TomorrowSchedule ??= FindDaySchedule(now.Date.AddDays(1));
 
             if (TomorrowSchedule == null)
                 return null;
@@ -468,7 +446,7 @@ public class PrayerEngineService
             string todayPrefix = now.ToString("yyyy-MM-dd");
             string tomorrowPrefix = now.AddDays(1).ToString("yyyy-MM-dd");
 
-            _firedAlerts.RemoveWhere(key => !key.StartsWith(todayPrefix) && !key.StartsWith(tomorrowPrefix));
-            _firedReminders.RemoveWhere(key => !key.StartsWith(todayPrefix) && !key.StartsWith(tomorrowPrefix));
+            _firedAlerts.RemoveWhere(key => !key.StartsWith(todayPrefix, StringComparison.Ordinal) && !key.StartsWith(tomorrowPrefix, StringComparison.Ordinal));
+            _firedReminders.RemoveWhere(key => !key.StartsWith(todayPrefix, StringComparison.Ordinal) && !key.StartsWith(tomorrowPrefix, StringComparison.Ordinal));
         }
 }
