@@ -214,8 +214,14 @@ public partial class MainWindow : Window
         }
 
         // ───────────────────────── Positioning & Flyout Animations ─────────────────────────
-        public void ShowFlyout()
+        public void ShowFlyout(bool resetToHome = true)
         {
+            bool wasHidden = !_hasShownOnce || Visibility != Visibility.Visible;
+            if (resetToHome && wasHidden && _currentTab != AppTab.Today)
+            {
+                SwitchToTab(AppTab.Today);
+            }
+
             PositionNearTaskbar();
 
             if (!_hasShownOnce)
@@ -914,7 +920,7 @@ public partial class MainWindow : Window
         private void MenuTestAlert_Click(object sender, RoutedEventArgs e) => TriggerTestAlert();
         private void MenuSettings_Click(object sender, RoutedEventArgs e)
         {
-            ShowFlyout();
+            ShowFlyout(resetToHome: false);
             SwitchToTab(AppTab.Settings);
         }
 
