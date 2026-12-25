@@ -10,14 +10,23 @@ namespace Waqt.Services
         public double DistanceKm { get; set; }
         public double UserLatitude { get; set; }
         public double UserLongitude { get; set; }
+        public bool IsAtKaaba { get; set; }
+        public string FormattedCoordinates { get; set; } = string.Empty;
     }
+
+    public readonly record struct GeoPoint(double Latitude, double Longitude);
 
     public static class QiblaService
     {
-        // Holy Kaaba Coordinates in Makkah al-Mukarramah
+        // Holy Kaaba Coordinates in Makkah al-Mukarramah (WGS-84)
         public const double KaabaLatitude = 21.422487;
         public const double KaabaLongitude = 39.826206;
-        private const double EarthRadiusKm = 6371.0;
+
+        // WGS-84 reference ellipsoid parameters
+        private const double Wgs84SemiMajorMeters = 6378137.0;
+        private const double Wgs84Flattening = 1.0 / 298.257223563;
+        private const double Wgs84SemiMinorMeters = Wgs84SemiMajorMeters * (1.0 - Wgs84Flattening);
+        private const double MeanEarthRadiusKm = 6371.0088;
 
         private static readonly Dictionary<string, (double Lat, double Lng)> KnownCityCoordinates = new(StringComparer.OrdinalIgnoreCase)
         {
@@ -227,40 +236,234 @@ namespace Waqt.Services
         }
 
         /// <summary>
-        /// Calculates the Great-Circle Qibla bearing and distance to the Kaaba.
+        /// Validates that a latitude/longitude pair is finite and within geographical bounds.
+        /// </summary>
+        public static bool IsValidCoordinate(double lat, double lng)
+        {
+            return double.IsFinite(lat) && double.IsFinite(lng) &&
+                   lat >= -90.0 && lat <= 90.0 &&
+                   lng >= -180.0 && lng <= 180.0;
+        }
+
+        /// <summary>
+        /// Formats coordinates with proper N/S and E/W hemispheres (e.g. "40.7128° N, 74.0060° W").
+        /// </summary>
+        public static string FormatCoordinates(double lat, double lng)
+        {
+            string ns = lat >= 0 ? "N" : "S";
+            string ew = lng >= 0 ? "E" : "W";
+            return $"{Math.Abs(lat):0.0000}° {ns}, {Math.Abs(lng):0.0000}° {ew}";
+        }
+
+        /// <summary>
+        /// Normalizes any angle in degrees into [0, 360).
+        /// </summary>
+        public static double NormalizeAngle(double degrees)
+        {
+            return ((degrees % 360.0) + 360.0) % 360.0;
+        }
+
+        /// <summary>
+        /// Returns the shortest signed delta in degrees in (-180, 180] from one angle to another.
+        /// </summary>
+        public static double ShortestSignedAngleDelta(double fromDegrees, double toDegrees)
+        {
+            double diff = (toDegrees - fromDegrees) % 360.0;
+            if (diff > 180.0) diff -= 360.0;
+            if (diff <= -180.0) diff += 360.0;
+            return diff;
+        }
+
+        /// <summary>
+        /// Calculates the Qibla forward azimuth (from True North) and geodesic distance to the Kaaba
+        /// using the WGS-84 Vincenty inverse method, with spherical fallback for antipodal edge cases.
         /// </summary>
         public static QiblaResult Calculate(double userLat, double userLng)
         {
-            double lat1 = userLat * Math.PI / 180.0;
-            double lon1 = userLng * Math.PI / 180.0;
-            double lat2 = KaabaLatitude * Math.PI / 180.0;
-            double lon2 = KaabaLongitude * Math.PI / 180.0;
+            if (!IsValidCoordinate(userLat, userLng))
+            {
+                throw new ArgumentOutOfRangeException(nameof(userLat), "Coordinates must be valid WGS-84 lat/lng values.");
+            }
 
-            double deltaLon = lon2 - lon1;
+            double bearingDeg;
+            double distanceKm;
+            bool isAtKaaba = false;
 
-            double y = Math.Sin(deltaLon) * Math.Cos(lat2);
-            double x = (Math.Cos(lat1) * Math.Sin(lat2)) - (Math.Sin(lat1) * Math.Cos(lat2) * Math.Cos(deltaLon));
-
-            double bearingRad = Math.Atan2(y, x);
-            double bearingDeg = (bearingRad * 180.0 / Math.PI + 360.0) % 360.0;
-
-            // Haversine distance
-            double deltaLat = lat2 - lat1;
-            double a = Math.Sin(deltaLat / 2.0) * Math.Sin(deltaLat / 2.0) +
-                       Math.Cos(lat1) * Math.Cos(lat2) *
-                       Math.Sin(deltaLon / 2.0) * Math.Sin(deltaLon / 2.0);
-            double c = 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1.0 - a));
-            double distanceKm = EarthRadiusKm * c;
+            if (TryVincentyInverse(userLat, userLng, KaabaLatitude, KaabaLongitude, out double vBearing, out double vDistanceMeters))
+            {
+                distanceKm = vDistanceMeters / 1000.0;
+                if (vDistanceMeters < 500.0)
+                {
+                    isAtKaaba = true;
+                }
+                bearingDeg = NormalizeAngle(vBearing);
+            }
+            else
+            {
+                // Spherical great-circle fallback (e.g. near-antipodal points)
+                (bearingDeg, distanceKm) = CalculateSphericalFallback(userLat, userLng);
+                isAtKaaba = distanceKm < 0.5;
+            }
 
             return new QiblaResult
             {
                 BearingDegrees = Math.Round(bearingDeg, 1),
                 CardinalDirection = GetCardinalDirection(bearingDeg),
-                DistanceKm = Math.Round(distanceKm, 0),
+                DistanceKm = Math.Round(distanceKm, distanceKm < 10 ? 1 : 0),
                 UserLatitude = Math.Round(userLat, 4),
-                UserLongitude = Math.Round(userLng, 4)
+                UserLongitude = Math.Round(userLng, 4),
+                IsAtKaaba = isAtKaaba,
+                FormattedCoordinates = FormatCoordinates(userLat, userLng)
             };
         }
+
+        /// <summary>
+        /// Computes intermediate points along the shortest great-circle path from the user to the Kaaba.
+        /// </summary>
+        public static List<GeoPoint> ComputeGreatCirclePath(double userLat, double userLng, int segments = 48)
+        {
+            var points = new List<GeoPoint>(segments + 1);
+            if (!IsValidCoordinate(userLat, userLng) || segments < 2) return points;
+
+            double lat1 = DegreesToRadians(userLat);
+            double lon1 = DegreesToRadians(userLng);
+            double lat2 = DegreesToRadians(KaabaLatitude);
+            double lon2 = DegreesToRadians(KaabaLongitude);
+
+            double dLat = lat2 - lat1;
+            double dLon = lon2 - lon1;
+            double a = Math.Sin(dLat / 2.0) * Math.Sin(dLat / 2.0) +
+                       Math.Cos(lat1) * Math.Cos(lat2) *
+                       Math.Sin(dLon / 2.0) * Math.Sin(dLon / 2.0);
+            double angularDist = 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(Math.Max(0.0, 1.0 - a)));
+
+            if (angularDist < 1e-6)
+            {
+                points.Add(new GeoPoint(userLat, userLng));
+                points.Add(new GeoPoint(KaabaLatitude, KaabaLongitude));
+                return points;
+            }
+
+            double sinTotal = Math.Sin(angularDist);
+            for (int i = 0; i <= segments; i++)
+            {
+                double f = (double)i / segments;
+                double A = Math.Sin((1.0 - f) * angularDist) / sinTotal;
+                double B = Math.Sin(f * angularDist) / sinTotal;
+
+                double x = A * Math.Cos(lat1) * Math.Cos(lon1) + B * Math.Cos(lat2) * Math.Cos(lon2);
+                double y = A * Math.Cos(lat1) * Math.Sin(lon1) + B * Math.Cos(lat2) * Math.Sin(lon2);
+                double z = A * Math.Sin(lat1) + B * Math.Sin(lat2);
+
+                double lat = Math.Atan2(z, Math.Sqrt(x * x + y * y));
+                double lon = Math.Atan2(y, x);
+                points.Add(new GeoPoint(RadiansToDegrees(lat), RadiansToDegrees(lon)));
+            }
+
+            return points;
+        }
+
+        private static bool TryVincentyInverse(
+            double lat1Deg, double lon1Deg,
+            double lat2Deg, double lon2Deg,
+            out double initialBearingDeg, out double distanceMeters)
+        {
+            initialBearingDeg = 0;
+            distanceMeters = 0;
+
+            double phi1 = DegreesToRadians(lat1Deg);
+            double phi2 = DegreesToRadians(lat2Deg);
+            double L = DegreesToRadians(lon2Deg - lon1Deg);
+
+            double U1 = Math.Atan((1.0 - Wgs84Flattening) * Math.Tan(phi1));
+            double U2 = Math.Atan((1.0 - Wgs84Flattening) * Math.Tan(phi2));
+            double sinU1 = Math.Sin(U1), cosU1 = Math.Cos(U1);
+            double sinU2 = Math.Sin(U2), cosU2 = Math.Cos(U2);
+
+            double lambda = L;
+            double sinSigma = 0, cosSigma = 0, sigma = 0;
+            double sinAlpha = 0, cosSqAlpha = 0, cos2SigmaM = 0;
+            double sinLambda = 0, cosLambda = 0;
+
+            const int maxIterations = 200;
+            bool converged = false;
+
+            for (int iter = 0; iter < maxIterations; iter++)
+            {
+                sinLambda = Math.Sin(lambda);
+                cosLambda = Math.Cos(lambda);
+
+                double t1 = cosU2 * sinLambda;
+                double t2 = cosU1 * sinU2 - sinU1 * cosU2 * cosLambda;
+                sinSigma = Math.Sqrt(t1 * t1 + t2 * t2);
+
+                if (sinSigma == 0.0)
+                {
+                    // Co-incident points
+                    initialBearingDeg = 0;
+                    distanceMeters = 0;
+                    return true;
+                }
+
+                cosSigma = sinU1 * sinU2 + cosU1 * cosU2 * cosLambda;
+                sigma = Math.Atan2(sinSigma, cosSigma);
+                sinAlpha = cosU1 * cosU2 * sinLambda / sinSigma;
+                cosSqAlpha = 1.0 - sinAlpha * sinAlpha;
+
+                cos2SigmaM = cosSqAlpha == 0.0
+                    ? 0.0 // Equatorial line
+                    : cosSigma - 2.0 * sinU1 * sinU2 / cosSqAlpha;
+
+                double C = Wgs84Flattening / 16.0 * cosSqAlpha * (4.0 + Wgs84Flattening * (4.0 - 3.0 * cosSqAlpha));
+                double prevLambda = lambda;
+                lambda = L + (1.0 - C) * Wgs84Flattening * sinAlpha *
+                         (sigma + C * sinSigma * (cos2SigmaM + C * cosSigma * (-1.0 + 2.0 * cos2SigmaM * cos2SigmaM)));
+
+                if (Math.Abs(lambda - prevLambda) < 1e-12)
+                {
+                    converged = true;
+                    break;
+                }
+            }
+
+            if (!converged) return false;
+
+            double uSq = cosSqAlpha * (Wgs84SemiMajorMeters * Wgs84SemiMajorMeters - Wgs84SemiMinorMeters * Wgs84SemiMinorMeters)
+                         / (Wgs84SemiMinorMeters * Wgs84SemiMinorMeters);
+            double A = 1.0 + uSq / 16384.0 * (4096.0 + uSq * (-768.0 + uSq * (320.0 - 175.0 * uSq)));
+            double B = uSq / 1024.0 * (256.0 + uSq * (-128.0 + uSq * (74.0 - 47.0 * uSq)));
+            double deltaSigma = B * sinSigma * (cos2SigmaM + B / 4.0 *
+                                (cosSigma * (-1.0 + 2.0 * cos2SigmaM * cos2SigmaM) -
+                                 B / 6.0 * cos2SigmaM * (-3.0 + 4.0 * sinSigma * sinSigma) * (-3.0 + 4.0 * cos2SigmaM * cos2SigmaM)));
+
+            distanceMeters = Wgs84SemiMinorMeters * A * (sigma - deltaSigma);
+            double alpha1 = Math.Atan2(cosU2 * sinLambda, cosU1 * sinU2 - sinU1 * cosU2 * cosLambda);
+            initialBearingDeg = RadiansToDegrees(alpha1);
+            return true;
+        }
+
+        private static (double BearingDeg, double DistanceKm) CalculateSphericalFallback(double userLat, double userLng)
+        {
+            double lat1 = DegreesToRadians(userLat);
+            double lon1 = DegreesToRadians(userLng);
+            double lat2 = DegreesToRadians(KaabaLatitude);
+            double lon2 = DegreesToRadians(KaabaLongitude);
+
+            double deltaLon = lon2 - lon1;
+            double y = Math.Sin(deltaLon) * Math.Cos(lat2);
+            double x = Math.Cos(lat1) * Math.Sin(lat2) - Math.Sin(lat1) * Math.Cos(lat2) * Math.Cos(deltaLon);
+            double bearingDeg = NormalizeAngle(RadiansToDegrees(Math.Atan2(y, x)));
+
+            double deltaLat = lat2 - lat1;
+            double a = Math.Sin(deltaLat / 2.0) * Math.Sin(deltaLat / 2.0) +
+                       Math.Cos(lat1) * Math.Cos(lat2) *
+                       Math.Sin(deltaLon / 2.0) * Math.Sin(deltaLon / 2.0);
+            double c = 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(Math.Max(0.0, 1.0 - a)));
+            return (bearingDeg, MeanEarthRadiusKm * c);
+        }
+
+        private static double DegreesToRadians(double deg) => deg * Math.PI / 180.0;
+        private static double RadiansToDegrees(double rad) => rad * 180.0 / Math.PI;
 
         private static string GetCardinalDirection(double degrees)
         {

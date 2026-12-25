@@ -617,104 +617,237 @@
                     <!-- ==================================================== -->
                     <Grid x:Name="QiblaPanel" Visibility="Collapsed" Background="#0B0F17">
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <StackPanel Margin="14,8,14,10" HorizontalAlignment="Center">
-                                <TextBlock Text="{DynamicResource Loc_Qibla_Title}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="11" HorizontalAlignment="Center" Margin="0,0,0,2" />
-                                <TextBlock x:Name="txtQiblaSubtitle" Text="{DynamicResource Loc_Qibla_Subtitle}" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                            <StackPanel Margin="14,6,14,8" HorizontalAlignment="Center" Width="356">
 
-                                <!-- Live Alignment Status Banner -->
-                                <Border x:Name="badgeQiblaAlignment" Background="#0E2D27" BorderBrush="#10B981" BorderThickness="1" CornerRadius="16" Padding="12,4" HorizontalAlignment="Center" Margin="0,0,0,6" Visibility="Collapsed">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Width="12" Height="12" Stretch="Uniform" Fill="#10B981" Margin="0,0,6,0" VerticalAlignment="Center"
-                                              Data="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M10,17L19,8L17.59,6.58L10,14.17L6.41,10.59L5,12L10,17Z" />
-                                        <TextBlock Text="{DynamicResource Loc_Qibla_AlignedBanner}" FontSize="10.5" FontWeight="Bold" Foreground="#10B981" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </Border>
-
-                                <!-- Directional Turning Advice -->
-                                <TextBlock x:Name="txtTurnGuidance" Text="Calculating Qibla direction..." FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,8" Width="340" TextWrapping="Wrap" />
-
-                                <!-- Circular Compass Dial Surface (200x200, always LTR so N/E/S/W & angles stay true) -->
-                                <Grid Width="200" Height="200" Margin="0,0,0,10" HorizontalAlignment="Center" FlowDirection="LeftToRight">
-                                    <!-- Outer Precision Astrolabe Rim -->
-                                    <Ellipse Stroke="#1E2638" StrokeThickness="2.5" Fill="#121824" />
-                                    <!-- Subtle inner rings & ticks -->
-                                    <Ellipse Stroke="#00D2B4" StrokeThickness="1" Opacity="0.2" Margin="6" />
-                                    <Ellipse Stroke="#253046" StrokeThickness="1" StrokeDashArray="2 4" Margin="14" />
-                                    <Ellipse Stroke="#1E2638" StrokeThickness="1" Margin="24" />
-
-                                    <!-- North Indicator Arrow Tip -->
-                                    <Path Data="M 97,5 L 103,5 L 100,10 Z" Fill="#00D2B4" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0" />
-
-                                    <!-- Cardinal Points -->
-                                    <TextBlock Text="N" FontWeight="Bold" FontSize="12.5" Foreground="#00D2B4" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,11,0,0" />
-                                    <TextBlock Text="S" FontWeight="Bold" FontSize="11.5" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" />
-                                    <TextBlock Text="E" FontWeight="Bold" FontSize="11.5" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" />
-                                    <TextBlock Text="W" FontWeight="Bold" FontSize="11.5" Foreground="#94A3B8" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0" />
-
-                                    <!-- Intercardinal Points -->
-                                    <TextBlock Text="NE" FontSize="8.5" FontWeight="SemiBold" Foreground="#475569" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,38,36,0" />
-                                    <TextBlock Text="SE" FontSize="8.5" FontWeight="SemiBold" Foreground="#475569" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,36,38" />
-                                    <TextBlock Text="SW" FontSize="8.5" FontWeight="SemiBold" Foreground="#475569" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="36,0,0,38" />
-                                    <TextBlock Text="NW" FontSize="8.5" FontWeight="SemiBold" Foreground="#475569" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="36,38,0,0" />
-
-                                    <!-- Center Rotating Qibla Needle (Centered at 100, 100) -->
-                                    <Canvas Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <Canvas.RenderTransform>
-                                            <RotateTransform x:Name="qiblaNeedleRotation" CenterX="100" CenterY="100" Angle="0" />
-                                        </Canvas.RenderTransform>
-
-                                        <!-- Top Pointer (Pointing to Kaaba) -->
-                                        <Path Data="M 94,100 L 100,24 L 106,100 Z" Fill="#00D2B4">
-                                            <Path.Effect>
-                                                <DropShadowEffect BlurRadius="12" Color="#00D2B4" Opacity="0.6" ShadowDepth="0" />
-                                            </Path.Effect>
-                                        </Path>
-                                        <!-- Top Spine Ridge -->
-                                        <Line X1="100" Y1="25" X2="100" Y2="100" Stroke="#A7F3D0" StrokeThickness="1" Opacity="0.9" />
-
-                                        <!-- Bottom Counterweight -->
-                                        <Path Data="M 94,100 L 100,176 L 106,100 Z" Fill="#334155" />
-                                        <!-- Bottom Spine Ridge -->
-                                        <Line X1="100" Y1="100" X2="100" Y2="175" Stroke="#1E293B" StrokeThickness="1" />
-                                    </Canvas>
-
-                                    <!-- Fixed Center Hub: Golden Kaaba Emblem -->
-                                    <Border Width="30" Height="30" CornerRadius="15" Background="#0B0F17" BorderBrush="#00D2B4" BorderThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" Height="14">
-                                            <Rectangle Fill="#1E2638" RadiusX="1.5" RadiusY="1.5" Width="14" Height="14" />
-                                            <Rectangle Fill="#F59E0B" Height="2.5" VerticalAlignment="Top" Margin="0,3,0,0" />
-                                            <Rectangle Fill="#E2E8F0" Width="2" Height="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,2" />
-                                        </Grid>
-                                    </Border>
-                                </Grid>
-
-                                <!-- Digital Angle & Location Readout Card -->
-                                <Border Style="{StaticResource DashboardCardStyle}" Padding="14,9" Width="352" Margin="0,0,0,8">
-                                    <StackPanel HorizontalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <TextBlock x:Name="txtQiblaDegrees" Text="--.-°" FontSize="28" FontWeight="SemiBold" Foreground="#00D2B4" Typography.NumeralAlignment="Tabular" />
-                                            <Border Background="#1A2232" CornerRadius="5" Padding="6,2" Margin="10,0,0,5" VerticalAlignment="Bottom">
-                                                <TextBlock x:Name="txtQiblaCardinal" Text="--" FontSize="12.5" FontWeight="Bold" Foreground="#F8FAFC" />
-                                            </Border>
+                                <!-- Top Header: Location + Detect + Compass/Map Toggle -->
+                                <DockPanel Margin="0,0,0,6">
+                                    <!-- Mode Switcher (Compass | Path Map) -->
+                                    <Border DockPanel.Dock="Right" Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="7" Padding="2" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="btnQiblaModeCompass" Content="{DynamicResource Loc_Qibla_ModeCompass}" Click="BtnQiblaModeCompass_Click"
+                                                    Background="#0F2830" Foreground="#00D2B4" BorderThickness="0" FontSize="9.5" FontWeight="SemiBold" Height="21" Padding="8,0" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button x:Name="btnQiblaModeMap" Content="{DynamicResource Loc_Qibla_ModeMap}" Click="BtnQiblaModeMap_Click"
+                                                    Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontSize="9.5" FontWeight="SemiBold" Height="21" Padding="8,0" Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
                                         </StackPanel>
+                                    </Border>
 
-                                        <TextBlock x:Name="txtQiblaDistance" Text="-- km to Holy Kaaba, Makkah" FontSize="11" Foreground="#CBD5E1" HorizontalAlignment="Center" Margin="0,1,0,0" />
-                                        <TextBlock x:Name="txtQiblaCoordinates" Text="Latitude: -- • Longitude: --" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                    <!-- Location Selector + Auto-Detect -->
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="btnQiblaLocation" Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand" Click="BtnLocation_Click" ToolTip="Change city in Settings">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,5,0" VerticalAlignment="Center"
+                                                      Data="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5Z" />
+                                                <TextBlock x:Name="txtQiblaCityLabel" Text="Şanlıurfa" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" MaxWidth="135" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="btnQiblaDetect" Style="{StaticResource HeaderIconButton}" Width="24" Height="24" Margin="4,0,0,0" Click="BtnQiblaDetect_Click" ToolTip="Auto-detect current location">
+                                            <Path Width="11" Height="11" Stretch="Uniform" Fill="#94A3B8"
+                                                  Data="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z" />
+                                        </Button>
                                     </StackPanel>
+                                </DockPanel>
+
+                                <!-- Contextual Error / Sensor Warning Banner -->
+                                <Border x:Name="bannerQiblaStatus" Visibility="Collapsed" Background="#161D2C" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="10,5" Margin="0,0,0,6">
+                                    <DockPanel>
+                                        <Button x:Name="btnQiblaBannerAction" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="20" Padding="7,0" FontSize="9.5" Content="{DynamicResource Loc_Qibla_CalibrateBtn}" Click="BtnQiblaBannerAction_Click" Margin="6,0,0,0" />
+                                        <TextBlock x:Name="txtQiblaBannerMessage" FontSize="10" Foreground="#CBD5E1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    </DockPanel>
                                 </Border>
 
-                                <!-- Orientation Calibration / Device Heading Controls -->
-                                <Border Style="{StaticResource DashboardCardStyle}" Padding="12,9" Width="352" Margin="0,0,0,8">
+                                <!-- Inline Calibration Guide Card -->
+                                <Border x:Name="panelQiblaCalibration" Visibility="Collapsed" Style="{StaticResource DashboardCardStyle}" BorderBrush="#00D2B4" Padding="12,9" Margin="0,0,0,6">
                                     <StackPanel>
                                         <DockPanel Margin="0,0,0,4">
-                                            <TextBlock Text="{DynamicResource Loc_Qibla_OrientationTitle}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="9.5" DockPanel.Dock="Left" VerticalAlignment="Center" />
-                                            <TextBlock x:Name="txtCurrentHeading" Text="0° (Facing North)" FontSize="10.5" FontWeight="SemiBold" Foreground="#F8FAFC" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <Button DockPanel.Dock="Right" Content="{DynamicResource Loc_Qibla_CalibrateClose}" Click="BtnCloseCalibration_Click"
+                                                    Background="Transparent" BorderThickness="0" Foreground="#00D2B4" FontSize="10" FontWeight="SemiBold" Cursor="Hand" Padding="4,0" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_CalibrateTitle}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="10.5" VerticalAlignment="Center" />
                                         </DockPanel>
-                                        
-                                        <!-- Heading Slider (0° - 359°) -->
-                                        <Slider x:Name="sliderHeading" FlowDirection="LeftToRight" Minimum="0" Maximum="359" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderHeading_ValueChanged" Margin="0,1,0,6" />
-                                        
-                                        <!-- Quick Orientation Presets -->
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                            <!-- Subtle Figure-8 Calibration Diagram -->
+                                            <Path Width="34" Height="18" Stretch="Uniform" Stroke="#00D2B4" StrokeThickness="1.8" Margin="0,0,10,0" VerticalAlignment="Center"
+                                                  Data="M 6,9 C 6,3 14,3 17,9 C 20,15 28,15 28,9 C 28,3 20,3 17,9 C 14,15 6,15 6,9 Z" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_CalibrateBody}" FontSize="9.5" Foreground="#CBD5E1" TextWrapping="Wrap" Width="282" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- ======================================= -->
+                                <!-- COMPASS VIEW                            -->
+                                <!-- ======================================= -->
+                                <StackPanel x:Name="panelQiblaCompassView" Visibility="Visible">
+
+                                    <!-- Live Alignment Pill / Turn Guidance -->
+                                    <Border x:Name="badgeQiblaAlignment" Background="#0E2D27" BorderBrush="#10B981" BorderThickness="1" CornerRadius="14" Padding="11,3" HorizontalAlignment="Center" Margin="0,0,0,4" Visibility="Collapsed">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse x:Name="dotAlignedPulse" Width="6" Height="6" Fill="#10B981" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="txtAlignedBadgeLabel" Text="{DynamicResource Loc_Qibla_AlignedBanner}" FontSize="10" FontWeight="Bold" Foreground="#10B981" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock x:Name="txtTurnGuidance" Text="Calculating Qibla direction…" FontSize="11.5" Foreground="#CBD5E1" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,5" TextWrapping="Wrap" />
+
+                                    <!-- Circular Precision Compass Dial (206x206, always LTR so angles & N/E/S/W stay accurate) -->
+                                    <Grid Width="206" Height="206" Margin="0,2,0,8" HorizontalAlignment="Center" FlowDirection="LeftToRight">
+                                        <!-- Outer Alignment Glow Ring -->
+                                        <Ellipse x:Name="ellipseAlignmentGlow" Stroke="#00D2B4" StrokeThickness="2" Opacity="0.14" Margin="0" />
+
+                                        <!-- Dial Face -->
+                                        <Ellipse Margin="5" Stroke="#1E293B" StrokeThickness="1.5">
+                                            <Ellipse.Fill>
+                                                <RadialGradientBrush Center="0.5,0.5" RadiusX="0.55" RadiusY="0.55">
+                                                    <GradientStop Color="#162032" Offset="0" />
+                                                    <GradientStop Color="#0D1420" Offset="1" />
+                                                </RadialGradientBrush>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+
+                                        <!-- Subtle concentric guide rings -->
+                                        <Ellipse Stroke="#243044" StrokeThickness="1" Margin="26" Opacity="0.7" />
+                                        <Ellipse Stroke="#1E293B" StrokeThickness="1" StrokeDashArray="2 4" Margin="48" Opacity="0.65" />
+
+                                        <!-- Precision 72-Tick Degree Ring (Populated in code-behind) -->
+                                        <Canvas x:Name="canvasCompassTicks" Width="206" Height="206" IsHitTestVisible="False" />
+
+                                        <!-- Fixed Top Lubber Marker (Where screen/device points) -->
+                                        <Path Data="M 98,1 L 108,1 L 103,10 Z" Fill="#F8FAFC" />
+
+                                        <!-- Cardinal Labels -->
+                                        <TextBlock Text="N" FontWeight="Bold" FontSize="12" Foreground="#00D2B4" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22,0,0" />
+                                        <TextBlock Text="S" FontWeight="SemiBold" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,21" />
+                                        <TextBlock Text="E" FontWeight="SemiBold" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,24,0" />
+                                        <TextBlock Text="W" FontWeight="SemiBold" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="24,0,0,0" />
+
+                                        <!-- Rotating Qibla Pointer (Centered at 103, 103) -->
+                                        <Canvas Width="206" Height="206" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Canvas.RenderTransform>
+                                                <RotateTransform x:Name="qiblaNeedleRotation" CenterX="103" CenterY="103" Angle="0" />
+                                            </Canvas.RenderTransform>
+
+                                            <!-- Left Facet (brighter) -->
+                                            <Path x:Name="needleLeftFacet" Data="M 103,103 L 96,103 L 103,20 Z" Fill="#00D2B4" />
+                                            <!-- Right Facet (slightly deeper for 3D clarity) -->
+                                            <Path x:Name="needleRightFacet" Data="M 103,103 L 110,103 L 103,20 Z" Fill="#00A892" />
+
+                                            <!-- Subtle glow behind pointer tip -->
+                                            <Ellipse x:Name="needleTipMarker" Width="6" Height="6" Fill="#A7F3D0" Canvas.Left="100" Canvas.Top="14" />
+
+                                            <!-- Counterweight Tail -->
+                                            <Path Data="M 103,103 L 97,103 L 103,182 Z" Fill="#334155" />
+                                            <Path Data="M 103,103 L 109,103 L 103,182 Z" Fill="#1E293B" />
+                                        </Canvas>
+
+                                        <!-- Fixed Center Hub: Kaaba Emblem -->
+                                        <Border x:Name="hubKaabaBorder" Width="32" Height="32" CornerRadius="16" Background="#0B0F17" BorderBrush="#00D2B4" BorderThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" Height="14">
+                                                <Rectangle Fill="#1E2638" RadiusX="1.5" RadiusY="1.5" Width="14" Height="14" />
+                                                <Rectangle Fill="#F59E0B" Height="2.5" VerticalAlignment="Top" Margin="0,3,0,0" />
+                                                <Rectangle Fill="#E2E8F0" Width="2" Height="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,2" />
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Real-Time Alignment Proximity Meter -->
+                                    <StackPanel Margin="0,0,0,8">
+                                        <DockPanel Margin="0,0,0,3">
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_ProximityLabel}" FontSize="9.5" Foreground="#64748B" DockPanel.Dock="Left" />
+                                            <TextBlock x:Name="txtAlignmentPct" Text="0% • ±0°" FontSize="9.5" FontWeight="SemiBold" Foreground="#94A3B8" DockPanel.Dock="Right" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
+                                        </DockPanel>
+                                        <Grid>
+                                            <Border Background="#162030" CornerRadius="2.5" Height="5" />
+                                            <Border x:Name="pbQiblaAlignment" Background="#00D2B4" CornerRadius="2.5" Height="5" HorizontalAlignment="Left" Width="0" />
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- ======================================= -->
+                                <!-- GREAT-CIRCLE PATH MAP VIEW              -->
+                                <!-- ======================================= -->
+                                <Border x:Name="panelQiblaMapView" Visibility="Collapsed" Style="{StaticResource DashboardCardStyle}" Padding="10,8" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <Button x:Name="btnOpenQiblaMap" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="22" Padding="8,0" FontSize="9.5" Content="{DynamicResource Loc_Qibla_OpenMapBtn}" Click="BtnOpenQiblaMap_Click" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_MapTitle}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="10" VerticalAlignment="Center" />
+                                        </DockPanel>
+                                        <Border Background="#0A0F18" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+                                            <Canvas x:Name="canvasQiblaMap" Width="332" Height="180" FlowDirection="LeftToRight" />
+                                        </Border>
+                                        <TextBlock x:Name="txtQiblaMapCaption" FontSize="9.5" Foreground="#64748B" TextAlignment="Center" Margin="0,5,0,0" FlowDirection="LeftToRight" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- ======================================= -->
+                                <!-- BEARING & DISTANCE METRICS CARD         -->
+                                <!-- ======================================= -->
+                                <Border Style="{StaticResource DashboardCardStyle}" Padding="12,8" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1" />
+                                            <ColumnDefinition Width="1.25*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Left: Bearing -->
+                                        <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_BearingLabel}" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" />
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" FlowDirection="LeftToRight" Margin="0,1,0,0">
+                                                <TextBlock x:Name="txtQiblaDegrees" Text="--.-°" FontSize="22" FontWeight="SemiBold" Foreground="#00D2B4" Typography.NumeralAlignment="Tabular" />
+                                                <Border Background="#1A2232" CornerRadius="4" Padding="5,1.5" Margin="6,0,0,2" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="txtQiblaCardinal" Text="--" FontSize="10.5" FontWeight="Bold" Foreground="#F8FAFC" />
+                                                </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <Border Grid.Column="1" Background="#1E293B" Margin="0,2" />
+
+                                        <!-- Right: Distance & WGS-84 Coords -->
+                                        <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_DistanceLabel}" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" />
+                                            <TextBlock x:Name="txtQiblaDistance" Text="-- km" FontSize="13.5" FontWeight="SemiBold" Foreground="#F8FAFC" HorizontalAlignment="Center" Margin="0,2,0,1" Typography.NumeralAlignment="Tabular" />
+                                            <TextBlock x:Name="txtQiblaCoordinates" Text="--" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- ======================================= -->
+                                <!-- HEADING & SENSOR CALIBRATION CARD       -->
+                                <!-- ======================================= -->
+                                <Border Style="{StaticResource DashboardCardStyle}" Padding="12,8" Margin="0,0,0,4">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,3">
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="txtCurrentHeading" Text="0° (Facing North)" FontSize="10" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" />
+                                                <Button x:Name="btnQiblaCalibrate" Style="{StaticResource HeaderIconButton}" Width="20" Height="20" Margin="4,0,0,0" Click="BtnOpenCalibration_Click" ToolTip="Calibration guide">
+                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="#94A3B8"
+                                                          Data="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+                                                </Button>
+                                            </StackPanel>
+                                            <Border Background="#162030" BorderBrush="#243044" BorderThickness="1" CornerRadius="4" Padding="6,1.5" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse x:Name="dotQiblaSensor" Width="5" Height="5" Fill="#64748B" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                    <TextBlock x:Name="txtQiblaSensorBadge" Text="{DynamicResource Loc_Qibla_SensorManual}" FontSize="9" FontWeight="SemiBold" Foreground="#94A3B8" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DockPanel>
+
+                                        <Slider x:Name="sliderHeading" FlowDirection="LeftToRight" Minimum="0" Maximum="359" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderHeading_ValueChanged" Margin="0,2,0,6" />
+
                                         <Grid FlowDirection="LeftToRight">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -727,18 +860,14 @@
                                                 <ColumnDefinition Width="5" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Content="N (0°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="0" Height="25" FontSize="9.5" Padding="0" />
-                                            <Button Grid.Column="2" Content="E (90°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="90" Height="25" FontSize="9.5" Padding="0" />
-                                            <Button Grid.Column="4" Content="S (180°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="180" Height="25" FontSize="9.5" Padding="0" />
-                                            <Button Grid.Column="6" Content="W (270°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="270" Height="25" FontSize="9.5" Padding="0" />
-                                            <Button Grid.Column="8" Content="{DynamicResource Loc_Qibla_AlignBtn}" Style="{StaticResource AccentOutlineButtonStyle}" Click="BtnPresetFaceQibla_Click" Height="25" FontSize="9.5" Padding="8,0" ToolTip="Set heading to match Qibla bearing" />
+                                            <Button Grid.Column="0" Content="N (0°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="0" Height="24" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="2" Content="E (90°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="90" Height="24" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="4" Content="S (180°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="180" Height="24" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="6" Content="W (270°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="270" Height="24" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="8" Content="{DynamicResource Loc_Qibla_AlignBtn}" Style="{StaticResource AccentOutlineButtonStyle}" Click="BtnPresetFaceQibla_Click" Height="24" FontSize="9.5" Padding="8,0" ToolTip="Set heading to match Qibla bearing" />
                                         </Grid>
                                     </StackPanel>
                                 </Border>
-
-                                <!-- Helpful Guidance Tip -->
-                                <TextBlock Text="{DynamicResource Loc_Qibla_Tip}"
-                                           FontSize="10" Foreground="#64748B" TextAlignment="Center" TextWrapping="Wrap" Margin="10,0,10,0" Width="340" />
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>

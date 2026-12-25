@@ -87,8 +87,20 @@ public partial class MainWindow : Window
         private bool _isFileDialogOpen = false;
         private bool _isSyncing = false;
 
-        private double _calculatedQiblaBearing = 176.5;
+        private double _calculatedQiblaBearing = 0.0;
         private double _currentHeading = 0.0;
+        private double _displayedNeedleAngle = 0.0;
+        private double? _smoothedHeadingSin;
+        private double? _smoothedHeadingCos;
+        private bool _isUpdatingHeadingFromSensor = false;
+        private bool _isCompassSubscribed = false;
+        private bool _isQiblaMapMode = false;
+        private bool _qiblaTicksBuilt = false;
+        private bool _qiblaHasValidCoords = false;
+        private bool _qiblaIsAtKaaba = false;
+        private double? _qiblaActiveLat;
+        private double? _qiblaActiveLon;
+        private string? _qiblaBannerMode;
         private Windows.Devices.Sensors.Compass? _hardwareCompass;
 
         private readonly DispatcherTimer _tooltipTimer;
@@ -137,6 +149,7 @@ public partial class MainWindow : Window
 
         protected override void OnClosed(EventArgs e)
         {
+            StopCompassSensor();
             _hotkeyService.Dispose();
             base.OnClosed(e);
         }
@@ -249,6 +262,7 @@ public partial class MainWindow : Window
 
         public void HideFlyout()
         {
+            StopCompassSensor();
             if (Visibility != Visibility.Visible) return;
 
             var opacityAnim = new DoubleAnimation(1.0, 0.0, TimeSpan.FromMilliseconds(120));
@@ -301,18 +315,22 @@ public partial class MainWindow : Window
 
             if (tab == AppTab.Today)
             {
+                StopCompassSensor();
                 UpdateUI();
             }
             else if (tab == AppTab.Qibla)
             {
+                StartCompassSensorIfNeeded();
                 UpdateQiblaUI();
             }
             else if (tab == AppTab.Monthly)
             {
+                StopCompassSensor();
                 UpdateMonthlyTimetableUI();
             }
             else if (tab == AppTab.Settings)
             {
+                StopCompassSensor();
                 SyncSettingsToUI();
             }
         }
@@ -456,99 +474,352 @@ public partial class MainWindow : Window
                 _hardwareCompass = Windows.Devices.Sensors.Compass.GetDefault();
                 if (_hardwareCompass != null)
                 {
-                    _hardwareCompass.ReportInterval = 100;
-                    _hardwareCompass.ReadingChanged += (_, args) =>
-                    {
-                        Dispatcher.Invoke(() =>
-                        {
-                            double? heading = args.Reading.HeadingTrueNorth ?? args.Reading.HeadingMagneticNorth;
-                            if (heading.HasValue && SliderHeading is { } slider)
-                            {
-                                slider.Value = Math.Round(heading.Value, 0);
-                            }
-                        });
-                    };
+                    uint minInterval = _hardwareCompass.MinimumReportInterval;
+                    _hardwareCompass.ReportInterval = Math.Max(minInterval, 100u);
                 }
             }
             catch (Exception ex)
             {
+                _hardwareCompass = null;
                 Debug.WriteLine($"[MainWindow] Compass sensor init: {ex.Message}");
             }
+
+            UpdateQiblaSensorBadge(hasTrueNorth: false);
+            BuildCompassTicks();
+        }
+
+        private void StartCompassSensorIfNeeded()
+        {
+            if (_hardwareCompass == null || _isCompassSubscribed || _currentTab != AppTab.Qibla || Visibility != Visibility.Visible)
+            {
+                return;
+            }
+
+            try
+            {
+                _smoothedHeadingSin = null;
+                _smoothedHeadingCos = null;
+                _hardwareCompass.ReadingChanged += HardwareCompass_ReadingChanged;
+                _isCompassSubscribed = true;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[MainWindow] Compass subscribe failed: {ex.Message}");
+            }
+        }
+
+        private void StopCompassSensor()
+        {
+            if (_hardwareCompass == null || !_isCompassSubscribed)
+            {
+                return;
+            }
+
+            try
+            {
+                _hardwareCompass.ReadingChanged -= HardwareCompass_ReadingChanged;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[MainWindow] Compass unsubscribe failed: {ex.Message}");
+            }
+            finally
+            {
+                _isCompassSubscribed = false;
+            }
+        }
+
+        private void HardwareCompass_ReadingChanged(Windows.Devices.Sensors.Compass sender, Windows.Devices.Sensors.CompassReadingChangedEventArgs args)
+        {
+            var reading = args.Reading;
+            bool hasTrueNorth = reading.HeadingTrueNorth.HasValue;
+            double? rawHeading = reading.HeadingTrueNorth ?? reading.HeadingMagneticNorth;
+            if (!rawHeading.HasValue || !double.IsFinite(rawHeading.Value))
+            {
+                return;
+            }
+
+            // Circular exponential moving average so 359° <-> 0° transitions smoothly without jitter
+            const double alpha = 0.25;
+            double rad = rawHeading.Value * Math.PI / 180.0;
+            double sinVal = Math.Sin(rad);
+            double cosVal = Math.Cos(rad);
+
+            if (_smoothedHeadingSin.HasValue && _smoothedHeadingCos.HasValue)
+            {
+                _smoothedHeadingSin = alpha * sinVal + (1.0 - alpha) * _smoothedHeadingSin.Value;
+                _smoothedHeadingCos = alpha * cosVal + (1.0 - alpha) * _smoothedHeadingCos.Value;
+            }
+            else
+            {
+                _smoothedHeadingSin = sinVal;
+                _smoothedHeadingCos = cosVal;
+            }
+
+            double smoothedDeg = QiblaService.NormalizeAngle(
+                Math.Atan2(_smoothedHeadingSin.Value, _smoothedHeadingCos.Value) * 180.0 / Math.PI);
+            var accuracy = reading.HeadingAccuracy;
+
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (!_isCompassSubscribed) return;
+
+                _isUpdatingHeadingFromSensor = true;
+                try
+                {
+                    _currentHeading = smoothedDeg;
+                    sliderHeading.Value = Math.Round(smoothedDeg, 0) % 360.0;
+                    txtCurrentHeading.Text = $"{smoothedDeg:0}° ({GetHeadingCardinalText(smoothedDeg)})";
+                    UpdateQiblaSensorBadge(hasTrueNorth, accuracy);
+                    ApplyCompassRotation(animate: false);
+
+                    if (accuracy is Windows.Devices.Sensors.MagnetometerAccuracy.Unreliable or Windows.Devices.Sensors.MagnetometerAccuracy.Unknown)
+                    {
+                        ShowQiblaBanner(LocalizationService.Get("Qibla_AccLow"), LocalizationService.Get("Qibla_CalibrateBtn"), "calibrate");
+                    }
+                    else if (_qiblaBannerMode == "calibrate")
+                    {
+                        HideQiblaBanner();
+                    }
+                }
+                finally
+                {
+                    _isUpdatingHeadingFromSensor = false;
+                }
+            });
+        }
+
+        private void UpdateQiblaSensorBadge(bool hasTrueNorth, Windows.Devices.Sensors.MagnetometerAccuracy? accuracy = null)
+        {
+            if (_hardwareCompass != null && _isCompassSubscribed)
+            {
+                string modeLabel = LocalizationService.Get(hasTrueNorth ? "Qibla_SensorLiveTrue" : "Qibla_SensorLiveMag");
+                string colorHex = accuracy switch
+                {
+                    Windows.Devices.Sensors.MagnetometerAccuracy.High => "#10B981",
+                    Windows.Devices.Sensors.MagnetometerAccuracy.Approximate => "#00D2B4",
+                    Windows.Devices.Sensors.MagnetometerAccuracy.Unreliable or Windows.Devices.Sensors.MagnetometerAccuracy.Unknown => "#F59E0B",
+                    _ => "#00D2B4"
+                };
+
+                txtQiblaSensorBadge.Text = modeLabel;
+                var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(colorHex));
+                dotQiblaSensor.Fill = brush;
+                txtQiblaSensorBadge.Foreground = brush;
+            }
+            else if (_hardwareCompass != null)
+            {
+                txtQiblaSensorBadge.Text = LocalizationService.Get("Qibla_SensorLiveTrue");
+                dotQiblaSensor.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
+                txtQiblaSensorBadge.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+            }
+            else
+            {
+                txtQiblaSensorBadge.Text = LocalizationService.Get("Qibla_SensorManual");
+                dotQiblaSensor.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#64748B"));
+                txtQiblaSensorBadge.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+            }
+        }
+
+        private void ShowQiblaBanner(string message, string actionLabel, string mode)
+        {
+            _qiblaBannerMode = mode;
+            txtQiblaBannerMessage.Text = message;
+            btnQiblaBannerAction.Content = actionLabel;
+            btnQiblaBannerAction.Visibility = string.IsNullOrEmpty(actionLabel) ? Visibility.Collapsed : Visibility.Visible;
+            bannerQiblaStatus.Visibility = Visibility.Visible;
+        }
+
+        private void HideQiblaBanner()
+        {
+            _qiblaBannerMode = null;
+            bannerQiblaStatus.Visibility = Visibility.Collapsed;
+        }
+
+        private void BuildCompassTicks()
+        {
+            if (_qiblaTicksBuilt) return;
+            _qiblaTicksBuilt = true;
+
+            canvasCompassTicks.Children.Clear();
+            const double cx = 103.0;
+            const double cy = 103.0;
+            const double outerR = 96.0;
+
+            for (int deg = 0; deg < 360; deg += 5)
+            {
+                bool isCardinal = deg % 90 == 0;
+                bool isMajor = deg % 30 == 0;
+                bool isMedium = deg % 15 == 0;
+
+                double length = isCardinal ? 10.0 : isMajor ? 8.0 : isMedium ? 5.5 : 3.0;
+                double innerR = outerR - length;
+                double rad = (deg - 90.0) * Math.PI / 180.0;
+
+                var line = new System.Windows.Shapes.Line
+                {
+                    X1 = cx + innerR * Math.Cos(rad),
+                    Y1 = cy + innerR * Math.Sin(rad),
+                    X2 = cx + outerR * Math.Cos(rad),
+                    Y2 = cy + outerR * Math.Sin(rad),
+                    StrokeThickness = isCardinal ? 1.8 : isMajor ? 1.2 : 0.8,
+                    Stroke = new SolidColorBrush((Color)ColorConverter.ConvertFromString(
+                        deg == 0 ? "#00D2B4" : isCardinal ? "#94A3B8" : isMajor ? "#475569" : "#283548"))
+                };
+                canvasCompassTicks.Children.Add(line);
+            }
+        }
+
+        private (double Lat, double Lon)? ResolveQiblaCoordinates()
+        {
+            // Priority: exact schedule API coords -> saved user/detected coords -> known city table
+            if (_currentMonth?.Latitude is double apiLat && _currentMonth?.Longitude is double apiLon &&
+                QiblaService.IsValidCoordinate(apiLat, apiLon))
+            {
+                return (apiLat, apiLon);
+            }
+
+            if (_settings.Latitude is double setLat && _settings.Longitude is double setLon &&
+                QiblaService.IsValidCoordinate(setLat, setLon))
+            {
+                return (setLat, setLon);
+            }
+
+            var known = QiblaService.GetKnownCoordinates(_settings.City);
+            if (known.HasValue && QiblaService.IsValidCoordinate(known.Value.Lat, known.Value.Lng))
+            {
+                return (known.Value.Lat, known.Value.Lng);
+            }
+
+            return null;
         }
 
         private void UpdateQiblaUI()
         {
-            double lat = 37.1674;
-            double lon = 38.7955;
+            BuildCompassTicks();
+            txtQiblaCityLabel.Text = string.IsNullOrWhiteSpace(_settings.City) ? _settings.Country : _settings.City;
+            UpdateQiblaSensorBadge(_hardwareCompass != null && _isCompassSubscribed);
 
-            var known = QiblaService.GetKnownCoordinates(_settings.City);
-            if (known.HasValue)
+            var coords = ResolveQiblaCoordinates();
+            if (!coords.HasValue)
             {
-                lat = known.Value.Lat;
-                lon = known.Value.Lng;
+                _qiblaHasValidCoords = false;
+                _qiblaIsAtKaaba = false;
+                _qiblaActiveLat = null;
+                _qiblaActiveLon = null;
+
+                txtQiblaDegrees.Text = "--.-°";
+                txtQiblaCardinal.Text = "--";
+                txtQiblaDistance.Text = "-- km";
+                txtQiblaCoordinates.Text = "--";
+                txtTurnGuidance.Text = LocalizationService.Get("Qibla_NoCoordsMsg");
+                txtTurnGuidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
+                badgeQiblaAlignment.Visibility = Visibility.Collapsed;
+                btnOpenQiblaMap.IsEnabled = false;
+                ShowQiblaBanner(LocalizationService.Get("Qibla_NoCoordsMsg"), LocalizationService.Get("Qibla_ChangeCityBtn"), "settings");
+                return;
             }
-            else if (_currentMonth?.Latitude != null && _currentMonth?.Longitude != null)
+
+            double lat = coords.Value.Lat;
+            double lon = coords.Value.Lon;
+            _qiblaHasValidCoords = true;
+            _qiblaActiveLat = lat;
+            _qiblaActiveLon = lon;
+            btnOpenQiblaMap.IsEnabled = true;
+
+            if (_qiblaBannerMode is "settings" or "detectError")
             {
-                lat = _currentMonth.Latitude.Value;
-                lon = _currentMonth.Longitude.Value;
-            }
-            else if (_settings.Latitude.HasValue && _settings.Longitude.HasValue)
-            {
-                lat = _settings.Latitude.Value;
-                lon = _settings.Longitude.Value;
+                HideQiblaBanner();
             }
 
             var qibla = QiblaService.Calculate(lat, lon);
             _calculatedQiblaBearing = qibla.BearingDegrees;
+            _qiblaIsAtKaaba = qibla.IsAtKaaba;
 
-            txtQiblaDegrees.Text = $"{qibla.BearingDegrees:0.0}°";
-            txtQiblaCardinal.Text = qibla.CardinalDirection;
-            txtQiblaDistance.Text = LocalizationService.Format("Qibla_Distance", $"{qibla.DistanceKm:N0}");
-            txtQiblaCoordinates.Text = $"{_settings.City}, {_settings.Country} ({lat:0.0000}° N, {lon:0.0000}° E)";
+            txtQiblaDegrees.Text = qibla.IsAtKaaba ? "--" : $"{qibla.BearingDegrees:0.0}°";
+            txtQiblaCardinal.Text = qibla.IsAtKaaba ? "●" : qibla.CardinalDirection;
+            txtQiblaDistance.Text = qibla.DistanceKm < 10
+                ? $"{qibla.DistanceKm:0.0} km"
+                : $"{qibla.DistanceKm:N0} km";
+            txtQiblaCoordinates.Text = qibla.FormattedCoordinates;
 
             ApplyCompassRotation(animate: true);
+
+            if (_isQiblaMapMode)
+            {
+                DrawQiblaMap();
+            }
         }
 
         private void ApplyCompassRotation(bool animate = true)
         {
-            // Relative angle from user heading to Kaaba
-            double relativeAngle = (_calculatedQiblaBearing - _currentHeading + 360.0) % 360.0;
+            if (!_qiblaHasValidCoords)
+            {
+                pbQiblaAlignment.Width = 0;
+                txtAlignmentPct.Text = "--";
+                return;
+            }
 
-            // Check alignment within ±6 degrees
-            double diff = Math.Abs(relativeAngle);
-            if (diff > 180.0) diff = 360.0 - diff;
-            bool isAligned = diff <= 6.0;
+            if (_qiblaIsAtKaaba)
+            {
+                badgeQiblaAlignment.Visibility = Visibility.Visible;
+                txtAlignedBadgeLabel.Text = LocalizationService.Get("Qibla_AtKaaba");
+                txtTurnGuidance.Text = LocalizationService.Get("Qibla_AtKaaba");
+                txtTurnGuidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+                pbQiblaAlignment.Width = 356.0;
+                txtAlignmentPct.Text = "100%";
+                ellipseAlignmentGlow.Opacity = 0.85;
+                ellipseAlignmentGlow.Stroke = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+                return;
+            }
+
+            double relativeAngle = QiblaService.NormalizeAngle(_calculatedQiblaBearing - _currentHeading);
+            double signedDelta = QiblaService.ShortestSignedAngleDelta(_currentHeading, _calculatedQiblaBearing);
+            double absDiff = Math.Abs(signedDelta);
+
+            bool isExact = absDiff <= 2.0;
+            bool isAligned = absDiff <= 6.0;
+
+            double proximity = Math.Clamp(1.0 - (absDiff / 180.0), 0.0, 1.0);
+            pbQiblaAlignment.Width = proximity * 356.0;
+            txtAlignmentPct.Text = $"{Math.Round(proximity * 100):0}% • ±{absDiff:0}°";
+
+            var emeraldBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
+            var tealBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
 
             if (isAligned)
             {
-                if (BadgeQiblaAlignment is { } badge) badge.Visibility = Visibility.Visible;
-                if (TxtTurnGuidance is { } guidance)
-                {
-                    guidance.Text = LocalizationService.Get("Qibla_AlignedMsg");
-                    guidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
-                }
+                badgeQiblaAlignment.Visibility = Visibility.Visible;
+                txtAlignedBadgeLabel.Text = LocalizationService.Get(isExact ? "Qibla_AlignedExact" : "Qibla_AlignedBanner");
+                txtTurnGuidance.Text = LocalizationService.Get(isExact ? "Qibla_AlignedExact" : "Qibla_AlignedMsg");
+                txtTurnGuidance.Foreground = emeraldBrush;
+                ellipseAlignmentGlow.Stroke = emeraldBrush;
+                ellipseAlignmentGlow.Opacity = isExact ? 0.9 : 0.6;
+                hubKaabaBorder.BorderBrush = emeraldBrush;
+                needleLeftFacet.Fill = emeraldBrush;
+                pbQiblaAlignment.Background = emeraldBrush;
             }
             else
             {
-                if (BadgeQiblaAlignment is { } badge) badge.Visibility = Visibility.Collapsed;
-                if (TxtTurnGuidance is { } guidance)
-                {
-                    guidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
-                    if (relativeAngle <= 180.0)
-                    {
-                        guidance.Text = LocalizationService.Format("Qibla_TurnRight", $"{relativeAngle:0}");
-                    }
-                    else
-                    {
-                        double turnLeft = 360.0 - relativeAngle;
-                        guidance.Text = LocalizationService.Format("Qibla_TurnLeft", $"{turnLeft:0}");
-                    }
-                }
+                badgeQiblaAlignment.Visibility = Visibility.Collapsed;
+                txtTurnGuidance.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CBD5E1"));
+                txtTurnGuidance.Text = signedDelta >= 0
+                    ? LocalizationService.Format("Qibla_TurnRight", $"{absDiff:0}")
+                    : LocalizationService.Format("Qibla_TurnLeft", $"{absDiff:0}");
+                ellipseAlignmentGlow.Stroke = tealBrush;
+                ellipseAlignmentGlow.Opacity = 0.12 + (proximity * 0.25);
+                hubKaabaBorder.BorderBrush = tealBrush;
+                needleLeftFacet.Fill = tealBrush;
+                pbQiblaAlignment.Background = tealBrush;
             }
+
+            // Shortest-path unwrapped rotation so crossing 359° <-> 1° never spins 358° backwards
+            double step = QiblaService.ShortestSignedAngleDelta(_displayedNeedleAngle, relativeAngle);
+            _displayedNeedleAngle += step;
 
             if (animate)
             {
-                var anim = new DoubleAnimation(qiblaNeedleRotation.Angle, relativeAngle, TimeSpan.FromMilliseconds(350))
+                var anim = new DoubleAnimation(qiblaNeedleRotation.Angle, _displayedNeedleAngle, TimeSpan.FromMilliseconds(320))
                 {
                     EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
                 };
@@ -556,12 +827,238 @@ public partial class MainWindow : Window
             }
             else
             {
-                qiblaNeedleRotation.Angle = relativeAngle;
+                qiblaNeedleRotation.BeginAnimation(RotateTransform.AngleProperty, null);
+                qiblaNeedleRotation.Angle = _displayedNeedleAngle;
             }
+        }
+
+        private void DrawQiblaMap()
+        {
+            canvasQiblaMap.Children.Clear();
+            const double w = 332.0;
+            const double h = 180.0;
+
+            static double LonToX(double lon) => ((lon + 180.0) / 360.0) * w;
+            static double LatToY(double lat) => ((90.0 - lat) / 180.0) * h;
+
+            // Equirectangular graticule (every 30°)
+            var gridBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#182235"));
+            var axisBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#26354D"));
+
+            for (int lon = -150; lon <= 150; lon += 30)
+            {
+                double x = LonToX(lon);
+                canvasQiblaMap.Children.Add(new System.Windows.Shapes.Line
+                {
+                    X1 = x, Y1 = 0, X2 = x, Y2 = h,
+                    Stroke = lon == 0 ? axisBrush : gridBrush,
+                    StrokeThickness = lon == 0 ? 1.0 : 0.7
+                });
+            }
+
+            for (int lat = -60; lat <= 60; lat += 30)
+            {
+                double y = LatToY(lat);
+                canvasQiblaMap.Children.Add(new System.Windows.Shapes.Line
+                {
+                    X1 = 0, Y1 = y, X2 = w, Y2 = y,
+                    Stroke = lat == 0 ? axisBrush : gridBrush,
+                    StrokeThickness = lat == 0 ? 1.0 : 0.7
+                });
+            }
+
+            if (!_qiblaHasValidCoords || !_qiblaActiveLat.HasValue || !_qiblaActiveLon.HasValue)
+            {
+                txtQiblaMapCaption.Text = LocalizationService.Get("Qibla_NoCoordsMsg");
+                return;
+            }
+
+            double userLat = _qiblaActiveLat.Value;
+            double userLon = _qiblaActiveLon.Value;
+            var path = QiblaService.ComputeGreatCirclePath(userLat, userLon, 64);
+
+            // Split polyline cleanly at the antimeridian (±180°)
+            var segments = new List<PointCollection>();
+            PointCollection? current = null;
+            double? prevLon = null;
+
+            foreach (var pt in path)
+            {
+                if (current == null || (prevLon.HasValue && Math.Abs(pt.Longitude - prevLon.Value) > 180.0))
+                {
+                    current = [];
+                    segments.Add(current);
+                }
+                current.Add(new Point(LonToX(pt.Longitude), LatToY(pt.Latitude)));
+                prevLon = pt.Longitude;
+            }
+
+            var routeBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
+            foreach (var seg in segments)
+            {
+                if (seg.Count < 2) continue;
+                canvasQiblaMap.Children.Add(new System.Windows.Shapes.Polyline
+                {
+                    Points = seg,
+                    Stroke = routeBrush,
+                    StrokeThickness = 1.8,
+                    StrokeDashArray = [3, 2]
+                });
+            }
+
+            // Plot User marker (teal)
+            double ux = LonToX(userLon);
+            double uy = LatToY(userLat);
+            var userHalo = new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Fill = new SolidColorBrush(Color.FromArgb(60, 0, 210, 180)) };
+            Canvas.SetLeft(userHalo, ux - 7); Canvas.SetTop(userHalo, uy - 7);
+            canvasQiblaMap.Children.Add(userHalo);
+
+            var userDot = new System.Windows.Shapes.Ellipse { Width = 6, Height = 6, Fill = routeBrush };
+            Canvas.SetLeft(userDot, ux - 3); Canvas.SetTop(userDot, uy - 3);
+            canvasQiblaMap.Children.Add(userDot);
+
+            // Plot Kaaba marker (amber)
+            double kx = LonToX(QiblaService.KaabaLongitude);
+            double ky = LatToY(QiblaService.KaabaLatitude);
+            var kaabaBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
+            var kaabaHalo = new System.Windows.Shapes.Ellipse { Width = 14, Height = 14, Fill = new SolidColorBrush(Color.FromArgb(65, 245, 158, 11)) };
+            Canvas.SetLeft(kaabaHalo, kx - 7); Canvas.SetTop(kaabaHalo, ky - 7);
+            canvasQiblaMap.Children.Add(kaabaHalo);
+
+            var kaabaDot = new System.Windows.Shapes.Ellipse { Width = 6, Height = 6, Fill = kaabaBrush };
+            Canvas.SetLeft(kaabaDot, kx - 3); Canvas.SetTop(kaabaDot, ky - 3);
+            canvasQiblaMap.Children.Add(kaabaDot);
+
+            // Labels (clamped inside canvas bounds)
+            var userLabel = new TextBlock { Text = _settings.City, FontSize = 9, FontWeight = FontWeights.SemiBold, Foreground = routeBrush };
+            Canvas.SetLeft(userLabel, Math.Clamp(ux - 24, 4, w - 70));
+            Canvas.SetTop(userLabel, uy < 18 ? uy + 8 : uy - 16);
+            canvasQiblaMap.Children.Add(userLabel);
+
+            var kaabaLabel = new TextBlock { Text = "Makkah", FontSize = 9, FontWeight = FontWeights.SemiBold, Foreground = kaabaBrush };
+            Canvas.SetLeft(kaabaLabel, Math.Clamp(kx - 18, 4, w - 50));
+            Canvas.SetTop(kaabaLabel, ky > h - 20 ? ky - 16 : ky + 8);
+            canvasQiblaMap.Children.Add(kaabaLabel);
+
+            txtQiblaMapCaption.Text = $"{QiblaService.FormatCoordinates(userLat, userLon)} → {QiblaService.FormatCoordinates(QiblaService.KaabaLatitude, QiblaService.KaabaLongitude)}";
+        }
+
+        private void BtnQiblaModeCompass_Click(object sender, RoutedEventArgs e)
+        {
+            _isQiblaMapMode = false;
+            panelQiblaCompassView.Visibility = Visibility.Visible;
+            panelQiblaMapView.Visibility = Visibility.Collapsed;
+            btnQiblaModeCompass.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F2830"));
+            btnQiblaModeCompass.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
+            btnQiblaModeMap.Background = Brushes.Transparent;
+            btnQiblaModeMap.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+        }
+
+        private void BtnQiblaModeMap_Click(object sender, RoutedEventArgs e)
+        {
+            _isQiblaMapMode = true;
+            panelQiblaCompassView.Visibility = Visibility.Collapsed;
+            panelQiblaMapView.Visibility = Visibility.Visible;
+            btnQiblaModeMap.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F2830"));
+            btnQiblaModeMap.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
+            btnQiblaModeCompass.Background = Brushes.Transparent;
+            btnQiblaModeCompass.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+            DrawQiblaMap();
+        }
+
+        private void BtnOpenQiblaMap_Click(object sender, RoutedEventArgs e)
+        {
+            if (!_qiblaActiveLat.HasValue || !_qiblaActiveLon.HasValue) return;
+            try
+            {
+                string lat = _qiblaActiveLat.Value.ToString("0.00000", System.Globalization.CultureInfo.InvariantCulture);
+                string lon = _qiblaActiveLon.Value.ToString("0.00000", System.Globalization.CultureInfo.InvariantCulture);
+                string url = $"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=16/{lat}/{lon}";
+                Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[MainWindow] Could not open map URL: {ex.Message}");
+            }
+        }
+
+        private async void BtnQiblaDetect_Click(object sender, RoutedEventArgs e)
+        {
+            btnQiblaDetect.IsEnabled = false;
+            ShowQiblaBanner(LocalizationService.Get("Qibla_Detecting"), string.Empty, "detecting");
+            try
+            {
+                var detected = await _locationDb.AutoDetectLocationAsync();
+                if (detected.HasValue)
+                {
+                    _settings.Country = detected.Value.Country;
+                    _settings.City = detected.Value.City;
+                    _settings.Latitude = null;
+                    _settings.Longitude = null;
+                    _settings.Save();
+
+                    DateTime now = DateTime.Now;
+                    _currentMonth = await _alAdhanService.GetOrFetchScheduleAsync(_settings, now.Year, now.Month);
+                    if (_currentMonth?.Latitude is double lat && _currentMonth?.Longitude is double lon)
+                    {
+                        _settings.Latitude = lat;
+                        _settings.Longitude = lon;
+                        _settings.Save();
+                    }
+
+                    if (_currentMonth != null)
+                    {
+                        _prayerEngine.LoadSchedules(_currentMonth, null);
+                    }
+
+                    HideQiblaBanner();
+                    UpdateQiblaUI();
+                    UpdateUI();
+                }
+                else
+                {
+                    ShowQiblaBanner(LocalizationService.Get("Qibla_DetectFailed"), LocalizationService.Get("Qibla_ChangeCityBtn"), "detectError");
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[MainWindow] Qibla detect failed: {ex.Message}");
+                ShowQiblaBanner(LocalizationService.Get("Qibla_DetectFailed"), LocalizationService.Get("Qibla_ChangeCityBtn"), "detectError");
+            }
+            finally
+            {
+                btnQiblaDetect.IsEnabled = true;
+            }
+        }
+
+        private void BtnQiblaBannerAction_Click(object sender, RoutedEventArgs e)
+        {
+            if (_qiblaBannerMode == "calibrate")
+            {
+                panelQiblaCalibration.Visibility = Visibility.Visible;
+            }
+            else if (_qiblaBannerMode is "settings" or "detectError")
+            {
+                SwitchToTab(AppTab.Settings);
+            }
+        }
+
+        private void BtnOpenCalibration_Click(object sender, RoutedEventArgs e)
+        {
+            panelQiblaCalibration.Visibility = panelQiblaCalibration.Visibility == Visibility.Visible
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+        }
+
+        private void BtnCloseCalibration_Click(object sender, RoutedEventArgs e)
+        {
+            panelQiblaCalibration.Visibility = Visibility.Collapsed;
         }
 
         private void SliderHeading_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
+            if (_isUpdatingHeadingFromSensor) return;
+
             _currentHeading = e.NewValue;
             if (TxtCurrentHeading is { } txt)
             {
@@ -580,9 +1077,9 @@ public partial class MainWindow : Window
 
         private void BtnPresetFaceQibla_Click(object sender, RoutedEventArgs e)
         {
-            if (SliderHeading is { } slider)
+            if (SliderHeading is { } slider && _qiblaHasValidCoords)
             {
-                slider.Value = Math.Round(_calculatedQiblaBearing, 0);
+                slider.Value = Math.Round(_calculatedQiblaBearing, 0) % 360.0;
             }
         }
 
