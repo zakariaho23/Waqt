@@ -4,6 +4,18 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.5] — 2026-12-25
+
+### ✨ New Features & Improvements
+- **Qibla Compass Revamp**: Upgraded `QiblaService` to the **WGS-84 Vincenty inverse solver** with proper `N/S` & `E/W` hemisphere formatting (`FormatCoordinates`), `IsAtKaaba` detection, shortest-path unwrapped needle rotation, circular EMA smoothing for hardware compass sensors, accuracy/calibration warnings with an inline figure-8 guide, a real-time alignment proximity meter, a **72-tick precision dial**, a **Compass | Path Map** toggle plotting the true great-circle geodesic curve with **Open in Maps** (OpenStreetMap), and one-click **Detect** location support — localized across English, Arabic (RTL), and Turkish.
+- **Sensor Lifecycle & Power Efficiency**: Hardware compass `ReadingChanged` now only subscribes while the Qibla tab is open and visible, unsubscribing on tab switch, hide, and close.
+
+### 🐛 Bug Fixes
+- **Monthly Tab Crash (`MultiDataTrigger`)**: Fixed an `InvalidOperationException` (`Must have non-null value for 'Binding'`) in `MonthlyDayRowStyle` in `Resources/Theme.xaml` by replacing `Property="IsMouseOver"` with `Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}"`.
+- **Qibla Proximity Label Spacing**: Added `LastChildFill="False"` on the alignment meter header `DockPanel` so the label and percentage align cleanly at opposite edges.
+
+---
+
 ## [1.1.4] — 2026-12-25
 
 ### ✨ Improvements & Polish
