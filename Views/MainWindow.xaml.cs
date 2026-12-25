@@ -38,6 +38,7 @@ public partial class MainWindow : Window
         private Border? BannerUpdateAvailable => (Border?)FindName("bannerUpdateAvailable");
         private TextBlock? TxtUpdateBannerText => (TextBlock?)FindName("txtUpdateBannerText");
         private Button? BtnUpdateNow => (Button?)FindName("btnUpdateNow");
+        private Button? BtnSettingsUpdateNow => (Button?)FindName("btnSettingsUpdateNow");
         private TextBlock? TxtAppVersion => (TextBlock?)FindName("txtAppVersion");
         private TextBlock? TxtUpdateStatus => (TextBlock?)FindName("txtUpdateStatus");
         private Button? BtnCheckUpdates => (Button?)FindName("btnCheckUpdates");
@@ -1558,6 +1559,7 @@ public partial class MainWindow : Window
         {
             if (!string.IsNullOrEmpty(result.ErrorMessage))
             {
+                if (BtnSettingsUpdateNow is { } hiddenBtn) hiddenBtn.Visibility = Visibility.Collapsed;
                 if (TxtUpdateStatus is { } errTxt)
                 {
                     errTxt.Text = result.ErrorMessage;
@@ -1577,14 +1579,20 @@ public partial class MainWindow : Window
                 {
                     banner.Visibility = Visibility.Visible;
                 }
+                if (BtnSettingsUpdateNow is { } settingsUpdateBtn)
+                {
+                    settingsUpdateBtn.Visibility = Visibility.Visible;
+                    settingsUpdateBtn.IsEnabled = true;
+                }
                 if (TxtUpdateStatus is { } statusTxt)
                 {
-                    statusTxt.Text = $"v{result.LatestVersion} available — see Today tab to update";
+                    statusTxt.Text = $"v{result.LatestVersion} available";
                     statusTxt.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
                 }
             }
             else
             {
+                if (BtnSettingsUpdateNow is { } hiddenBtn) hiddenBtn.Visibility = Visibility.Collapsed;
                 if (TxtUpdateStatus is { } statusTxt)
                 {
                     statusTxt.Text = $"Up to date (v{result.CurrentVersion}) ✓";
@@ -1619,49 +1627,47 @@ public partial class MainWindow : Window
 
             _isUpdating = true;
             if (BtnUpdateNow is { } updateBtn) updateBtn.IsEnabled = false;
+            if (BtnSettingsUpdateNow is { } settingsBtn) settingsBtn.IsEnabled = false;
 
             try
             {
                 var progress = new Progress<double>(pct =>
                 {
-                    if (TxtUpdateBannerText is { } bannerTxt)
-                    {
-                        bannerTxt.Text = $"Downloading v{_availableUpdate.LatestVersion}... {pct:0}%";
-                    }
+                    string dlText = $"Downloading v{_availableUpdate.LatestVersion}... {pct:0}%";
+                    if (TxtUpdateBannerText is { } bannerTxt) bannerTxt.Text = dlText;
+                    if (TxtUpdateStatus is { } statusTxt) statusTxt.Text = dlText;
                 });
 
-                if (TxtUpdateBannerText is { } startTxt)
-                {
-                    startTxt.Text = $"Downloading v{_availableUpdate.LatestVersion}...";
-                }
+                string startText = $"Downloading v{_availableUpdate.LatestVersion}...";
+                if (TxtUpdateBannerText is { } startTxt) startTxt.Text = startText;
+                if (TxtUpdateStatus is { } startStatusTxt) startStatusTxt.Text = startText;
 
                 bool launched = await _updateService.DownloadAndApplyUpdateAsync(_availableUpdate, progress);
                 if (launched)
                 {
-                    if (TxtUpdateBannerText is { } restartTxt)
-                    {
-                        restartTxt.Text = "Installing update & restarting...";
-                    }
+                    const string restartText = "Installing update & restarting...";
+                    if (TxtUpdateBannerText is { } restartTxt) restartTxt.Text = restartText;
+                    if (TxtUpdateStatus is { } restartStatusTxt) restartStatusTxt.Text = restartText;
                     _notificationService.StopAudio();
                     System.Windows.Application.Current.Shutdown();
                 }
                 else
                 {
-                    if (TxtUpdateBannerText is { } failTxt)
-                    {
-                        failTxt.Text = "Update failed — try downloading from GitHub";
-                    }
+                    const string failText = "Update failed — try downloading from GitHub";
+                    if (TxtUpdateBannerText is { } failTxt) failTxt.Text = failText;
+                    if (TxtUpdateStatus is { } failStatusTxt) failStatusTxt.Text = failText;
                     if (BtnUpdateNow is { } btn) btn.IsEnabled = true;
+                    if (BtnSettingsUpdateNow is { } sBtn) sBtn.IsEnabled = true;
                 }
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"[MainWindow] Update error: {ex.Message}");
-                if (TxtUpdateBannerText is { } errTxt)
-                {
-                    errTxt.Text = "Update download failed";
-                }
+                const string errText = "Update download failed";
+                if (TxtUpdateBannerText is { } errTxt) errTxt.Text = errText;
+                if (TxtUpdateStatus is { } errStatusTxt) errStatusTxt.Text = errText;
                 if (BtnUpdateNow is { } btn) btn.IsEnabled = true;
+                if (BtnSettingsUpdateNow is { } sBtn) sBtn.IsEnabled = true;
             }
             finally
             {

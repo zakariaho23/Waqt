@@ -1170,11 +1170,14 @@
 
                                         <!-- App Version & Check for Updates -->
                                         <DockPanel Margin="0,0,0,6">
-                                            <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                                            <StackPanel DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,4,0,0">
                                                 <TextBlock x:Name="txtAppVersion" Text="Version 1.0.1" FontSize="11" FontWeight="SemiBold" Foreground="#F8FAFC" />
-                                                <TextBlock x:Name="txtUpdateStatus" Text="Check GitHub for new releases" FontSize="9.5" Foreground="#64748B" />
+                                                <TextBlock x:Name="txtUpdateStatus" Text="Check GitHub for new releases" FontSize="9.5" Foreground="#64748B" TextWrapping="Wrap" />
                                             </StackPanel>
-                                            <Button x:Name="btnCheckUpdates" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Content="{DynamicResource Loc_Set_CheckUpdates}" Click="BtnCheckUpdates_Click" HorizontalAlignment="Right" />
+                                            <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                <Button x:Name="btnCheckUpdates" Style="{StaticResource AccentOutlineButtonStyle}" Content="{DynamicResource Loc_Set_CheckUpdates}" Click="BtnCheckUpdates_Click" />
+                                                <Button x:Name="btnSettingsUpdateNow" Style="{StaticResource PrimaryCtaButtonStyle}" Height="26" Padding="10,0" FontSize="10.5" Content="{DynamicResource Loc_Dash_UpdateBtn}" Click="BtnUpdateNow_Click" HorizontalAlignment="Stretch" Margin="0,6,0,0" Visibility="Collapsed" />
+                                            </StackPanel>
                                         </DockPanel>
 
                                         <!-- Attribution Line -->
