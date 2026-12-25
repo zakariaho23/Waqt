@@ -4,6 +4,15 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.3] — 2026-12-25
+
+### 🎨 UI Polish
+- **Today Dashboard Fluent Refinement**: Adjusted the tray flyout to `404×656` so the Hero countdown, 6 prayer rows, Daily Verse card, and footer fit cleanly without scrolling in normal view.
+- **Prayer Row Hover & Active States**: Added `PrayerRowCardStyle` (`IsMouseOver` hover highlights and `Tag="Next"` active row styling) in `Resources/Theme.xaml` and refactored `UpdatePrayerRow` so hover states stay responsive on every row.
+- **Hero & Daily Verse Cards**: Refined Hero card top-edge border highlight, spacing, and tabular countdown proportions, and tightened the Daily Verse card with `DashboardCardStyle`.
+
+---
+
 ## [1.1.2] — 2026-12-02
 
 ### 🎨 Visual & Assets
