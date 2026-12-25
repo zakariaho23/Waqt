@@ -4,6 +4,17 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.6] — 2026-12-25
+
+### ✨ Improvements
+- **Settings Update Button**: Added an **Update** button directly below **Check for Updates** in Settings that appears only when a new release is available, stays hidden when up to date or on check errors, and stays synced with download progress.
+
+### 🐛 Fixes & Code Quality
+- **`PrayerEngineService` Diagnostics & Offset Fix**: Applied `PrayerType.Isha` minute offset to yesterday's Isha during pre-Fajr progress calculation, simplified `GetTomorrowFajrDateTime` (`??=`), `FindDaySchedule`, `FirePrayerEvents`, and `Tick` (`[^1]`), and added `StringComparison.Ordinal` in `PruneFiredSets`.
+- **Compact Primary Button Padding**: Added `Padding="{TemplateBinding Padding}"` to `PrimaryCtaButtonStyle` in `Resources/Theme.xaml`.
+
+---
+
 ## [1.1.5] — 2026-12-25
 
 ### ✨ New Features & Improvements
