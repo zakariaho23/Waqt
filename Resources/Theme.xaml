@@ -1988,4 +1988,164 @@
         <Setter Property="Padding" Value="12,9" />
     </Style>
 
+    <!-- Fluent Settings Section Card -->
+    <Style x:Key="SettingsSectionCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="#121824" />
+        <Setter Property="BorderBrush" Value="#1E2638" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="13,11" />
+        <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+
+    <!-- Section Header Label -->
+    <Style x:Key="SectionHeaderLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlock}">
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource AccentCyanBrush}" />
+    </Style>
+
+    <!-- Accent Outline Action Button -->
+    <Style x:Key="AccentOutlineButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#162030" />
+        <Setter Property="BorderBrush" Value="#00D2B4" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#00D2B4" />
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="7"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#122D37" />
+                            <Setter TargetName="bd" Property="BorderBrush" Value="#1DE4C6" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#0C2228" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Subtle Secondary Action Button -->
+    <Style x:Key="SubtleSecondaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#182132" />
+        <Setter Property="BorderBrush" Value="#263349" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#E2E8F0" />
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="9,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="7"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#202C42" />
+                            <Setter TargetName="bd" Property="BorderBrush" Value="#364663" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#121824" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.45" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Primary CTA Button -->
+    <Style x:Key="PrimaryCtaButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#00D2B4" />
+        <Setter Property="Foreground" Value="#0B0F17" />
+        <Setter Property="FontFamily" Value="{StaticResource PrimaryFont}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="9">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#1DE4C6" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#00B398" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Fluent Monthly Timetable Row -->
+    <Style x:Key="MonthlyDayRowStyle" TargetType="Border">
+        <Setter Property="Height" Value="35" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Background" Value="#121824" />
+        <Setter Property="BorderBrush" Value="#1E2638" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Margin" Value="0,1.5" />
+        <Setter Property="Padding" Value="8,0" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#182132" />
+                <Setter Property="BorderBrush" Value="#2B3952" />
+            </Trigger>
+            <DataTrigger Binding="{Binding IsToday}" Value="True">
+                <Setter Property="Background" Value="#0E232B" />
+                <Setter Property="BorderBrush" Value="#00D2B4" />
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsToday}" Value="True" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Background" Value="#122C36" />
+                <Setter Property="BorderBrush" Value="#1DE4C6" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
 </ResourceDictionary>

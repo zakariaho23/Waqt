@@ -617,24 +617,24 @@
                     <!-- ==================================================== -->
                     <Grid x:Name="QiblaPanel" Visibility="Collapsed" Background="#0B0F17">
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <StackPanel Margin="14,10,14,14" HorizontalAlignment="Center">
-                                <TextBlock Text="{DynamicResource Loc_Qibla_Title}" FontSize="11" FontWeight="Bold" Foreground="#00D2B4" HorizontalAlignment="Center" Margin="0,0,0,3" />
-                                <TextBlock x:Name="txtQiblaSubtitle" Text="{DynamicResource Loc_Qibla_Subtitle}" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                            <StackPanel Margin="14,8,14,10" HorizontalAlignment="Center">
+                                <TextBlock Text="{DynamicResource Loc_Qibla_Title}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="11" HorizontalAlignment="Center" Margin="0,0,0,2" />
+                                <TextBlock x:Name="txtQiblaSubtitle" Text="{DynamicResource Loc_Qibla_Subtitle}" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,0,0,6" />
 
                                 <!-- Live Alignment Status Banner -->
-                                <Border x:Name="badgeQiblaAlignment" Background="#0E2D27" BorderBrush="#10B981" BorderThickness="1" CornerRadius="16" Padding="12,5" HorizontalAlignment="Center" Margin="0,0,0,6" Visibility="Collapsed">
+                                <Border x:Name="badgeQiblaAlignment" Background="#0E2D27" BorderBrush="#10B981" BorderThickness="1" CornerRadius="16" Padding="12,4" HorizontalAlignment="Center" Margin="0,0,0,6" Visibility="Collapsed">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="12" Height="12" Stretch="Uniform" Fill="#10B981" Margin="0,0,6,0" VerticalAlignment="Center"
                                               Data="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M10,17L19,8L17.59,6.58L10,14.17L6.41,10.59L5,12L10,17Z" />
-                                        <TextBlock Text="{DynamicResource Loc_Qibla_AlignedBanner}" FontSize="11" FontWeight="Bold" Foreground="#10B981" VerticalAlignment="Center" />
+                                        <TextBlock Text="{DynamicResource Loc_Qibla_AlignedBanner}" FontSize="10.5" FontWeight="Bold" Foreground="#10B981" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Directional Turning Advice -->
-                                <TextBlock x:Name="txtTurnGuidance" Text="Calculating Qibla direction..." FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,10" Width="330" TextWrapping="Wrap" />
+                                <TextBlock x:Name="txtTurnGuidance" Text="Calculating Qibla direction..." FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,8" Width="340" TextWrapping="Wrap" />
 
                                 <!-- Circular Compass Dial Surface (200x200, always LTR so N/E/S/W & angles stay true) -->
-                                <Grid Width="200" Height="200" Margin="0,0,0,12" HorizontalAlignment="Center" FlowDirection="LeftToRight">
+                                <Grid Width="200" Height="200" Margin="0,0,0,10" HorizontalAlignment="Center" FlowDirection="LeftToRight">
                                     <!-- Outer Precision Astrolabe Rim -->
                                     <Ellipse Stroke="#1E2638" StrokeThickness="2.5" Fill="#121824" />
                                     <!-- Subtle inner rings & ticks -->
@@ -689,56 +689,56 @@
                                 </Grid>
 
                                 <!-- Digital Angle & Location Readout Card -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="14,10" Width="338" Margin="0,0,0,8">
+                                <Border Style="{StaticResource DashboardCardStyle}" Padding="14,9" Width="352" Margin="0,0,0,8">
                                     <StackPanel HorizontalAlignment="Center">
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <TextBlock x:Name="txtQiblaDegrees" Text="--.-°" FontSize="30" FontWeight="SemiBold" Foreground="#00D2B4" Typography.NumeralAlignment="Tabular" />
-                                            <Border Background="#1A2232" CornerRadius="4" Padding="6,2" Margin="10,0,0,5" VerticalAlignment="Bottom">
-                                                <TextBlock x:Name="txtQiblaCardinal" Text="--" FontSize="13" FontWeight="Bold" Foreground="#F8FAFC" />
+                                            <TextBlock x:Name="txtQiblaDegrees" Text="--.-°" FontSize="28" FontWeight="SemiBold" Foreground="#00D2B4" Typography.NumeralAlignment="Tabular" />
+                                            <Border Background="#1A2232" CornerRadius="5" Padding="6,2" Margin="10,0,0,5" VerticalAlignment="Bottom">
+                                                <TextBlock x:Name="txtQiblaCardinal" Text="--" FontSize="12.5" FontWeight="Bold" Foreground="#F8FAFC" />
                                             </Border>
                                         </StackPanel>
 
-                                        <TextBlock x:Name="txtQiblaDistance" Text="-- km to Holy Kaaba, Makkah" FontSize="11.5" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,2,0,0" />
-                                        <TextBlock x:Name="txtQiblaCoordinates" Text="Latitude: -- • Longitude: --" FontSize="10" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,3,0,0" />
+                                        <TextBlock x:Name="txtQiblaDistance" Text="-- km to Holy Kaaba, Makkah" FontSize="11" Foreground="#CBD5E1" HorizontalAlignment="Center" Margin="0,1,0,0" />
+                                        <TextBlock x:Name="txtQiblaCoordinates" Text="Latitude: -- • Longitude: --" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,2,0,0" />
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Orientation Calibration / Device Heading Controls -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Width="338" Margin="0,0,0,8">
+                                <Border Style="{StaticResource DashboardCardStyle}" Padding="12,9" Width="352" Margin="0,0,0,8">
                                     <StackPanel>
                                         <DockPanel Margin="0,0,0,4">
-                                            <TextBlock Text="{DynamicResource Loc_Qibla_OrientationTitle}" FontSize="9.5" FontWeight="Bold" Foreground="#00D2B4" DockPanel.Dock="Left" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_OrientationTitle}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="9.5" DockPanel.Dock="Left" VerticalAlignment="Center" />
                                             <TextBlock x:Name="txtCurrentHeading" Text="0° (Facing North)" FontSize="10.5" FontWeight="SemiBold" Foreground="#F8FAFC" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                         </DockPanel>
                                         
                                         <!-- Heading Slider (0° - 359°) -->
-                                        <Slider x:Name="sliderHeading" FlowDirection="LeftToRight" Minimum="0" Maximum="359" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderHeading_ValueChanged" Margin="0,2,0,6" />
+                                        <Slider x:Name="sliderHeading" FlowDirection="LeftToRight" Minimum="0" Maximum="359" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderHeading_ValueChanged" Margin="0,1,0,6" />
                                         
                                         <!-- Quick Orientation Presets -->
                                         <Grid FlowDirection="LeftToRight">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="5" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="5" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="5" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="5" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Content="N (0°)" Click="BtnPresetHeading_Click" Tag="0" Height="24" FontSize="9.5" Background="#1A2232" BorderBrush="#1E2638" Foreground="#94A3B8" Padding="0" Cursor="Hand" />
-                                            <Button Grid.Column="2" Content="E (90°)" Click="BtnPresetHeading_Click" Tag="90" Height="24" FontSize="9.5" Background="#1A2232" BorderBrush="#1E2638" Foreground="#94A3B8" Padding="0" Cursor="Hand" />
-                                            <Button Grid.Column="4" Content="S (180°)" Click="BtnPresetHeading_Click" Tag="180" Height="24" FontSize="9.5" Background="#1A2232" BorderBrush="#1E2638" Foreground="#94A3B8" Padding="0" Cursor="Hand" />
-                                            <Button Grid.Column="6" Content="W (270°)" Click="BtnPresetHeading_Click" Tag="270" Height="24" FontSize="9.5" Background="#1A2232" BorderBrush="#1E2638" Foreground="#94A3B8" Padding="0" Cursor="Hand" />
-                                            <Button Grid.Column="8" Content="{DynamicResource Loc_Qibla_AlignBtn}" Click="BtnPresetFaceQibla_Click" Height="24" FontSize="9.5" FontWeight="SemiBold" Background="#0F2830" BorderBrush="#00D2B4" Foreground="#00D2B4" Padding="6,0" Cursor="Hand" ToolTip="Set heading to match Qibla bearing" />
+                                            <Button Grid.Column="0" Content="N (0°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="0" Height="25" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="2" Content="E (90°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="90" Height="25" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="4" Content="S (180°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="180" Height="25" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="6" Content="W (270°)" Style="{StaticResource SubtleSecondaryButtonStyle}" Click="BtnPresetHeading_Click" Tag="270" Height="25" FontSize="9.5" Padding="0" />
+                                            <Button Grid.Column="8" Content="{DynamicResource Loc_Qibla_AlignBtn}" Style="{StaticResource AccentOutlineButtonStyle}" Click="BtnPresetFaceQibla_Click" Height="25" FontSize="9.5" Padding="8,0" ToolTip="Set heading to match Qibla bearing" />
                                         </Grid>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Helpful Guidance Tip -->
                                 <TextBlock Text="{DynamicResource Loc_Qibla_Tip}"
-                                           FontSize="10" Foreground="#64748B" TextAlignment="Center" TextWrapping="Wrap" Margin="10,2,10,0" Width="324" />
+                                           FontSize="10" Foreground="#64748B" TextAlignment="Center" TextWrapping="Wrap" Margin="10,0,10,0" Width="340" />
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
@@ -756,16 +756,14 @@
                         <!-- Header Strip -->
                         <DockPanel Grid.Row="0" Margin="14,10,14,8">
                             <StackPanel DockPanel.Dock="Left">
-                                <TextBlock x:Name="txtMonthlyTitle" Text="November 2026 Imsakiyah" FontSize="13.5" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                                <TextBlock x:Name="txtMonthlyTitle" Text="November 2026 Imsakiyah" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" />
                                 <TextBlock x:Name="txtMonthlyHijri" Text="Jumada I - Jumada II 1448" FontSize="10.5" Foreground="#94A3B8" />
                             </StackPanel>
                             
                             <!-- Copy Monthly Schedule Button -->
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <TextBlock x:Name="txtCopyFeedback" Text="{DynamicResource Loc_Dash_Copied}" FontSize="10.5" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,6,0" Visibility="Collapsed" />
-                                <Button x:Name="btnCopyMonth" Click="BtnCopyMonth_Click"
-                                        Background="#121824" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
-                                        Height="26" Padding="9,0" FontSize="10.5" FontWeight="SemiBold" Cursor="Hand" ToolTip="Copy entire monthly timetable to clipboard">
+                                <Button x:Name="btnCopyMonth" Style="{StaticResource AccentOutlineButtonStyle}" Click="BtnCopyMonth_Click" ToolTip="Copy entire monthly timetable to clipboard">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Width="10" Height="10" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,5,0"
                                               Data="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
@@ -776,7 +774,7 @@
                         </DockPanel>
 
                         <!-- Table Column Headers (All 7 Columns) -->
-                        <Border Grid.Row="1" Background="#121824" BorderBrush="#1E2638" BorderThickness="0,1,0,1" Margin="10,0,10,4" Padding="8,5">
+                        <Border Grid.Row="1" Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="8" Margin="12,0,12,5" Padding="8,6">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="58" />
@@ -798,25 +796,11 @@
                         </Border>
 
                         <!-- Scrollable Days List -->
-                        <ScrollViewer Grid.Row="2" Margin="10,0,10,6" VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer x:Name="scrollMonthlyDays" Grid.Row="2" Margin="12,0,12,6" VerticalScrollBarVisibility="Auto">
                             <ItemsControl x:Name="icMonthlyDays">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Height="34" CornerRadius="6" Margin="0,1" Padding="8,0"
-                                                Background="{Binding IsToday, Converter={x:Null}, FallbackValue='#121824'}"
-                                                BorderThickness="1">
-                                            <Border.Style>
-                                                <Style TargetType="Border">
-                                                    <Setter Property="Background" Value="#121824" />
-                                                    <Setter Property="BorderBrush" Value="#1E2638" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsToday}" Value="True">
-                                                            <Setter Property="Background" Value="#0E232B" />
-                                                            <Setter Property="BorderBrush" Value="#00D2B4" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Border.Style>
+                                        <Border Style="{StaticResource MonthlyDayRowStyle}">
                                             <Grid VerticalAlignment="Center">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="58" />
@@ -831,12 +815,12 @@
                                                     <TextBlock Text="{Binding DateString}" FontSize="10" FontWeight="SemiBold" Foreground="#F8FAFC" />
                                                     <TextBlock Text="{Binding HijriString}" FontSize="8" Foreground="#64748B" />
                                                 </StackPanel>
-                                                <TextBlock Grid.Column="1" Text="{Binding Fajr}" FontSize="10" Foreground="#00D2B4" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="2" Text="{Binding Sunrise}" FontSize="10" Foreground="#94A3B8" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="3" Text="{Binding Dhuhr}" FontSize="10" Foreground="#F8FAFC" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="4" Text="{Binding Asr}" FontSize="10" Foreground="#F8FAFC" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="5" Text="{Binding Maghrib}" FontSize="10" Foreground="#F59E0B" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="6" Text="{Binding Isha}" FontSize="10" Foreground="#818CF8" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Fajr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#00D2B4" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Sunrise}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#94A3B8" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Dhuhr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#F8FAFC" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Asr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#F8FAFC" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="5" Text="{Binding Maghrib}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#F59E0B" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="6" Text="{Binding Isha}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#818CF8" TextAlignment="Center" VerticalAlignment="Center" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -858,13 +842,11 @@
                         <ScrollViewer Grid.Row="0" Margin="14,6,14,4" VerticalScrollBarVisibility="Auto">
                             <StackPanel Margin="0,0,6,10">
                                 <!-- Section 1: Location -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                                <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
                                         <DockPanel Margin="0,0,0,8">
-                                            <TextBlock Text="{DynamicResource Loc_Set_LocationHeader}" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" VerticalAlignment="Center" />
-                                            <Button x:Name="btnAutoDetect" DockPanel.Dock="Right" Click="BtnAutoDetect_Click"
-                                                    Background="#1A2232" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
-                                                    Height="22" Padding="8,0" FontSize="10" FontWeight="SemiBold" Cursor="Hand" HorizontalAlignment="Right"
+                                            <TextBlock Text="{DynamicResource Loc_Set_LocationHeader}" Style="{StaticResource SectionHeaderLabelStyle}" VerticalAlignment="Center" />
+                                            <Button x:Name="btnAutoDetect" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="23" Padding="8,0" FontSize="10" Click="BtnAutoDetect_Click" HorizontalAlignment="Right"
                                                     ToolTip="Auto-detect current location via IP">
                                                 <StackPanel Orientation="Horizontal">
                                                     <Path Width="10" Height="10" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,4,0"
@@ -891,9 +873,7 @@
                                         </Grid>
 
                                         <DockPanel Margin="0,4,0,6">
-                                            <Button x:Name="btnVerifyLocation" DockPanel.Dock="Left" Content="{DynamicResource Loc_Set_FetchVerify}" Click="BtnVerifyLocation_Click"
-                                                    Background="#1A2232" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
-                                                    Height="24" Padding="9,0" FontSize="10.5" FontWeight="SemiBold" Cursor="Hand" />
+                                            <Button x:Name="btnVerifyLocation" DockPanel.Dock="Left" Style="{StaticResource AccentOutlineButtonStyle}" Height="25" Content="{DynamicResource Loc_Set_FetchVerify}" Click="BtnVerifyLocation_Click" />
                                             <TextBlock x:Name="lblResolvedTimezone" DockPanel.Dock="Right" Text="Europe/Istanbul" 
                                                        FontSize="10" Foreground="#94A3B8" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                         </DockPanel>
@@ -903,9 +883,9 @@
                                 </Border>
 
                                 <!-- Section 2: Calculation Method -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                                <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
-                                        <TextBlock Text="{DynamicResource Loc_Set_MethodHeader}" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,8" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_MethodHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,8" />
                                         <TextBlock Text="{DynamicResource Loc_Set_Method}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbMethod" Height="30" Margin="0,0,0,8">
                                             <ComboBoxItem Tag="13" IsSelected="True" Content="13 — Diyanet İşleri Başkanlığı (Turkey)" />
@@ -925,9 +905,9 @@
                                 </Border>
 
                                 <!-- Section 3: Display & Clock Formats -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                                <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
-                                        <TextBlock Text="{DynamicResource Loc_Set_DisplayHeader}" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,6" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_DisplayHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,6" />
                                         <TextBlock Text="{DynamicResource Loc_Set_Language}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbLanguage" Height="30" Margin="0,0,0,8" SelectionChanged="CmbLanguage_SelectionChanged">
                                             <ComboBoxItem Tag="en" IsSelected="True" Content="English (LTR)" />
@@ -940,9 +920,9 @@
                                 </Border>
 
                                 <!-- Section 4: Notifications & Audio -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                                <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
-                                        <TextBlock Text="{DynamicResource Loc_Set_NotifHeader}" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,6" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_NotifHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,6" />
                                         <CheckBox x:Name="chkToastEnabled" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_Toast}" IsChecked="True" Margin="0,0,0,4" />
                                         <CheckBox x:Name="chkAthanEnabled" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_PlayAthan}" IsChecked="True" Margin="0,0,0,4" />
                                         <CheckBox x:Name="chkAutoPauseMedia" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_AutoPause}" IsChecked="True" Margin="0,0,0,4" />
@@ -980,22 +960,20 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBox x:Name="txtAudioPath" Text="Built-in Harmonic Chime" IsReadOnly="True" Height="28" VerticalContentAlignment="Center" FontSize="10.5" />
-                                            <Button Grid.Column="2" Content="{DynamicResource Loc_Set_Browse}" Click="BtnBrowseAudio_Click" Height="28" Padding="9,0" Background="#1A2232" Foreground="#F8FAFC" BorderBrush="#1E2638" BorderThickness="1" Cursor="Hand" />
+                                            <Button Grid.Column="2" Style="{StaticResource SubtleSecondaryButtonStyle}" Height="28" Content="{DynamicResource Loc_Set_Browse}" Click="BtnBrowseAudio_Click" />
                                         </Grid>
                                         
                                         <DockPanel>
                                             <Button Content="{DynamicResource Loc_Set_ResetChime}" Click="BtnResetAudio_Click" Background="Transparent" BorderThickness="0" Foreground="#00D2B4" FontSize="10.5" HorizontalAlignment="Left" Cursor="Hand" />
-                                            <Button x:Name="btnTestAudioPreview" DockPanel.Dock="Right" Content="{DynamicResource Loc_Set_TestAthan}" Click="BtnTestAlert_Click"
-                                                    Background="#1A2232" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
-                                                    Height="24" Padding="8,0" FontSize="10.5" FontWeight="SemiBold" Cursor="Hand" HorizontalAlignment="Right" />
+                                            <Button x:Name="btnTestAudioPreview" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="25" Content="{DynamicResource Loc_Set_TestAthan}" Click="BtnTestAlert_Click" HorizontalAlignment="Right" />
                                         </DockPanel>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- Section 5: Mosque Minute Offsets Calibration -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,10">
+                                <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
-                                        <TextBlock Text="{DynamicResource Loc_Set_OffsetsHeader}" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,4" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_OffsetsHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,4" />
                                         <TextBlock Text="{DynamicResource Loc_Set_OffsetsSub}" FontSize="10" Foreground="#64748B" Margin="0,0,0,8" />
                                         <Grid>
                                             <Grid.RowDefinitions>
@@ -1040,9 +1018,9 @@
                                 </Border>
 
                                 <!-- Section 6: System Integration -->
-                                <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,6">
+                                <Border Style="{StaticResource SettingsSectionCardStyle}" Margin="0,0,0,6">
                                     <StackPanel>
-                                        <TextBlock Text="{DynamicResource Loc_Set_SystemHeader}" FontSize="10" FontWeight="Bold" Foreground="#00D2B4" Margin="0,0,0,6" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_SystemHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,6" />
                                         <CheckBox x:Name="chkLaunchStartup" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_LaunchStartup}" IsChecked="False" Margin="0,0,0,6" />
                                         <CheckBox x:Name="chkGlobalHotkey" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_EnableHotkey}" IsChecked="True" Margin="0,0,0,6" />
 
@@ -1057,7 +1035,7 @@
                                             <TextBox x:Name="txtHotkeyBox" Text="Alt + Shift + W" FlowDirection="LeftToRight" IsReadOnly="True" Height="28" VerticalContentAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#00D2B4" Cursor="Hand"
                                                      PreviewKeyDown="TxtHotkeyBox_PreviewKeyDown" GotFocus="TxtHotkeyBox_GotFocus" LostFocus="TxtHotkeyBox_LostFocus"
                                                      ToolTip="Click here and press a shortcut like Alt + Shift + W" />
-                                            <Button Grid.Column="2" Content="{DynamicResource Loc_Set_Reset}" Click="BtnResetHotkey_Click" Height="28" Padding="9,0" Background="#1A2232" Foreground="#F8FAFC" BorderBrush="#1E2638" BorderThickness="1" Cursor="Hand" ToolTip="Reset to Alt + Shift + W" />
+                                            <Button Grid.Column="2" Style="{StaticResource SubtleSecondaryButtonStyle}" Height="28" Content="{DynamicResource Loc_Set_Reset}" Click="BtnResetHotkey_Click" ToolTip="Reset to Alt + Shift + W" />
                                         </Grid>
                                         <TextBlock x:Name="txtHotkeyStatus" Text="Active: Alt + Shift + W" FontSize="9.5" Foreground="#10B981" TextWrapping="Wrap" Margin="0,0,0,8" />
 
@@ -1067,9 +1045,7 @@
                                                 <TextBlock x:Name="txtAppVersion" Text="Version 1.0.1" FontSize="11" FontWeight="SemiBold" Foreground="#F8FAFC" />
                                                 <TextBlock x:Name="txtUpdateStatus" Text="Check GitHub for new releases" FontSize="9.5" Foreground="#64748B" />
                                             </StackPanel>
-                                            <Button x:Name="btnCheckUpdates" DockPanel.Dock="Right" Content="{DynamicResource Loc_Set_CheckUpdates}" Click="BtnCheckUpdates_Click"
-                                                    Background="#1A2232" BorderBrush="#00D2B4" BorderThickness="1" Foreground="#00D2B4"
-                                                    Height="26" Padding="10,0" FontSize="10.5" FontWeight="SemiBold" Cursor="Hand" HorizontalAlignment="Right" />
+                                            <Button x:Name="btnCheckUpdates" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Content="{DynamicResource Loc_Set_CheckUpdates}" Click="BtnCheckUpdates_Click" HorizontalAlignment="Right" />
                                         </DockPanel>
 
                                         <!-- Attribution Line -->
@@ -1086,17 +1062,7 @@
                             <StackPanel>
                                 <TextBlock x:Name="lblSaveStatus" Text="{DynamicResource Loc_Set_SavedMsg}" FontSize="11" Foreground="#10B981"
                                            HorizontalAlignment="Center" Margin="0,0,0,4" Visibility="Collapsed" />
-                                <Button x:Name="btnSaveSettings" Content="{DynamicResource Loc_Set_SaveApply}" Click="BtnSaveSettings_Click"
-                                        Background="#00D2B4" Foreground="#0B0F17" FontWeight="Bold" FontSize="12.5"
-                                        Height="36" Cursor="Hand">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            </Border>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                </Button>
+                                <Button x:Name="btnSaveSettings" Style="{StaticResource PrimaryCtaButtonStyle}" Height="36" Content="{DynamicResource Loc_Set_SaveApply}" Click="BtnSaveSettings_Click" />
                             </StackPanel>
                         </Border>
                     </Grid>

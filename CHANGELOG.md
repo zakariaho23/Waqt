@@ -4,6 +4,16 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.4] — 2026-12-25
+
+### ✨ Improvements & Polish
+- **Reopen to Today Tab**: Reopening Waqt after closing/hiding the flyout now automatically resets to the **Today** tab (`ShowFlyout(resetToHome: true)`), while tray right-click → **Settings** still opens Settings directly.
+- **Fluent Polish (Qibla, Monthly & Settings)**: Added reusable Fluent styles in `Resources/Theme.xaml` (`SettingsSectionCardStyle`, `SectionHeaderLabelStyle`, `AccentOutlineButtonStyle`, `SubtleSecondaryButtonStyle`, `PrimaryCtaButtonStyle`, `MonthlyDayRowStyle`) and applied consistent card depth, button styles, hover/active states, and spacing across all three tabs.
+- **Monthly Auto-Scroll & Tabular Alignment**: Opening the Monthly (Imsakiyah) tab now automatically scrolls to center **Today's** row, with tabular numerals across all six prayer time columns and a rounded header bar.
+- **Qibla No-Scroll Fit**: Tightened Qibla card and control spacing so the compass, angle readout, and heading calibration fit cleanly inside the `404×656` flyout.
+
+---
+
 ## [1.1.3] — 2026-12-25
 
 ### 🎨 UI Polish

@@ -633,6 +633,18 @@ public partial class MainWindow : Window
             }
 
             icMonthlyDays.ItemsSource = rows;
+
+            // Auto-scroll to Today's row centered in the viewport
+            int todayIndex = rows.FindIndex(r => r.IsToday);
+            if (todayIndex >= 0)
+            {
+                Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+                {
+                    const double rowStep = 38.0; // MonthlyDayRowStyle: Height 35 + Margin 1.5 top/bottom
+                    double targetOffset = Math.Max(0.0, (todayIndex * rowStep) - (scrollMonthlyDays.ViewportHeight / 2.0) + (rowStep / 2.0));
+                    scrollMonthlyDays.ScrollToVerticalOffset(targetOffset);
+                });
+            }
         }
 
         private string FormatPrayerTime(DailySchedule day, PrayerType type)
