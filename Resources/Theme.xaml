@@ -1950,4 +1950,42 @@
         <Setter Property="Margin" Value="0,4" />
     </Style>
 
+    <!-- Fluent Today Dashboard Prayer Row -->
+    <Style x:Key="PrayerRowCardStyle" TargetType="Border">
+        <Setter Property="Height" Value="38" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Background" Value="#121824" />
+        <Setter Property="BorderBrush" Value="#1E2638" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Margin" Value="0,1.5" />
+        <Setter Property="Padding" Value="11,0" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#182132" />
+                <Setter Property="BorderBrush" Value="#2B3952" />
+            </Trigger>
+            <Trigger Property="Tag" Value="Next">
+                <Setter Property="Background" Value="#0E232B" />
+                <Setter Property="BorderBrush" Value="#00D2B4" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="Tag" Value="Next" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="#122C36" />
+                <Setter Property="BorderBrush" Value="#1DE4C6" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Fluent Compact Card -->
+    <Style x:Key="DashboardCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="#121824" />
+        <Setter Property="BorderBrush" Value="#1E2638" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="12,9" />
+    </Style>
+
 </ResourceDictionary>

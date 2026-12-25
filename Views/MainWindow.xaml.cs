@@ -362,7 +362,7 @@ public partial class MainWindow : Window
                     TimeSpan remaining = _prayerEngine.TimeUntilNext ?? TimeSpan.Zero;
                     txtCountdown.Text = remaining.ToString(@"hh\:mm\:ss");
 
-                    const double cardInnerWidth = 324.0;
+                    const double cardInnerWidth = 328.0;
                     pbProgressFill.Width = Math.Clamp(_prayerEngine.ProgressPercentage * cardInnerWidth, 0.0, cardInnerWidth);
                 }
                 else
@@ -432,27 +432,9 @@ public partial class MainWindow : Window
                 isPassed = now > prayerDt && !isNext;
             }
 
-            if (isNext)
-            {
-                rowBorder.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0E232B"));
-                rowBorder.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
-                rowBorder.Opacity = 1.0;
-                tagBorder.Visibility = Visibility.Visible;
-            }
-            else if (isPassed)
-            {
-                rowBorder.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#121824"));
-                rowBorder.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E2638"));
-                rowBorder.Opacity = 0.45;
-                tagBorder.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                rowBorder.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#121824"));
-                rowBorder.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E2638"));
-                rowBorder.Opacity = 1.0;
-                tagBorder.Visibility = Visibility.Collapsed;
-            }
+            rowBorder.Tag = isNext ? "Next" : null;
+            rowBorder.Opacity = isPassed ? 0.45 : 1.0;
+            tagBorder.Visibility = isNext ? Visibility.Visible : Visibility.Collapsed;
 
             bool alertEnabled = _settings.PrayerAlerts.TryGetValue(type, out bool en) && en;
             bellIcon.Fill = alertEnabled
