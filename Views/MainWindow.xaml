@@ -765,7 +765,7 @@
 
                                     <!-- Real-Time Alignment Proximity Meter -->
                                     <StackPanel Margin="0,0,0,8">
-                                        <DockPanel Margin="0,0,0,3">
+                                        <DockPanel Margin="0,0,0,3" LastChildFill="False">
                                             <TextBlock Text="{DynamicResource Loc_Qibla_ProximityLabel}" FontSize="9.5" Foreground="#64748B" DockPanel.Dock="Left" />
                                             <TextBlock x:Name="txtAlignmentPct" Text="0% • ±0°" FontSize="9.5" FontWeight="SemiBold" Foreground="#94A3B8" DockPanel.Dock="Right" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
                                         </DockPanel>
