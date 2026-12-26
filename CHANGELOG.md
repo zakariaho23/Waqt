@@ -4,6 +4,16 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.1.7] — 2026-12-26
+
+### ✨ New Features
+- **Offline Prayer Calculation Fallback (`OfflinePrayerCalculator`)**: Pure C# astronomical prayer time calculator (Jean Meeus / PrayTimes two-pass solar equations, zero new NuGet packages). Automatically activates when both the disk cache and AlAdhan API are unavailable, without overwriting the disk cache so the next sync fetches live API data.
+  - Supports all 6 calculation methods (`1` Karachi, `2` ISNA, `3` MWL, `4` Umm al-Qura with `+90m` / `+120m` in Ramadan, `5` Egyptian, `13` Diyanet with safety offsets) plus Standard and Hanafi Asr.
+  - Includes **Angle-Based high-latitude fallback** for summer twilight and offline Hijri dates via `UmAlQuraCalendar`.
+  - Displays a **Calculated** status badge (`Calculated` / `محسوب` / `Hesaplandı`) in the footer when using locally calculated timings.
+
+---
+
 ## [1.1.6] — 2026-12-25
 
 ### ✨ Improvements
