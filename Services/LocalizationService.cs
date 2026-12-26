@@ -44,6 +44,7 @@ public static class LocalizationService
         ["Dash_Copied"] = "Copied! ✓",
         ["Dash_Online"] = "Online",
         ["Dash_Cached"] = "Cached",
+        ["Dash_Calculated"] = "Calculated",
 
         // Prayers
         ["Prayer_Fajr"] = "Fajr",
@@ -175,6 +176,7 @@ public static class LocalizationService
         ["Dash_Copied"] = "تم النسخ! ✓",
         ["Dash_Online"] = "متصل",
         ["Dash_Cached"] = "محفوظ",
+        ["Dash_Calculated"] = "محسوب",
 
         // Prayers
         ["Prayer_Fajr"] = "الفجر",
@@ -306,6 +308,7 @@ public static class LocalizationService
         ["Dash_Copied"] = "Kopyalandı! ✓",
         ["Dash_Online"] = "Çevrimiçi",
         ["Dash_Cached"] = "Önbellek",
+        ["Dash_Calculated"] = "Hesaplandı",
 
         // Prayers
         ["Prayer_Fajr"] = "İmsak",

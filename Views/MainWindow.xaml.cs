@@ -214,8 +214,9 @@ public partial class MainWindow : Window
                 UpdateTrayIcon();
                 UpdateUI();
 
-                // Update online/cached indicator
-                UpdateSyncStatusBadge(_currentMonth != null);
+                // Update online/cached/calculated indicator
+                bool isCalculated = _currentMonth?.IsCalculatedFallback ?? false;
+                UpdateSyncStatusBadge(_currentMonth != null && !isCalculated, isCalculated);
 
                 // Silently check GitHub Releases for updates & travel location in the background
                 _ = CheckForUpdatesSilentlyAsync();
@@ -1335,8 +1336,15 @@ public partial class MainWindow : Window
             sliderVolume.Value = _settings.Volume;
         }
 
-        private void UpdateSyncStatusBadge(bool isOnline)
+        private void UpdateSyncStatusBadge(bool isOnline, bool isCalculated = false)
         {
+            if (isCalculated)
+            {
+                dotSyncStatus.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
+                txtSyncStatus.Text = LocalizationService.Get("Dash_Calculated");
+                return;
+            }
+
             dotSyncStatus.Fill = isOnline
                 ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"))
                 : new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));

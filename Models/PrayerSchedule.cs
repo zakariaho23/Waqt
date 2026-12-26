@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 
 namespace Waqt.Models
 {
@@ -96,6 +97,9 @@ namespace Waqt.Models
         public int Year { get; set; }
         public int Month { get; set; }
         public List<DailySchedule> Days { get; set; } = new();
+
+        [JsonIgnore]
+        public bool IsCalculatedFallback { get; set; }
     }
 
     /// <summary>

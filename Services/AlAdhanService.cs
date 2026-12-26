@@ -302,9 +302,16 @@ namespace Waqt.Services
                 {
                     SaveScheduleToCache(fetched);
                     Debug.WriteLine($"[AlAdhanService] Fetched and cached schedule for {year}/{month}.");
+                    return fetched;
                 }
 
-                return fetched;
+                // Automatic offline astronomical fallback (not saved to cache so next sync fetches API data)
+                var calculated = OfflinePrayerCalculator.CalculateMonthlySchedule(settings, year, month);
+                if (calculated != null)
+                {
+                    Debug.WriteLine($"[AlAdhanService] Using locally calculated fallback schedule for {year}/{month}.");
+                }
+                return calculated;
             }
             catch (Exception ex)
             {
