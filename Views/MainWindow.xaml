@@ -21,7 +21,7 @@
     <Window.Resources>
         <!-- Windows 11 Fluent Toggle Switch Style for CheckBox -->
         <Style x:Key="FluentToggleSwitch" TargetType="CheckBox">
-            <Setter Property="Foreground" Value="#F8FAFC" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -41,13 +41,13 @@
                             <Border x:Name="SwitchTrack" Grid.Column="1"
                                     Width="38" Height="20"
                                     CornerRadius="10"
-                                    Background="#1A2232"
-                                    BorderBrush="#253046"
+                                    Background="{DynamicResource HoverSurfaceBrush}"
+                                    BorderBrush="{DynamicResource CardBorderBrush}"
                                     BorderThickness="1">
                                 <!-- Toggle Thumb -->
                                 <Ellipse x:Name="SwitchThumb"
                                          Width="14" Height="14"
-                                         Fill="#94A3B8"
+                                         Fill="{DynamicResource SecondaryTextBrush}"
                                          HorizontalAlignment="Left"
                                          Margin="3,0,0,0">
                                     <Ellipse.RenderTransform>
@@ -59,13 +59,13 @@
                         
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="SwitchTrack" Property="Background" Value="#00D2B4" />
-                                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="#00D2B4" />
-                                <Setter TargetName="SwitchThumb" Property="Fill" Value="#0B0F17" />
+                                <Setter TargetName="SwitchTrack" Property="Background" Value="{DynamicResource AccentCyanBrush}" />
+                                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}" />
+                                <Setter TargetName="SwitchThumb" Property="Fill" Value="{DynamicResource WindowCanvasBrush}" />
                                 <Setter TargetName="SwitchThumb" Property="Margin" Value="19,0,0,0" />
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="#00D2B4" />
+                                <Setter TargetName="SwitchTrack" Property="BorderBrush" Value="{DynamicResource AccentCyanBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -77,7 +77,7 @@
         <Style x:Key="HeaderIconButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="#94A3B8" />
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
             <Setter Property="Width" Value="30" />
             <Setter Property="Height" Value="30" />
             <Setter Property="Cursor" Value="Hand" />
@@ -90,11 +90,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#1A2232" />
-                                <Setter Property="Foreground" Value="#00D2B4" />
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource HoverSurfaceBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource AccentCyanBrush}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#253046" />
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource CardBorderBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -134,17 +134,17 @@
                         ToolTipText="Waqt • Loading prayer times..."
                         TrayLeftMouseDown="TrayIcon_TrayLeftMouseDown">
             <tb:TaskbarIcon.ContextMenu>
-                <ContextMenu Background="#121824" BorderBrush="#1E2638" BorderThickness="1">
-                    <MenuItem x:Name="trayMenuNextPrayer" Header="Next: Loading..." FontWeight="Bold" Foreground="#00D2B4" IsEnabled="False" />
-                    <Separator Background="#1E2638" />
-                    <MenuItem Header="{DynamicResource Loc_Tray_Open}" Click="MenuOpen_Click" FontWeight="SemiBold" Foreground="#F8FAFC" />
-                    <MenuItem Header="{DynamicResource Loc_Tray_CopyToday}" Click="MenuCopyTimetable_Click" Foreground="#F8FAFC" />
-                    <MenuItem Header="{DynamicResource Loc_Tray_Refresh}" Click="MenuRefresh_Click" Foreground="#F8FAFC" />
-                    <Separator Background="#1E2638" />
-                    <MenuItem x:Name="menuMuteToggle" Header="{DynamicResource Loc_Tray_Mute}" Click="MenuMuteToggle_Click" Foreground="#F8FAFC" />
-                    <MenuItem Header="{DynamicResource Loc_Tray_Test}" Click="MenuTestAlert_Click" Foreground="#F8FAFC" />
-                    <MenuItem Header="{DynamicResource Loc_Tray_Settings}" Click="MenuSettings_Click" Foreground="#F8FAFC" />
-                    <Separator Background="#1E2638" />
+                <ContextMenu Background="{DynamicResource ElevatedCardBrush}" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1">
+                    <MenuItem x:Name="trayMenuNextPrayer" Header="Next: Loading..." FontWeight="Bold" Foreground="{DynamicResource AccentCyanBrush}" IsEnabled="False" />
+                    <Separator Background="{DynamicResource HairlineBorderBrush}" />
+                    <MenuItem Header="{DynamicResource Loc_Tray_Open}" Click="MenuOpen_Click" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <MenuItem Header="{DynamicResource Loc_Tray_CopyToday}" Click="MenuCopyTimetable_Click" Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <MenuItem Header="{DynamicResource Loc_Tray_Refresh}" Click="MenuRefresh_Click" Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <Separator Background="{DynamicResource HairlineBorderBrush}" />
+                    <MenuItem x:Name="menuMuteToggle" Header="{DynamicResource Loc_Tray_Mute}" Click="MenuMuteToggle_Click" Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <MenuItem Header="{DynamicResource Loc_Tray_Test}" Click="MenuTestAlert_Click" Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <MenuItem Header="{DynamicResource Loc_Tray_Settings}" Click="MenuSettings_Click" Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <Separator Background="{DynamicResource HairlineBorderBrush}" />
                     <MenuItem Header="{DynamicResource Loc_Tray_Exit}" Click="MenuExit_Click" Foreground="#EF4444" />
                 </ContextMenu>
             </tb:TaskbarIcon.ContextMenu>
@@ -152,19 +152,19 @@
 
         <!-- Outer Elevated Window Shell with Drop Shadow -->
         <Border x:Name="MainContainer"
-                Background="#0B0F17"
+                Background="{DynamicResource WindowCanvasBrush}"
                 BorderThickness="1"
                 CornerRadius="16"
                 Margin="8">
             <Border.BorderBrush>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Color="#334155" Offset="0" />
-                    <GradientStop Color="#1E2638" Offset="0.3" />
+                    <GradientStop Color="{DynamicResource CardBorderBrush}" Offset="0" />
+                    <GradientStop Color="{DynamicResource HairlineBorderBrush}" Offset="0.3" />
                     <GradientStop Color="#151C28" Offset="1" />
                 </LinearGradientBrush>
             </Border.BorderBrush>
             <Border.Effect>
-                <DropShadowEffect BlurRadius="28" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.8" />
+                <DropShadowEffect BlurRadius="28" ShadowDepth="4" Direction="270" Color="#000000" Opacity="{DynamicResource ShellShadowOpacity}" />
             </Border.Effect>
             <Border.RenderTransform>
                 <TranslateTransform x:Name="FlyoutTransform" Y="0" />
@@ -190,11 +190,11 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Viewbox Width="20" Height="20" Margin="0,0,8,0">
                             <Canvas Width="24" Height="24">
-                                <Path Fill="#00D2B4" Data="M12 2A10 10 0 1 0 22 12A10 10 0 0 1 12 2Z" />
-                                <Path Fill="#00D2B4" Data="M18 6L18.8 8L21 8.3L19.4 9.8L19.8 12L18 10.9L16.2 12L16.6 9.8L15 8.3L17.2 8Z" />
+                                <Path Fill="{DynamicResource AccentCyanBrush}" Data="M12 2A10 10 0 1 0 22 12A10 10 0 0 1 12 2Z" />
+                                <Path Fill="{DynamicResource AccentCyanBrush}" Data="M18 6L18.8 8L21 8.3L19.4 9.8L19.8 12L18 10.9L16.2 12L16.6 9.8L15 8.3L17.2 8Z" />
                             </Canvas>
                         </Viewbox>
-                        <TextBlock Text="Waqt" FontSize="16" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" />
+                        <TextBlock Text="Waqt" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" />
                         <!-- Subtle status indicator -->
                         <Ellipse x:Name="dotSyncStatus" Width="6" Height="6" Fill="#10B981" Margin="9,0,0,0" VerticalAlignment="Center" ToolTip="Timings Status" />
                     </StackPanel>
@@ -203,19 +203,19 @@
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- Audio Master Mute Toggle -->
                         <Button x:Name="btnMasterMute" Style="{StaticResource HeaderIconButton}" Click="BtnMasterMute_Click" ToolTip="Mute/Unmute Audio" Margin="0,0,2,0">
-                            <Path x:Name="iconMasterMute" Width="13" Height="13" Stretch="Uniform" Fill="#00D2B4"
+                            <Path x:Name="iconMasterMute" Width="13" Height="13" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}"
                                   Data="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
                         </Button>
 
                         <!-- Pin Flyout Toggle -->
                         <Button x:Name="btnPin" Style="{StaticResource HeaderIconButton}" Click="BtnPin_Click" ToolTip="Keep open when clicking outside">
-                            <Path x:Name="iconPin" Width="13" Height="13" Stretch="Uniform" Fill="#94A3B8"
+                            <Path x:Name="iconPin" Width="13" Height="13" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                   Data="M16,12V4H17V2H7V4H8V12L6,14V16H11V22H13V16H18V14L16,12Z" />
                         </Button>
 
                         <!-- Close / Hide to Tray -->
                         <Button Style="{StaticResource HeaderIconButton}" Click="BtnClose_Click" ToolTip="Hide to Tray" Margin="2,0,0,0">
-                            <Path Width="11" Height="11" Stretch="Uniform" Fill="#94A3B8"
+                            <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                   Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
                         </Button>
                     </StackPanel>
@@ -235,30 +235,30 @@
                                 <DockPanel LastChildFill="False" Margin="0,0,0,4">
                                     <Button DockPanel.Dock="Left" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnLocation_Click" Padding="0">
                                         <StackPanel Orientation="Horizontal">
-                                            <Path Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,5,0"
+                                            <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,5,0"
                                                   Data="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5Z" />
-                                            <TextBlock x:Name="txtLocation" Text="Şanlıurfa, Türkiye" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" />
+                                            <TextBlock x:Name="txtLocation" Text="Şanlıurfa, Türkiye" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" />
                                         </StackPanel>
                                     </Button>
 
                                     <!-- Timezone Badge -->
-                                    <Border DockPanel.Dock="Right" Background="#161F30" CornerRadius="5" Padding="6,2" BorderBrush="#222D40" BorderThickness="1">
-                                        <TextBlock x:Name="txtTimezoneBadge" Text="Europe/Istanbul" FontSize="9.5" Foreground="#94A3B8" />
+                                    <Border DockPanel.Dock="Right" Background="{DynamicResource SubtleSurfaceBrush}" CornerRadius="5" Padding="6,2" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1">
+                                        <TextBlock x:Name="txtTimezoneBadge" Text="Europe/Istanbul" FontSize="9.5" Foreground="{DynamicResource SecondaryTextBrush}" />
                                     </Border>
                                 </DockPanel>
 
                                 <!-- Gregorian + Hijri Date -->
                                 <TextBlock x:Name="txtDualDate" Text="Wed, 18 Nov 2026 • 8 Jumada II 1448" 
-                                           FontSize="11.5" Foreground="#94A3B8" Margin="0,0,0,8" />
+                                           FontSize="11.5" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
 
                                 <!-- Active Athan Playing Pulse Banner -->
                                 <Border x:Name="bannerAudioPlaying" Visibility="Collapsed" Margin="0,0,0,8"
-                                        Background="#0E232B" BorderBrush="#00D2B4" BorderThickness="1" CornerRadius="8" Padding="10,6">
+                                        Background="{DynamicResource ActiveCardBrush}" BorderBrush="{DynamicResource AccentCyanBrush}" BorderThickness="1" CornerRadius="8" Padding="10,6">
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Width="13" Height="13" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,6,0"
+                                            <Path Width="13" Height="13" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,6,0"
                                                   Data="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
-                                            <TextBlock Text="{DynamicResource Loc_Dash_AthanPlaying}" FontSize="11" FontWeight="SemiBold" Foreground="#00D2B4" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Dash_AthanPlaying}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyanBrush}" VerticalAlignment="Center" />
                                         </StackPanel>
                                         <Button DockPanel.Dock="Right" Content="{DynamicResource Loc_Dash_Stop}" Click="BtnStopAudio_Click"
                                                 Background="#EF4444" Foreground="#FFFFFF" BorderThickness="0" Height="22" Padding="8,0" FontSize="10" FontWeight="Bold" Cursor="Hand" HorizontalAlignment="Right">
@@ -284,7 +284,7 @@
                                         </StackPanel>
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                             <Button x:Name="btnUpdateNow" Content="{DynamicResource Loc_Dash_UpdateBtn}" Click="BtnUpdateNow_Click"
-                                                    Background="#10B981" Foreground="#0B0F17" BorderThickness="0" Height="22" Padding="9,0" FontSize="10" FontWeight="Bold" Cursor="Hand" Margin="0,0,4,0">
+                                                    Background="#10B981" Foreground="{DynamicResource WindowCanvasBrush}" BorderThickness="0" Height="22" Padding="9,0" FontSize="10" FontWeight="Bold" Cursor="Hand" Margin="0,0,4,0">
                                                 <Button.Template>
                                                     <ControlTemplate TargetType="Button">
                                                         <Border Background="{TemplateBinding Background}" CornerRadius="4">
@@ -294,7 +294,7 @@
                                                 </Button.Template>
                                             </Button>
                                             <Button x:Name="btnDismissUpdate" Content="✕" Click="BtnDismissUpdate_Click" ToolTip="Dismiss"
-                                                    Background="Transparent" Foreground="#94A3B8" BorderThickness="0" Width="20" Height="22" FontSize="10" Cursor="Hand" />
+                                                    Background="Transparent" Foreground="{DynamicResource SecondaryTextBrush}" BorderThickness="0" Width="20" Height="22" FontSize="10" Cursor="Hand" />
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
@@ -310,7 +310,7 @@
                                         </StackPanel>
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                             <Button x:Name="btnApplyTravel" Content="{DynamicResource Loc_Dash_TravelUpdate}" Click="BtnApplyTravel_Click"
-                                                    Background="#38BDF8" Foreground="#0B0F17" BorderThickness="0" Height="22" Padding="8,0" FontSize="10" FontWeight="Bold" Cursor="Hand" Margin="0,0,4,0">
+                                                    Background="#38BDF8" Foreground="{DynamicResource WindowCanvasBrush}" BorderThickness="0" Height="22" Padding="8,0" FontSize="10" FontWeight="Bold" Cursor="Hand" Margin="0,0,4,0">
                                                 <Button.Template>
                                                     <ControlTemplate TargetType="Button">
                                                         <Border Background="{TemplateBinding Background}" CornerRadius="4">
@@ -320,28 +320,18 @@
                                                 </Button.Template>
                                             </Button>
                                             <Button Content="✕" Click="BtnDismissTravel_Click" ToolTip="Dismiss"
-                                                    Background="Transparent" Foreground="#94A3B8" BorderThickness="0" Width="20" Height="22" FontSize="10" Cursor="Hand" />
+                                                    Background="Transparent" Foreground="{DynamicResource SecondaryTextBrush}" BorderThickness="0" Width="20" Height="22" FontSize="10" Cursor="Hand" />
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
 
                                 <!-- Hero Next-Prayer Countdown Card -->
                                 <Border Margin="0,0,0,8"
+                                        Background="{DynamicResource HeroBackgroundBrush}"
+                                        BorderBrush="{DynamicResource HeroBorderBrush}"
                                         BorderThickness="1"
                                         CornerRadius="12"
                                         Padding="14,11">
-                                    <Border.Background>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                            <GradientStop Color="#112632" Offset="0" />
-                                            <GradientStop Color="#0B1720" Offset="1" />
-                                        </LinearGradientBrush>
-                                    </Border.Background>
-                                    <Border.BorderBrush>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#245366" Offset="0" />
-                                            <GradientStop Color="#132936" Offset="1" />
-                                        </LinearGradientBrush>
-                                    </Border.BorderBrush>
 
                                     <Grid>
                                         <Grid.RowDefinitions>
@@ -352,14 +342,14 @@
 
                                         <!-- Top row: Pill badge + Target time -->
                                         <DockPanel Grid.Row="0">
-                                            <Border DockPanel.Dock="Left" Background="#14343F" CornerRadius="4" Padding="6,2" BorderBrush="#1D4A59" BorderThickness="1">
+                                            <Border DockPanel.Dock="Left" Background="{DynamicResource AccentCyanDimBrush}" CornerRadius="4" Padding="6,2" BorderBrush="{DynamicResource AccentCyanBorderBrush}" BorderThickness="1">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Ellipse Width="5" Height="5" Fill="#00D2B4" Margin="0,0,5,0" VerticalAlignment="Center" />
-                                                    <TextBlock Text="{DynamicResource Loc_Dash_NextPrayer}" FontSize="9" FontWeight="Bold" Foreground="#00D2B4" VerticalAlignment="Center" />
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{DynamicResource Loc_Dash_NextPrayer}" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource AccentCyanBrush}" VerticalAlignment="Center" />
                                                 </StackPanel>
                                             </Border>
                                             <TextBlock x:Name="txtHeroPrayerTime" DockPanel.Dock="Right" Text="12:24" FlowDirection="LeftToRight"
-                                                       FontSize="12" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                       FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBodyTextBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                         </DockPanel>
 
                                         <!-- Center: Big Tabular Countdown & Prayer Name -->
@@ -372,7 +362,7 @@
                                             <!-- Digital Countdown -->
                                             <TextBlock x:Name="txtCountdown" Text="00:42:18"
                                                        FontSize="34" FontWeight="SemiBold"
-                                                       Foreground="#00D2B4"
+                                                       Foreground="{DynamicResource AccentCyanBrush}"
                                                        FlowDirection="LeftToRight"
                                                        Typography.NumeralAlignment="Tabular"
                                                        VerticalAlignment="Center" />
@@ -380,15 +370,15 @@
                                             <!-- Prayer Name -->
                                             <TextBlock x:Name="txtHeroPrayerName" Grid.Column="1" Text="Dhuhr"
                                                        FontSize="20" FontWeight="Bold"
-                                                       Foreground="#F8FAFC"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"
                                                        VerticalAlignment="Center" Margin="0,0,2,0" />
                                         </Grid>
 
                                         <!-- Bottom: Progress Bar -->
                                         <Grid Grid.Row="2">
-                                            <Border Background="#16232D" CornerRadius="2.5" Height="5" />
+                                            <Border Background="{DynamicResource SliderTrackBrush}" CornerRadius="2.5" Height="5" />
                                             <Border x:Name="pbProgressFill"
-                                                    Background="#00D2B4"
+                                                    Background="{DynamicResource AccentCyanBrush}"
                                                     CornerRadius="2.5"
                                                     Height="5"
                                                     HorizontalAlignment="Left"
@@ -409,15 +399,15 @@
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#00D2B4"
+                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}"
                                                   Data="M5,16H19A1,1 0 0,0 20,15A1,1 0 0,0 19,14H5A1,1 0 0,0 4,15A1,1 0 0,0 5,16M12,4A5,5 0 0,0 7,9H17A5,5 0 0,0 12,4M1,18H23V20H1V18Z" />
-                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Fajr}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="6,0,0,0" />
-                                            <Border x:Name="TagFajr" Grid.Column="2" Visibility="Collapsed" Background="#00D2B4" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
-                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="#0B0F17" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Fajr}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                            <Border x:Name="TagFajr" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
                                             </Border>
-                                            <TextBlock x:Name="TimeFajr" Grid.Column="3" Text="05:21" FlowDirection="LeftToRight" FontSize="12.5" Foreground="#F8FAFC" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                            <TextBlock x:Name="TimeFajr" Grid.Column="3" Text="05:21" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                             <Button x:Name="BellFajr" Grid.Column="4" Style="{StaticResource PrayerBellButton}" Click="Bell_Click" Tag="Fajr" HorizontalAlignment="Right">
-                                                <Path x:Name="BellIconFajr" Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
+                                                <Path x:Name="BellIconFajr" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
                                             </Button>
                                         </Grid>
                                     </Border>
@@ -434,11 +424,11 @@
                                             </Grid.ColumnDefinitions>
                                             <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#F59E0B"
                                                   Data="M5,16H19A1,1 0 0,0 20,15A1,1 0 0,0 19,14H5A1,1 0 0,0 4,15A1,1 0 0,0 5,16M12,4L10.5,7H13.5L12,4M1,18H23V20H1V18M12,7A5,5 0 0,0 7,12H17A5,5 0 0,0 12,7Z" />
-                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Sunrise}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="6,0,0,0" />
-                                            <Border x:Name="TagSunrise" Grid.Column="2" Visibility="Collapsed" Background="#00D2B4" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
-                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="#0B0F17" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Sunrise}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                            <Border x:Name="TagSunrise" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
                                             </Border>
-                                            <TextBlock x:Name="TimeSunrise" Grid.Column="3" Text="06:44" FlowDirection="LeftToRight" FontSize="12.5" Foreground="#F8FAFC" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                            <TextBlock x:Name="TimeSunrise" Grid.Column="3" Text="06:44" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                             <Button x:Name="BellSunrise" Grid.Column="4" Style="{StaticResource PrayerBellButton}" Click="Bell_Click" Tag="Sunrise" HorizontalAlignment="Right">
                                                 <Path x:Name="BellIconSunrise" Width="11" Height="11" Stretch="Uniform" Fill="#475569" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
                                             </Button>
@@ -457,13 +447,13 @@
                                             </Grid.ColumnDefinitions>
                                             <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#38BDF8"
                                                   Data="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,16.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17Z" />
-                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Dhuhr}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="6,0,0,0" />
-                                            <Border x:Name="TagDhuhr" Grid.Column="2" Visibility="Collapsed" Background="#00D2B4" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
-                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="#0B0F17" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Dhuhr}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                            <Border x:Name="TagDhuhr" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
                                             </Border>
-                                            <TextBlock x:Name="TimeDhuhr" Grid.Column="3" Text="12:24" FlowDirection="LeftToRight" FontSize="12.5" Foreground="#F8FAFC" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                            <TextBlock x:Name="TimeDhuhr" Grid.Column="3" Text="12:24" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                             <Button x:Name="BellDhuhr" Grid.Column="4" Style="{StaticResource PrayerBellButton}" Click="Bell_Click" Tag="Dhuhr" HorizontalAlignment="Right">
-                                                <Path x:Name="BellIconDhuhr" Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
+                                                <Path x:Name="BellIconDhuhr" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
                                             </Button>
                                         </Grid>
                                     </Border>
@@ -480,13 +470,13 @@
                                             </Grid.ColumnDefinitions>
                                             <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#60A5FA"
                                                   Data="M12,18C11.11,18 10.26,17.8 9.5,17.45L11.56,12H12A3,3 0 0,0 15,9A3,3 0 0,0 12,6A3,3 0 0,0 9,9C9,9.35 9.06,9.69 9.17,10L7.13,15.42C6.42,14.44 6,13.27 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,15.31L23.5,17.32L22,19.92L18.5,17.91L20,15.31M15.31,20L17.32,23.5L14.72,25L12.71,21.5L15.31,20Z" />
-                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Asr}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="6,0,0,0" />
-                                            <Border x:Name="TagAsr" Grid.Column="2" Visibility="Collapsed" Background="#00D2B4" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
-                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="#0B0F17" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Asr}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                            <Border x:Name="TagAsr" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
                                             </Border>
-                                            <TextBlock x:Name="TimeAsr" Grid.Column="3" Text="15:09" FlowDirection="LeftToRight" FontSize="12.5" Foreground="#F8FAFC" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                            <TextBlock x:Name="TimeAsr" Grid.Column="3" Text="15:09" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                             <Button x:Name="BellAsr" Grid.Column="4" Style="{StaticResource PrayerBellButton}" Click="Bell_Click" Tag="Asr" HorizontalAlignment="Right">
-                                                <Path x:Name="BellIconAsr" Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
+                                                <Path x:Name="BellIconAsr" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
                                             </Button>
                                         </Grid>
                                     </Border>
@@ -503,13 +493,13 @@
                                             </Grid.ColumnDefinitions>
                                             <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#F97316"
                                                   Data="M5,16H19A1,1 0 0,0 20,15A1,1 0 0,0 19,14H5A1,1 0 0,0 4,15A1,1 0 0,0 5,16M12,8A5,5 0 0,0 7,13H17A5,5 0 0,0 12,8M12,4L9,7H15L12,4M1,18H23V20H1V18Z" />
-                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Maghrib}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="6,0,0,0" />
-                                            <Border x:Name="TagMaghrib" Grid.Column="2" Visibility="Collapsed" Background="#00D2B4" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
-                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="#0B0F17" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Maghrib}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                            <Border x:Name="TagMaghrib" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
                                             </Border>
-                                            <TextBlock x:Name="TimeMaghrib" Grid.Column="3" Text="17:34" FlowDirection="LeftToRight" FontSize="12.5" Foreground="#F8FAFC" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                            <TextBlock x:Name="TimeMaghrib" Grid.Column="3" Text="17:34" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                             <Button x:Name="BellMaghrib" Grid.Column="4" Style="{StaticResource PrayerBellButton}" Click="Bell_Click" Tag="Maghrib" HorizontalAlignment="Right">
-                                                <Path x:Name="BellIconMaghrib" Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
+                                                <Path x:Name="BellIconMaghrib" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
                                             </Button>
                                         </Grid>
                                     </Border>
@@ -526,13 +516,13 @@
                                             </Grid.ColumnDefinitions>
                                             <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#818CF8"
                                                   Data="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C18.63,20.03 16.1,21.5 13.2,21.5C8.78,21.5 5.2,17.92 5.2,13.5C5.2,10.6 6.67,8.07 8.9,6.54C9.65,6.01 10.83,6.9 10.75,7.73C10.59,9.45 11.14,11.23 12.33,12.5C13.84,14.11 16.12,14.94 18.06,14.68C18.36,14.64 18.66,15.28 18.97,15.95Z" />
-                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Isha}" FontSize="12.5" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="6,0,0,0" />
-                                            <Border x:Name="TagIsha" Grid.Column="2" Visibility="Collapsed" Background="#00D2B4" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
-                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="#0B0F17" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Isha}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                            <Border x:Name="TagIsha" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
+                                                <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
                                             </Border>
-                                            <TextBlock x:Name="TimeIsha" Grid.Column="3" Text="18:46" FlowDirection="LeftToRight" FontSize="12.5" Foreground="#F8FAFC" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                            <TextBlock x:Name="TimeIsha" Grid.Column="3" Text="18:46" FlowDirection="LeftToRight" FontSize="12.5" Foreground="{DynamicResource PrimaryTextBrush}" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                             <Button x:Name="BellIsha" Grid.Column="4" Style="{StaticResource PrayerBellButton}" Click="Bell_Click" Tag="Isha" HorizontalAlignment="Right">
-                                                <Path x:Name="BellIconIsha" Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
+                                                <Path x:Name="BellIconIsha" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Data="M12,2A2,2 0 0,0 10,4A7,7 0 0,0 3,11V17L1,19V20H23V19L21,17V11A7,7 0 0,0 14,4A2,2 0 0,0 12,2M12,22A2,2 0 0,0 14,20H10A2,2 0 0,0 12,22Z" />
                                             </Button>
                                         </Grid>
                                     </Border>
@@ -550,34 +540,34 @@
                                         <DockPanel Grid.Row="0" Margin="0,0,0,3">
                                             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
                                                 <!-- Crisp Vector Scripture Book Icon -->
-                                                <Path Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,6,0" VerticalAlignment="Center"
                                                       Data="M19,2H6A3,3 0 0,0 3,5V19A3,3 0 0,0 6,22H19A1,1 0 0,0 20,21V3A1,1 0 0,0 19,2M6,4H18V16H6A1,1 0 0,1 5,15V5A1,1 0 0,1 6,4M18,20H6A1,1 0 0,1 5,19V17.2A3,3 0 0,0 6,18H18V20Z" />
-                                                <TextBlock x:Name="txtVerseTheme" Text="VERSE OF THE DAY" FontSize="9.5" FontWeight="Bold" Foreground="#00D2B4" VerticalAlignment="Center" />
+                                                <TextBlock x:Name="txtVerseTheme" Text="VERSE OF THE DAY" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentCyanBrush}" VerticalAlignment="Center" />
                                             </StackPanel>
                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <TextBlock x:Name="txtVerseCopyFeedback" Text="{DynamicResource Loc_Dash_Copied}" FontSize="9.5" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,5,0" Visibility="Collapsed" />
                                                 <!-- Copy Ayah Button -->
                                                 <Button x:Name="btnCopyVerse" Style="{StaticResource HeaderIconButton}" Width="22" Height="22" Click="BtnCopyVerse_Click" ToolTip="Copy Ayah to clipboard" Margin="0,0,2,0">
-                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="#94A3B8"
+                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                                           Data="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
                                                 </Button>
                                                 <!-- Shuffle Verse Button -->
                                                 <Button Style="{StaticResource HeaderIconButton}" Width="22" Height="22" Click="BtnShuffleVerse_Click" ToolTip="Read another verse">
-                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="#94A3B8" Data="M10.59,9.17L5.41,4L4,5.41L9.17,10.58L10.59,9.17M14.5,4L16.54,6.04L4,18.59L5.41,20L17.96,7.46L20,9.5V4H14.5M14.83,13.41L13.42,14.82L16.55,17.95L14.5,20H20V14.5L17.96,16.54L14.83,13.41Z" />
+                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}" Data="M10.59,9.17L5.41,4L4,5.41L9.17,10.58L10.59,9.17M14.5,4L16.54,6.04L4,18.59L5.41,20L17.96,7.46L20,9.5V4H14.5M14.83,13.41L13.42,14.82L16.55,17.95L14.5,20H20V14.5L17.96,16.54L14.83,13.41Z" />
                                                 </Button>
                                             </StackPanel>
                                         </DockPanel>
                                         <TextBlock x:Name="txtVerseArabic" Grid.Row="1" Text="أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
                                                    FontSize="13.5" FontWeight="SemiBold" Foreground="#F59E0B" LineHeight="21" HorizontalAlignment="Right" TextAlignment="Right" TextWrapping="Wrap" Margin="0,1,0,3" />
                                         <TextBlock x:Name="txtVerseEnglish" Grid.Row="2" Text="&quot;Verily, in the remembrance of Allah do hearts find rest.&quot;"
-                                                   FontSize="11" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,0,0,3" />
+                                                   FontSize="11" Foreground="{DynamicResource MutedBodyTextBrush}" TextWrapping="Wrap" Margin="0,0,0,3" />
                                         <TextBlock x:Name="txtVerseRef" Grid.Row="3" Text="Surah Ar-Ra'd • Ayah 28 (13:28)"
-                                                   FontSize="10" FontWeight="SemiBold" Foreground="#00D2B4" HorizontalAlignment="Right" Margin="0,1,0,0" />
+                                                   FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" Margin="0,1,0,0" />
                                     </Grid>
                                 </Border>
 
                                 <!-- Footer Bar: Status & Volume -->
-                                <Border BorderBrush="#1E2638" BorderThickness="0,1,0,0" Padding="0,6,0,2">
+                                <Border BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="0,1,0,0" Padding="0,6,0,2">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -587,7 +577,7 @@
 
                                         <!-- Volume Slider with Vector Speaker -->
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Path Width="12" Height="12" Stretch="Uniform" Fill="#94A3B8" Margin="0,0,6,0" VerticalAlignment="Center"
+                                            <Path Width="12" Height="12" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}" Margin="0,0,6,0" VerticalAlignment="Center"
                                                   Data="M5,9V15H9L14,20V4L9,9H5M18.5,12C18.5,10.23 17.5,8.71 16,7.97V16C17.5,15.29 18.5,13.77 18.5,12Z" />
                                             <Slider x:Name="sliderVolume" Width="72" Minimum="0" Maximum="1" Value="0.8"
                                                     ValueChanged="SliderVolume_ValueChanged" VerticalAlignment="Center" ToolTip="Volume" />
@@ -595,9 +585,9 @@
 
                                         <!-- Sync Status & Refresh -->
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock x:Name="txtSyncStatus" Text="Online" FontSize="10.5" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <TextBlock x:Name="txtSyncStatus" Text="Online" FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,6,0" />
                                             <Button x:Name="btnSync" Style="{StaticResource HeaderIconButton}" Width="24" Height="24" Click="BtnSync_Click" ToolTip="Refresh timings now">
-                                                <Path x:Name="iconSync" Width="11" Height="11" Stretch="Uniform" Fill="#94A3B8"
+                                                <Path x:Name="iconSync" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                                       RenderTransformOrigin="0.5,0.5"
                                                       Data="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z">
                                                     <Path.RenderTransform>
@@ -615,17 +605,17 @@
                     <!-- ==================================================== -->
                     <!-- VIEW 2: QIBLA COMPASS                                -->
                     <!-- ==================================================== -->
-                    <Grid x:Name="QiblaPanel" Visibility="Collapsed" Background="#0B0F17">
+                    <Grid x:Name="QiblaPanel" Visibility="Collapsed" Background="{DynamicResource WindowCanvasBrush}">
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel Margin="14,6,14,8" HorizontalAlignment="Center" Width="356">
 
                                 <!-- Top Header: Location + Detect + Compass/Map Toggle -->
                                 <DockPanel Margin="0,0,0,6">
                                     <!-- Mode Switcher (Compass | Path Map) -->
-                                    <Border DockPanel.Dock="Right" Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="7" Padding="2" VerticalAlignment="Center">
+                                    <Border DockPanel.Dock="Right" Background="{DynamicResource ElevatedCardBrush}" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1" CornerRadius="7" Padding="2" VerticalAlignment="Center">
                                         <StackPanel Orientation="Horizontal">
                                             <Button x:Name="btnQiblaModeCompass" Content="{DynamicResource Loc_Qibla_ModeCompass}" Click="BtnQiblaModeCompass_Click"
-                                                    Background="#0F2830" Foreground="#00D2B4" BorderThickness="0" FontSize="9.5" FontWeight="SemiBold" Height="21" Padding="8,0" Cursor="Hand">
+                                                    Background="{DynamicResource NavActiveBgBrush}" Foreground="{DynamicResource AccentCyanBrush}" BorderThickness="0" FontSize="9.5" FontWeight="SemiBold" Height="21" Padding="8,0" Cursor="Hand">
                                                 <Button.Template>
                                                     <ControlTemplate TargetType="Button">
                                                         <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
@@ -635,7 +625,7 @@
                                                 </Button.Template>
                                             </Button>
                                             <Button x:Name="btnQiblaModeMap" Content="{DynamicResource Loc_Qibla_ModeMap}" Click="BtnQiblaModeMap_Click"
-                                                    Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontSize="9.5" FontWeight="SemiBold" Height="21" Padding="8,0" Cursor="Hand">
+                                                    Background="Transparent" Foreground="{DynamicResource SecondaryTextBrush}" BorderThickness="0" FontSize="9.5" FontWeight="SemiBold" Height="21" Padding="8,0" Cursor="Hand">
                                                 <Button.Template>
                                                     <ControlTemplate TargetType="Button">
                                                         <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
@@ -651,39 +641,39 @@
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <Button x:Name="btnQiblaLocation" Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand" Click="BtnLocation_Click" ToolTip="Change city in Settings">
                                             <StackPanel Orientation="Horizontal">
-                                                <Path Width="11" Height="11" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,5,0" VerticalAlignment="Center"
+                                                <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,5,0" VerticalAlignment="Center"
                                                       Data="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5Z" />
-                                                <TextBlock x:Name="txtQiblaCityLabel" Text="Şanlıurfa" FontSize="12" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" MaxWidth="135" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock x:Name="txtQiblaCityLabel" Text="Şanlıurfa" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" MaxWidth="135" TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
                                         </Button>
                                         <Button x:Name="btnQiblaDetect" Style="{StaticResource HeaderIconButton}" Width="24" Height="24" Margin="4,0,0,0" Click="BtnQiblaDetect_Click" ToolTip="Auto-detect current location">
-                                            <Path Width="11" Height="11" Stretch="Uniform" Fill="#94A3B8"
+                                            <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                                   Data="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z" />
                                         </Button>
                                     </StackPanel>
                                 </DockPanel>
 
                                 <!-- Contextual Error / Sensor Warning Banner -->
-                                <Border x:Name="bannerQiblaStatus" Visibility="Collapsed" Background="#161D2C" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="10,5" Margin="0,0,0,6">
+                                <Border x:Name="bannerQiblaStatus" Visibility="Collapsed" Background="#161D2C" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,5" Margin="0,0,0,6">
                                     <DockPanel>
                                         <Button x:Name="btnQiblaBannerAction" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="20" Padding="7,0" FontSize="9.5" Content="{DynamicResource Loc_Qibla_CalibrateBtn}" Click="BtnQiblaBannerAction_Click" Margin="6,0,0,0" />
-                                        <TextBlock x:Name="txtQiblaBannerMessage" FontSize="10" Foreground="#CBD5E1" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="txtQiblaBannerMessage" FontSize="10" Foreground="{DynamicResource MutedBodyTextBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                     </DockPanel>
                                 </Border>
 
                                 <!-- Inline Calibration Guide Card -->
-                                <Border x:Name="panelQiblaCalibration" Visibility="Collapsed" Style="{StaticResource DashboardCardStyle}" BorderBrush="#00D2B4" Padding="12,9" Margin="0,0,0,6">
+                                <Border x:Name="panelQiblaCalibration" Visibility="Collapsed" Style="{StaticResource DashboardCardStyle}" BorderBrush="{DynamicResource AccentCyanBrush}" Padding="12,9" Margin="0,0,0,6">
                                     <StackPanel>
                                         <DockPanel Margin="0,0,0,4">
                                             <Button DockPanel.Dock="Right" Content="{DynamicResource Loc_Qibla_CalibrateClose}" Click="BtnCloseCalibration_Click"
-                                                    Background="Transparent" BorderThickness="0" Foreground="#00D2B4" FontSize="10" FontWeight="SemiBold" Cursor="Hand" Padding="4,0" />
+                                                    Background="Transparent" BorderThickness="0" Foreground="{DynamicResource AccentCyanBrush}" FontSize="10" FontWeight="SemiBold" Cursor="Hand" Padding="4,0" />
                                             <TextBlock Text="{DynamicResource Loc_Qibla_CalibrateTitle}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="10.5" VerticalAlignment="Center" />
                                         </DockPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
                                             <!-- Subtle Figure-8 Calibration Diagram -->
-                                            <Path Width="34" Height="18" Stretch="Uniform" Stroke="#00D2B4" StrokeThickness="1.8" Margin="0,0,10,0" VerticalAlignment="Center"
+                                            <Path Width="34" Height="18" Stretch="Uniform" Stroke="{DynamicResource AccentCyanBrush}" StrokeThickness="1.8" Margin="0,0,10,0" VerticalAlignment="Center"
                                                   Data="M 6,9 C 6,3 14,3 17,9 C 20,15 28,15 28,9 C 28,3 20,3 17,9 C 14,15 6,15 6,9 Z" />
-                                            <TextBlock Text="{DynamicResource Loc_Qibla_CalibrateBody}" FontSize="9.5" Foreground="#CBD5E1" TextWrapping="Wrap" Width="282" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_CalibrateBody}" FontSize="9.5" Foreground="{DynamicResource MutedBodyTextBrush}" TextWrapping="Wrap" Width="282" />
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -701,38 +691,31 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <TextBlock x:Name="txtTurnGuidance" Text="Calculating Qibla direction…" FontSize="11.5" Foreground="#CBD5E1" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,5" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="txtTurnGuidance" Text="Calculating Qibla direction…" FontSize="11.5" Foreground="{DynamicResource MutedBodyTextBrush}" FontWeight="SemiBold" TextAlignment="Center" Margin="0,0,0,5" TextWrapping="Wrap" />
 
                                     <!-- Circular Precision Compass Dial (206x206, always LTR so angles & N/E/S/W stay accurate) -->
                                     <Grid Width="206" Height="206" Margin="0,2,0,8" HorizontalAlignment="Center" FlowDirection="LeftToRight">
                                         <!-- Outer Alignment Glow Ring -->
-                                        <Ellipse x:Name="ellipseAlignmentGlow" Stroke="#00D2B4" StrokeThickness="2" Opacity="0.14" Margin="0" />
+                                        <Ellipse x:Name="ellipseAlignmentGlow" Stroke="{DynamicResource AccentCyanBrush}" StrokeThickness="2" Opacity="0.14" Margin="0" />
 
                                         <!-- Dial Face -->
-                                        <Ellipse Margin="5" Stroke="#1E293B" StrokeThickness="1.5">
-                                            <Ellipse.Fill>
-                                                <RadialGradientBrush Center="0.5,0.5" RadiusX="0.55" RadiusY="0.55">
-                                                    <GradientStop Color="#162032" Offset="0" />
-                                                    <GradientStop Color="#0D1420" Offset="1" />
-                                                </RadialGradientBrush>
-                                            </Ellipse.Fill>
-                                        </Ellipse>
+                                        <Ellipse Margin="5" Stroke="{DynamicResource HairlineBorderBrush}" StrokeThickness="1.5" Fill="{DynamicResource CompassDialFillBrush}" />
 
                                         <!-- Subtle concentric guide rings -->
-                                        <Ellipse Stroke="#243044" StrokeThickness="1" Margin="26" Opacity="0.7" />
-                                        <Ellipse Stroke="#1E293B" StrokeThickness="1" StrokeDashArray="2 4" Margin="48" Opacity="0.65" />
+                                        <Ellipse Stroke="{DynamicResource CardBorderBrush}" StrokeThickness="1" Margin="26" Opacity="0.7" />
+                                        <Ellipse Stroke="{DynamicResource HairlineBorderBrush}" StrokeThickness="1" StrokeDashArray="2 4" Margin="48" Opacity="0.65" />
 
                                         <!-- Precision 72-Tick Degree Ring (Populated in code-behind) -->
                                         <Canvas x:Name="canvasCompassTicks" Width="206" Height="206" IsHitTestVisible="False" />
 
                                         <!-- Fixed Top Lubber Marker (Where screen/device points) -->
-                                        <Path Data="M 98,1 L 108,1 L 103,10 Z" Fill="#F8FAFC" />
+                                        <Path Data="M 98,1 L 108,1 L 103,10 Z" Fill="{DynamicResource PrimaryTextBrush}" />
 
                                         <!-- Cardinal Labels -->
-                                        <TextBlock Text="N" FontWeight="Bold" FontSize="12" Foreground="#00D2B4" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22,0,0" />
-                                        <TextBlock Text="S" FontWeight="SemiBold" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,21" />
-                                        <TextBlock Text="E" FontWeight="SemiBold" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,24,0" />
-                                        <TextBlock Text="W" FontWeight="SemiBold" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="24,0,0,0" />
+                                        <TextBlock Text="N" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22,0,0" />
+                                        <TextBlock Text="S" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,21" />
+                                        <TextBlock Text="E" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,24,0" />
+                                        <TextBlock Text="W" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="24,0,0,0" />
 
                                         <!-- Rotating Qibla Pointer (Centered at 103, 103) -->
                                         <Canvas Width="206" Height="206" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -741,7 +724,7 @@
                                             </Canvas.RenderTransform>
 
                                             <!-- Left Facet (brighter) -->
-                                            <Path x:Name="needleLeftFacet" Data="M 103,103 L 96,103 L 103,20 Z" Fill="#00D2B4" />
+                                            <Path x:Name="needleLeftFacet" Data="M 103,103 L 96,103 L 103,20 Z" Fill="{DynamicResource AccentCyanBrush}" />
                                             <!-- Right Facet (slightly deeper for 3D clarity) -->
                                             <Path x:Name="needleRightFacet" Data="M 103,103 L 110,103 L 103,20 Z" Fill="#00A892" />
 
@@ -749,14 +732,14 @@
                                             <Ellipse x:Name="needleTipMarker" Width="6" Height="6" Fill="#A7F3D0" Canvas.Left="100" Canvas.Top="14" />
 
                                             <!-- Counterweight Tail -->
-                                            <Path Data="M 103,103 L 97,103 L 103,182 Z" Fill="#334155" />
-                                            <Path Data="M 103,103 L 109,103 L 103,182 Z" Fill="#1E293B" />
+                                            <Path Data="M 103,103 L 97,103 L 103,182 Z" Fill="{DynamicResource CardBorderBrush}" />
+                                            <Path Data="M 103,103 L 109,103 L 103,182 Z" Fill="{DynamicResource HairlineBorderBrush}" />
                                         </Canvas>
 
                                         <!-- Fixed Center Hub: Kaaba Emblem -->
-                                        <Border x:Name="hubKaabaBorder" Width="32" Height="32" CornerRadius="16" Background="#0B0F17" BorderBrush="#00D2B4" BorderThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Border x:Name="hubKaabaBorder" Width="32" Height="32" CornerRadius="16" Background="{DynamicResource WindowCanvasBrush}" BorderBrush="{DynamicResource AccentCyanBrush}" BorderThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="14" Height="14">
-                                                <Rectangle Fill="#1E2638" RadiusX="1.5" RadiusY="1.5" Width="14" Height="14" />
+                                                <Rectangle Fill="{DynamicResource HairlineBorderBrush}" RadiusX="1.5" RadiusY="1.5" Width="14" Height="14" />
                                                 <Rectangle Fill="#F59E0B" Height="2.5" VerticalAlignment="Top" Margin="0,3,0,0" />
                                                 <Rectangle Fill="#E2E8F0" Width="2" Height="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,2" />
                                             </Grid>
@@ -766,12 +749,12 @@
                                     <!-- Real-Time Alignment Proximity Meter -->
                                     <StackPanel Margin="0,0,0,8">
                                         <DockPanel Margin="0,0,0,3" LastChildFill="False">
-                                            <TextBlock Text="{DynamicResource Loc_Qibla_ProximityLabel}" FontSize="9.5" Foreground="#64748B" DockPanel.Dock="Left" />
-                                            <TextBlock x:Name="txtAlignmentPct" Text="0% • ±0°" FontSize="9.5" FontWeight="SemiBold" Foreground="#94A3B8" DockPanel.Dock="Right" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_ProximityLabel}" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" DockPanel.Dock="Left" />
+                                            <TextBlock x:Name="txtAlignmentPct" Text="0% • ±0°" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" DockPanel.Dock="Right" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
                                         </DockPanel>
                                         <Grid>
-                                            <Border Background="#162030" CornerRadius="2.5" Height="5" />
-                                            <Border x:Name="pbQiblaAlignment" Background="#00D2B4" CornerRadius="2.5" Height="5" HorizontalAlignment="Left" Width="0" />
+                                            <Border Background="{DynamicResource SubtleSurfaceBrush}" CornerRadius="2.5" Height="5" />
+                                            <Border x:Name="pbQiblaAlignment" Background="{DynamicResource AccentCyanBrush}" CornerRadius="2.5" Height="5" HorizontalAlignment="Left" Width="0" />
                                         </Grid>
                                     </StackPanel>
                                 </StackPanel>
@@ -785,10 +768,10 @@
                                             <Button x:Name="btnOpenQiblaMap" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="22" Padding="8,0" FontSize="9.5" Content="{DynamicResource Loc_Qibla_OpenMapBtn}" Click="BtnOpenQiblaMap_Click" />
                                             <TextBlock Text="{DynamicResource Loc_Qibla_MapTitle}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="10" VerticalAlignment="Center" />
                                         </DockPanel>
-                                        <Border Background="#0A0F18" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+                                        <Border Background="{DynamicResource MapCanvasBgBrush}" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
                                             <Canvas x:Name="canvasQiblaMap" Width="332" Height="180" FlowDirection="LeftToRight" />
                                         </Border>
-                                        <TextBlock x:Name="txtQiblaMapCaption" FontSize="9.5" Foreground="#64748B" TextAlignment="Center" Margin="0,5,0,0" FlowDirection="LeftToRight" />
+                                        <TextBlock x:Name="txtQiblaMapCaption" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" Margin="0,5,0,0" FlowDirection="LeftToRight" />
                                     </StackPanel>
                                 </Border>
 
@@ -805,22 +788,22 @@
 
                                         <!-- Left: Bearing -->
                                         <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                            <TextBlock Text="{DynamicResource Loc_Qibla_BearingLabel}" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_BearingLabel}" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" HorizontalAlignment="Center" />
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" FlowDirection="LeftToRight" Margin="0,1,0,0">
-                                                <TextBlock x:Name="txtQiblaDegrees" Text="--.-°" FontSize="22" FontWeight="SemiBold" Foreground="#00D2B4" Typography.NumeralAlignment="Tabular" />
-                                                <Border Background="#1A2232" CornerRadius="4" Padding="5,1.5" Margin="6,0,0,2" VerticalAlignment="Center">
-                                                    <TextBlock x:Name="txtQiblaCardinal" Text="--" FontSize="10.5" FontWeight="Bold" Foreground="#F8FAFC" />
+                                                <TextBlock x:Name="txtQiblaDegrees" Text="--.-°" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyanBrush}" Typography.NumeralAlignment="Tabular" />
+                                                <Border Background="{DynamicResource HoverSurfaceBrush}" CornerRadius="4" Padding="5,1.5" Margin="6,0,0,2" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="txtQiblaCardinal" Text="--" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
                                                 </Border>
                                             </StackPanel>
                                         </StackPanel>
 
-                                        <Border Grid.Column="1" Background="#1E293B" Margin="0,2" />
+                                        <Border Grid.Column="1" Background="{DynamicResource HairlineBorderBrush}" Margin="0,2" />
 
                                         <!-- Right: Distance & WGS-84 Coords -->
                                         <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,0,0,0">
-                                            <TextBlock Text="{DynamicResource Loc_Qibla_DistanceLabel}" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" />
-                                            <TextBlock x:Name="txtQiblaDistance" Text="-- km" FontSize="13.5" FontWeight="SemiBold" Foreground="#F8FAFC" HorizontalAlignment="Center" Margin="0,2,0,1" Typography.NumeralAlignment="Tabular" />
-                                            <TextBlock x:Name="txtQiblaCoordinates" Text="--" FontSize="9" Foreground="#64748B" HorizontalAlignment="Center" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
+                                            <TextBlock Text="{DynamicResource Loc_Qibla_DistanceLabel}" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" HorizontalAlignment="Center" />
+                                            <TextBlock x:Name="txtQiblaDistance" Text="-- km" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,2,0,1" Typography.NumeralAlignment="Tabular" />
+                                            <TextBlock x:Name="txtQiblaCoordinates" Text="--" FontSize="9" Foreground="{DynamicResource DimmedTextBrush}" HorizontalAlignment="Center" FlowDirection="LeftToRight" Typography.NumeralAlignment="Tabular" />
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -832,16 +815,16 @@
                                     <StackPanel>
                                         <DockPanel Margin="0,0,0,3">
                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock x:Name="txtCurrentHeading" Text="0° (Facing North)" FontSize="10" FontWeight="SemiBold" Foreground="#F8FAFC" VerticalAlignment="Center" />
+                                                <TextBlock x:Name="txtCurrentHeading" Text="0° (Facing North)" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" />
                                                 <Button x:Name="btnQiblaCalibrate" Style="{StaticResource HeaderIconButton}" Width="20" Height="20" Margin="4,0,0,0" Click="BtnOpenCalibration_Click" ToolTip="Calibration guide">
-                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="#94A3B8"
+                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                                           Data="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
                                                 </Button>
                                             </StackPanel>
-                                            <Border Background="#162030" BorderBrush="#243044" BorderThickness="1" CornerRadius="4" Padding="6,1.5" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                            <Border Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="6,1.5" VerticalAlignment="Center" HorizontalAlignment="Left">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Ellipse x:Name="dotQiblaSensor" Width="5" Height="5" Fill="#64748B" Margin="0,0,5,0" VerticalAlignment="Center" />
-                                                    <TextBlock x:Name="txtQiblaSensorBadge" Text="{DynamicResource Loc_Qibla_SensorManual}" FontSize="9" FontWeight="SemiBold" Foreground="#94A3B8" />
+                                                    <Ellipse x:Name="dotQiblaSensor" Width="5" Height="5" Fill="{DynamicResource DimmedTextBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                                    <TextBlock x:Name="txtQiblaSensorBadge" Text="{DynamicResource Loc_Qibla_SensorManual}" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" />
                                                 </StackPanel>
                                             </Border>
                                         </DockPanel>
@@ -875,7 +858,7 @@
                     <!-- ==================================================== -->
                     <!-- VIEW 3: MONTHLY TIMETABLE                            -->
                     <!-- ==================================================== -->
-                    <Grid x:Name="MonthlyPanel" Visibility="Collapsed" Background="#0B0F17">
+                    <Grid x:Name="MonthlyPanel" Visibility="Collapsed" Background="{DynamicResource WindowCanvasBrush}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" /> <!-- Header Strip + Copy Button -->
                             <RowDefinition Height="Auto" /> <!-- Table Column Headers -->
@@ -885,8 +868,8 @@
                         <!-- Header Strip -->
                         <DockPanel Grid.Row="0" Margin="14,10,14,8">
                             <StackPanel DockPanel.Dock="Left">
-                                <TextBlock x:Name="txtMonthlyTitle" Text="November 2026 Imsakiyah" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" />
-                                <TextBlock x:Name="txtMonthlyHijri" Text="Jumada I - Jumada II 1448" FontSize="10.5" Foreground="#94A3B8" />
+                                <TextBlock x:Name="txtMonthlyTitle" Text="November 2026 Imsakiyah" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                <TextBlock x:Name="txtMonthlyHijri" Text="Jumada I - Jumada II 1448" FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}" />
                             </StackPanel>
                             
                             <!-- Copy Monthly Schedule Button -->
@@ -894,7 +877,7 @@
                                 <TextBlock x:Name="txtCopyFeedback" Text="{DynamicResource Loc_Dash_Copied}" FontSize="10.5" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,6,0" Visibility="Collapsed" />
                                 <Button x:Name="btnCopyMonth" Style="{StaticResource AccentOutlineButtonStyle}" Click="BtnCopyMonth_Click" ToolTip="Copy entire monthly timetable to clipboard">
                                     <StackPanel Orientation="Horizontal">
-                                        <Path Width="10" Height="10" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,5,0"
+                                        <Path Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,5,0"
                                               Data="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
                                         <TextBlock Text="{DynamicResource Loc_Monthly_CopySchedule}" VerticalAlignment="Center" />
                                     </StackPanel>
@@ -903,7 +886,7 @@
                         </DockPanel>
 
                         <!-- Table Column Headers (All 7 Columns) -->
-                        <Border Grid.Row="1" Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="8" Margin="12,0,12,5" Padding="8,6">
+                        <Border Grid.Row="1" Background="{DynamicResource ElevatedCardBrush}" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1" CornerRadius="8" Margin="12,0,12,5" Padding="8,6">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="58" />
@@ -914,13 +897,13 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{DynamicResource Loc_Monthly_ColDate}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" />
-                                <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Monthly_ColFajr}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" TextAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{DynamicResource Loc_Monthly_ColSunrise}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" TextAlignment="Center" />
-                                <TextBlock Grid.Column="3" Text="{DynamicResource Loc_Monthly_ColDhuhr}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" TextAlignment="Center" />
-                                <TextBlock Grid.Column="4" Text="{DynamicResource Loc_Monthly_ColAsr}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" TextAlignment="Center" />
-                                <TextBlock Grid.Column="5" Text="{DynamicResource Loc_Monthly_ColMaghrib}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" TextAlignment="Center" />
-                                <TextBlock Grid.Column="6" Text="{DynamicResource Loc_Monthly_ColIsha}" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" TextAlignment="Center" />
+                                <TextBlock Grid.Column="0" Text="{DynamicResource Loc_Monthly_ColDate}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" />
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Monthly_ColFajr}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{DynamicResource Loc_Monthly_ColSunrise}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" />
+                                <TextBlock Grid.Column="3" Text="{DynamicResource Loc_Monthly_ColDhuhr}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" />
+                                <TextBlock Grid.Column="4" Text="{DynamicResource Loc_Monthly_ColAsr}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" />
+                                <TextBlock Grid.Column="5" Text="{DynamicResource Loc_Monthly_ColMaghrib}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" />
+                                <TextBlock Grid.Column="6" Text="{DynamicResource Loc_Monthly_ColIsha}" FontSize="8.5" FontWeight="Bold" Foreground="{DynamicResource DimmedTextBrush}" TextAlignment="Center" />
                             </Grid>
                         </Border>
 
@@ -941,13 +924,13 @@
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding DateString}" FontSize="10" FontWeight="SemiBold" Foreground="#F8FAFC" />
-                                                    <TextBlock Text="{Binding HijriString}" FontSize="8" Foreground="#64748B" />
+                                                    <TextBlock Text="{Binding DateString}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    <TextBlock Text="{Binding HijriString}" FontSize="8" Foreground="{DynamicResource DimmedTextBrush}" />
                                                 </StackPanel>
-                                                <TextBlock Grid.Column="1" Text="{Binding Fajr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#00D2B4" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="2" Text="{Binding Sunrise}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#94A3B8" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="3" Text="{Binding Dhuhr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#F8FAFC" TextAlignment="Center" VerticalAlignment="Center" />
-                                                <TextBlock Grid.Column="4" Text="{Binding Asr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#F8FAFC" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Fajr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource AccentCyanBrush}" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Sunrise}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource SecondaryTextBrush}" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Dhuhr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource PrimaryTextBrush}" TextAlignment="Center" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Asr}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource PrimaryTextBrush}" TextAlignment="Center" VerticalAlignment="Center" />
                                                 <TextBlock Grid.Column="5" Text="{Binding Maghrib}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#F59E0B" TextAlignment="Center" VerticalAlignment="Center" />
                                                 <TextBlock Grid.Column="6" Text="{Binding Isha}" FontSize="10" Typography.NumeralAlignment="Tabular" Foreground="#818CF8" TextAlignment="Center" VerticalAlignment="Center" />
                                             </Grid>
@@ -961,7 +944,7 @@
                     <!-- ==================================================== -->
                     <!-- VIEW 4: SETTINGS PANEL                               -->
                     <!-- ==================================================== -->
-                    <Grid x:Name="SettingsPanel" Visibility="Collapsed" Background="#0B0F17">
+                    <Grid x:Name="SettingsPanel" Visibility="Collapsed" Background="{DynamicResource WindowCanvasBrush}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />   <!-- Scrollable Form -->
                             <RowDefinition Height="Auto" /> <!-- Save Button Footer -->
@@ -978,7 +961,7 @@
                                             <Button x:Name="btnAutoDetect" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="23" Padding="8,0" FontSize="10" Click="BtnAutoDetect_Click" HorizontalAlignment="Right"
                                                     ToolTip="Auto-detect current location via IP">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="#00D2B4" Margin="0,0,4,0"
+                                                    <Path Width="10" Height="10" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,4,0"
                                                           Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,6V9.08C8.94,9.5 7.5,10.94 7.08,13H4V15H7.08C7.5,17.06 8.94,18.5 11,18.92V22H13V18.92C15.06,18.5 16.5,17.06 16.92,15H20V13H16.92C16.5,10.94 15.06,9.5 13,9.08V6H11Z" />
                                                     <TextBlock Text="{DynamicResource Loc_Set_AutoDetect}" VerticalAlignment="Center" />
                                                 </StackPanel>
@@ -992,11 +975,11 @@
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Grid.Column="0">
-                                                <TextBlock Text="{DynamicResource Loc_Set_Country}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                                <TextBlock Text="{DynamicResource Loc_Set_Country}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                                 <ComboBox x:Name="cmbCountry" Height="30" IsEditable="False" IsTextSearchEnabled="True" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
-                                                <TextBlock Text="{DynamicResource Loc_Set_City}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                                <TextBlock Text="{DynamicResource Loc_Set_City}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                                 <ComboBox x:Name="cmbCity" Height="30" IsEditable="False" IsTextSearchEnabled="True" />
                                             </StackPanel>
                                         </Grid>
@@ -1004,7 +987,7 @@
                                         <DockPanel Margin="0,4,0,6">
                                             <Button x:Name="btnVerifyLocation" DockPanel.Dock="Left" Style="{StaticResource AccentOutlineButtonStyle}" Height="25" Content="{DynamicResource Loc_Set_FetchVerify}" Click="BtnVerifyLocation_Click" />
                                             <TextBlock x:Name="lblResolvedTimezone" DockPanel.Dock="Right" Text="Europe/Istanbul" 
-                                                       FontSize="10" Foreground="#94A3B8" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                                       FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                         </DockPanel>
 
                                         <CheckBox x:Name="chkTravelAutoDetect" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_TravelAutoDetect}" IsChecked="True" />
@@ -1015,7 +998,7 @@
                                 <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource Loc_Set_MethodHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,8" />
-                                        <TextBlock Text="{DynamicResource Loc_Set_Method}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_Method}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbMethod" Height="30" Margin="0,0,0,8">
                                             <ComboBoxItem Tag="13" IsSelected="True" Content="13 — Diyanet İşleri Başkanlığı (Turkey)" />
                                             <ComboBoxItem Tag="3" Content="3 — Muslim World League (MWL)" />
@@ -1025,7 +1008,7 @@
                                             <ComboBoxItem Tag="1" Content="1 — University of Islamic Sciences, Karachi" />
                                         </ComboBox>
 
-                                        <TextBlock Text="{DynamicResource Loc_Set_AsrSchool}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_AsrSchool}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbAsrSchool" Height="30">
                                             <ComboBoxItem Tag="0" IsSelected="True" Content="Standard (Shafi'i, Maliki, Hanbali)" />
                                             <ComboBoxItem Tag="1" Content="Hanafi" />
@@ -1037,11 +1020,17 @@
                                 <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource Loc_Set_DisplayHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,6" />
-                                        <TextBlock Text="{DynamicResource Loc_Set_Language}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_Language}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbLanguage" Height="30" Margin="0,0,0,8" SelectionChanged="CmbLanguage_SelectionChanged">
                                             <ComboBoxItem Tag="en" IsSelected="True" Content="English (LTR)" />
                                             <ComboBoxItem Tag="ar" Content="العربية — Arabic (RTL)" />
                                             <ComboBoxItem Tag="tr" Content="Türkçe — Turkish (LTR)" />
+                                        </ComboBox>
+                                        <TextBlock Text="{DynamicResource Loc_Set_Theme}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
+                                        <ComboBox x:Name="cmbTheme" Height="30" Margin="0,0,0,8" SelectionChanged="CmbTheme_SelectionChanged">
+                                            <ComboBoxItem Tag="dark" IsSelected="True" Content="{DynamicResource Loc_Set_ThemeDark}" />
+                                            <ComboBoxItem Tag="light" Content="{DynamicResource Loc_Set_ThemeLight}" />
+                                            <ComboBoxItem Tag="system" Content="{DynamicResource Loc_Set_ThemeSystem}" />
                                         </ComboBox>
                                         <CheckBox x:Name="chk12HourFormat" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_12Hour}" IsChecked="False" Margin="0,0,0,4" />
                                         <CheckBox x:Name="chkShowDailyVerse" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_ShowVerse}" IsChecked="True" />
@@ -1058,7 +1047,7 @@
                                         <CheckBox x:Name="chkAutoResumeMedia" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_AutoResume}" IsChecked="True" Margin="0,0,0,4" />
                                         <CheckBox x:Name="chkSilentDuringCalls" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_SilentCall}" IsChecked="True" Margin="0,0,0,8" />
 
-                                        <TextBlock Text="{DynamicResource Loc_Set_PreReminder}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_PreReminder}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbPreReminder" Height="30" Margin="0,0,0,8">
                                             <ComboBoxItem Tag="0" IsSelected="True" Content="Off" />
                                             <ComboBoxItem Tag="5" Content="5 minutes before" />
@@ -1067,7 +1056,7 @@
                                             <ComboBoxItem Tag="20" Content="20 minutes before" />
                                         </ComboBox>
 
-                                        <TextBlock Text="{DynamicResource Loc_Set_Muezzin}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_Muezzin}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <ComboBox x:Name="cmbMuezzin" Height="30" Margin="0,0,0,3" SelectionChanged="CmbMuezzin_SelectionChanged">
                                             <ComboBoxItem Tag="chime" Content="Built-in Harmonic Chime (Offline)" />
                                             <ComboBoxItem Tag="makkah" Content="Makkah al-Mukarramah (Masjid al-Haram)" />
@@ -1077,11 +1066,11 @@
                                             <ComboBoxItem Tag="fajr_makkah" Content="Fajr Athan (As-Salatu Khayrun Min an-Nawm)" />
                                             <ComboBoxItem Tag="custom" Content="Custom Audio File (.mp3 / .wav)" />
                                         </ComboBox>
-                                        <TextBlock x:Name="txtMuezzinStatus" Text="Ready offline ✓" FontSize="9.5" Foreground="#64748B" Margin="0,0,0,6" />
+                                        <TextBlock x:Name="txtMuezzinStatus" Text="Ready offline ✓" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" Margin="0,0,0,6" />
 
                                         <CheckBox x:Name="chkUseFajrAthan" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_UseFajrAthan}" IsChecked="True" Margin="0,0,0,6" />
 
-                                        <TextBlock Text="{DynamicResource Loc_Set_CustomAudio}" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_CustomAudio}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <Grid Margin="0,0,0,6">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -1093,7 +1082,7 @@
                                         </Grid>
                                         
                                         <DockPanel>
-                                            <Button Content="{DynamicResource Loc_Set_ResetChime}" Click="BtnResetAudio_Click" Background="Transparent" BorderThickness="0" Foreground="#00D2B4" FontSize="10.5" HorizontalAlignment="Left" Cursor="Hand" />
+                                            <Button Content="{DynamicResource Loc_Set_ResetChime}" Click="BtnResetAudio_Click" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource AccentCyanBrush}" FontSize="10.5" HorizontalAlignment="Left" Cursor="Hand" />
                                             <Button x:Name="btnTestAudioPreview" DockPanel.Dock="Right" Style="{StaticResource AccentOutlineButtonStyle}" Height="25" Content="{DynamicResource Loc_Set_TestAthan}" Click="BtnTestAlert_Click" HorizontalAlignment="Right" />
                                         </DockPanel>
                                     </StackPanel>
@@ -1103,7 +1092,7 @@
                                 <Border Style="{StaticResource SettingsSectionCardStyle}">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource Loc_Set_OffsetsHeader}" Style="{StaticResource SectionHeaderLabelStyle}" Margin="0,0,0,4" />
-                                        <TextBlock Text="{DynamicResource Loc_Set_OffsetsSub}" FontSize="10" Foreground="#64748B" Margin="0,0,0,8" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_OffsetsSub}" FontSize="10" Foreground="{DynamicResource DimmedTextBrush}" Margin="0,0,0,8" />
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
@@ -1119,29 +1108,29 @@
                                             </Grid.ColumnDefinitions>
 
                                             <!-- Fajr Offset -->
-                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Fajr:" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Fajr:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" />
                                             <Slider x:Name="sliderOffsetFajr" Grid.Row="0" Grid.Column="1" Minimum="-15" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True" Value="0" ValueChanged="SliderOffset_ValueChanged" VerticalAlignment="Center" />
-                                            <TextBlock x:Name="txtOffsetFajr" Grid.Row="0" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="#00D2B4" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="txtOffsetFajr" Grid.Row="0" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
 
                                             <!-- Dhuhr Offset -->
-                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Dhuhr:" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Dhuhr:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,5,0,0" />
                                             <Slider x:Name="sliderOffsetDhuhr" Grid.Row="1" Grid.Column="1" Minimum="-15" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True" Value="0" ValueChanged="SliderOffset_ValueChanged" VerticalAlignment="Center" Margin="0,5,0,0" />
-                                            <TextBlock x:Name="txtOffsetDhuhr" Grid.Row="1" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="#00D2B4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock x:Name="txtOffsetDhuhr" Grid.Row="1" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
 
                                             <!-- Asr Offset -->
-                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Asr:" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Asr:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,5,0,0" />
                                             <Slider x:Name="sliderOffsetAsr" Grid.Row="2" Grid.Column="1" Minimum="-15" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True" Value="0" ValueChanged="SliderOffset_ValueChanged" VerticalAlignment="Center" Margin="0,5,0,0" />
-                                            <TextBlock x:Name="txtOffsetAsr" Grid.Row="2" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="#00D2B4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock x:Name="txtOffsetAsr" Grid.Row="2" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
 
                                             <!-- Maghrib Offset -->
-                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Maghrib:" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Maghrib:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,5,0,0" />
                                             <Slider x:Name="sliderOffsetMaghrib" Grid.Row="3" Grid.Column="1" Minimum="-15" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True" Value="0" ValueChanged="SliderOffset_ValueChanged" VerticalAlignment="Center" Margin="0,5,0,0" />
-                                            <TextBlock x:Name="txtOffsetMaghrib" Grid.Row="3" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="#00D2B4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock x:Name="txtOffsetMaghrib" Grid.Row="3" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
 
                                             <!-- Isha Offset -->
-                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Isha:" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Isha:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,5,0,0" />
                                             <Slider x:Name="sliderOffsetIsha" Grid.Row="4" Grid.Column="1" Minimum="-15" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True" Value="0" ValueChanged="SliderOffset_ValueChanged" VerticalAlignment="Center" Margin="0,5,0,0" />
-                                            <TextBlock x:Name="txtOffsetIsha" Grid.Row="4" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="#00D2B4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
+                                            <TextBlock x:Name="txtOffsetIsha" Grid.Row="4" Grid.Column="2" Text="0m" FontSize="10.5" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,5,0,0" />
                                         </Grid>
                                     </StackPanel>
                                 </Border>
@@ -1154,14 +1143,14 @@
                                         <CheckBox x:Name="chkGlobalHotkey" Style="{StaticResource FluentToggleSwitch}" Content="{DynamicResource Loc_Set_EnableHotkey}" IsChecked="True" Margin="0,0,0,6" />
 
                                         <!-- Global Hotkey Recorder -->
-                                        <TextBlock Text="{DynamicResource Loc_Set_HotkeyLabel}" FontSize="10.5" Foreground="#94A3B8" Margin="0,0,0,3" />
+                                        <TextBlock Text="{DynamicResource Loc_Set_HotkeyLabel}" FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3" />
                                         <Grid Margin="0,0,0,4">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="6" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBox x:Name="txtHotkeyBox" Text="Alt + Shift + W" FlowDirection="LeftToRight" IsReadOnly="True" Height="28" VerticalContentAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#00D2B4" Cursor="Hand"
+                                            <TextBox x:Name="txtHotkeyBox" Text="Alt + Shift + W" FlowDirection="LeftToRight" IsReadOnly="True" Height="28" VerticalContentAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyanBrush}" Cursor="Hand"
                                                      PreviewKeyDown="TxtHotkeyBox_PreviewKeyDown" GotFocus="TxtHotkeyBox_GotFocus" LostFocus="TxtHotkeyBox_LostFocus"
                                                      ToolTip="Click here and press a shortcut like Alt + Shift + W" />
                                             <Button Grid.Column="2" Style="{StaticResource SubtleSecondaryButtonStyle}" Height="28" Content="{DynamicResource Loc_Set_Reset}" Click="BtnResetHotkey_Click" ToolTip="Reset to Alt + Shift + W" />
@@ -1171,8 +1160,8 @@
                                         <!-- App Version & Check for Updates -->
                                         <DockPanel Margin="0,0,0,6">
                                             <StackPanel DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,4,0,0">
-                                                <TextBlock x:Name="txtAppVersion" Text="Version 1.0.1" FontSize="11" FontWeight="SemiBold" Foreground="#F8FAFC" />
-                                                <TextBlock x:Name="txtUpdateStatus" Text="Check GitHub for new releases" FontSize="9.5" Foreground="#64748B" TextWrapping="Wrap" />
+                                                <TextBlock x:Name="txtAppVersion" Text="Version 1.0.1" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                <TextBlock x:Name="txtUpdateStatus" Text="Check GitHub for new releases" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" TextWrapping="Wrap" />
                                             </StackPanel>
                                             <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Top">
                                                 <Button x:Name="btnCheckUpdates" Style="{StaticResource AccentOutlineButtonStyle}" Content="{DynamicResource Loc_Set_CheckUpdates}" Click="BtnCheckUpdates_Click" />
@@ -1182,7 +1171,7 @@
 
                                         <!-- Attribution Line -->
                                         <Button Background="Transparent" BorderThickness="0" Cursor="Hand" Click="BtnAttribution_Click" HorizontalAlignment="Center" Margin="0,4,0,0">
-                                            <TextBlock Text="Made by Zakaria Haj Othman • github.com/zakariaho23" FontSize="9.5" Foreground="#64748B" />
+                                            <TextBlock Text="Made by Zakaria Haj Othman • github.com/zakariaho23" FontSize="9.5" Foreground="{DynamicResource DimmedTextBrush}" />
                                         </Button>
                                     </StackPanel>
                                 </Border>
@@ -1190,7 +1179,7 @@
                         </ScrollViewer>
 
                         <!-- Save & Apply Footer -->
-                        <Border Grid.Row="1" BorderBrush="#1E2638" BorderThickness="0,1,0,0" Padding="14,8,14,8">
+                        <Border Grid.Row="1" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="0,1,0,0" Padding="14,8,14,8">
                             <StackPanel>
                                 <TextBlock x:Name="lblSaveStatus" Text="{DynamicResource Loc_Set_SavedMsg}" FontSize="11" Foreground="#10B981"
                                            HorizontalAlignment="Center" Margin="0,0,0,4" Visibility="Collapsed" />
@@ -1202,7 +1191,7 @@
                     <!-- ==================================================== -->
                     <!-- VIEW 4: ADHKAR & DUA                                 -->
                     <!-- ==================================================== -->
-                    <Grid x:Name="AdhkarPanel" Visibility="Collapsed" Background="#0B0F17">
+                    <Grid x:Name="AdhkarPanel" Visibility="Collapsed" Background="{DynamicResource WindowCanvasBrush}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" /> <!-- Title + Category Selector -->
                             <RowDefinition Height="*" />    <!-- Scrollable Adhkar Cards -->
@@ -1215,12 +1204,12 @@
                                            FontSize="10" FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center" Visibility="Collapsed" />
                                 <TextBlock Text="{DynamicResource Loc_Adhkar_Title}" Style="{StaticResource SectionHeaderLabelStyle}" FontSize="11" VerticalAlignment="Center" />
                             </DockPanel>
-                            <TextBlock Text="{DynamicResource Loc_Adhkar_Subtitle}" FontSize="10.5" Foreground="#94A3B8" Margin="0,0,0,8" />
+                            <TextBlock Text="{DynamicResource Loc_Adhkar_Subtitle}" FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
 
-                            <Border Background="#121824" BorderBrush="#1E2638" BorderThickness="1" CornerRadius="8" Padding="3">
+                            <Border Background="{DynamicResource ElevatedCardBrush}" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="3">
                                 <UniformGrid Columns="3">
                                     <Button x:Name="btnAdhkarMorning" Content="{DynamicResource Loc_Adhkar_Morning}" Click="BtnAdhkarCategory_Click" Tag="Morning"
-                                            Background="#0F2830" Foreground="#00D2B4" BorderThickness="0" FontSize="10.5" FontWeight="SemiBold" Height="27" Cursor="Hand">
+                                            Background="{DynamicResource NavActiveBgBrush}" Foreground="{DynamicResource AccentCyanBrush}" BorderThickness="0" FontSize="10.5" FontWeight="SemiBold" Height="27" Cursor="Hand">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
                                                 <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="6,0">
@@ -1230,7 +1219,7 @@
                                         </Button.Template>
                                     </Button>
                                     <Button x:Name="btnAdhkarAfterSalah" Content="{DynamicResource Loc_Adhkar_AfterSalah}" Click="BtnAdhkarCategory_Click" Tag="AfterSalah"
-                                            Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontSize="10.5" FontWeight="SemiBold" Height="27" Cursor="Hand">
+                                            Background="Transparent" Foreground="{DynamicResource SecondaryTextBrush}" BorderThickness="0" FontSize="10.5" FontWeight="SemiBold" Height="27" Cursor="Hand">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
                                                 <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="6,0">
@@ -1240,7 +1229,7 @@
                                         </Button.Template>
                                     </Button>
                                     <Button x:Name="btnAdhkarSleep" Content="{DynamicResource Loc_Adhkar_Sleep}" Click="BtnAdhkarCategory_Click" Tag="BeforeSleep"
-                                            Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontSize="10.5" FontWeight="SemiBold" Height="27" Cursor="Hand">
+                                            Background="Transparent" Foreground="{DynamicResource SecondaryTextBrush}" BorderThickness="0" FontSize="10.5" FontWeight="SemiBold" Height="27" Cursor="Hand">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
                                                 <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="6,0">
@@ -1263,21 +1252,21 @@
                                                 <DockPanel Margin="0,0,0,6">
                                                     <Button DockPanel.Dock="Right" Style="{StaticResource HeaderIconButton}" Width="24" Height="24"
                                                             Click="BtnCopyDhikr_Click" Tag="{Binding ClipboardText}" ToolTip="Copy dhikr">
-                                                        <Path Width="11" Height="11" Stretch="Uniform" Fill="#94A3B8"
+                                                        <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource SecondaryTextBrush}"
                                                               Data="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
                                                     </Button>
-                                                    <Border Background="#14343F" BorderBrush="#1D4A59" BorderThickness="1" CornerRadius="4" Padding="6,1.5" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                        <TextBlock Text="{Binding RepeatBadge}" FontSize="9.5" FontWeight="Bold" Foreground="#00D2B4" FlowDirection="LeftToRight" />
+                                                    <Border Background="{DynamicResource AccentCyanDimBrush}" BorderBrush="{DynamicResource AccentCyanBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="6,1.5" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding RepeatBadge}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentCyanBrush}" FlowDirection="LeftToRight" />
                                                     </Border>
                                                 </DockPanel>
 
                                                 <TextBlock Text="{Binding ArabicText}" FlowDirection="RightToLeft" TextAlignment="Right"
-                                                           FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" LineHeight="24" TextWrapping="Wrap" Margin="0,0,0,6" />
+                                                           FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" LineHeight="24" TextWrapping="Wrap" Margin="0,0,0,6" />
 
                                                 <TextBlock Text="{Binding Translation}" Visibility="{Binding TranslationVisibility}"
-                                                           FontSize="11" Foreground="#CBD5E1" LineHeight="16" TextWrapping="Wrap" Margin="0,0,0,5" />
+                                                           FontSize="11" Foreground="{DynamicResource MutedBodyTextBrush}" LineHeight="16" TextWrapping="Wrap" Margin="0,0,0,5" />
 
-                                                <TextBlock Text="{Binding Reference}" FontSize="9.5" FontWeight="SemiBold" Foreground="#00D2B4" HorizontalAlignment="Right" />
+                                                <TextBlock Text="{Binding Reference}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyanBrush}" HorizontalAlignment="Right" />
                                             </StackPanel>
                                         </Border>
                                     </DataTemplate>
@@ -1290,9 +1279,9 @@
                 <!-- ======================================================== -->
                 <!-- BOTTOM SEGMENTED NAVIGATION PILL BAR                     -->
                 <!-- ======================================================== -->
-                <Border Grid.Row="2" Background="#0E131E" BorderBrush="#1C2536" BorderThickness="0,1,0,0" Padding="8,6">
+                <Border Grid.Row="2" Background="{DynamicResource NavBarBgBrush}" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="0,1,0,0" Padding="8,6">
                     <!-- Modern WinUI Segmented Pill Container -->
-                    <Border Background="#121824" CornerRadius="10" BorderBrush="#1E2638" BorderThickness="1" Padding="3">
+                    <Border Background="{DynamicResource ElevatedCardBrush}" CornerRadius="10" BorderBrush="{DynamicResource HairlineBorderBrush}" BorderThickness="1" Padding="3">
                         <UniformGrid Columns="5">
                             <!-- Tab 1: Today Prayers -->
                             <Button x:Name="navBtnToday" Click="NavToday_Click" Style="{StaticResource NavTabButtonStyle}" FontSize="10.5">

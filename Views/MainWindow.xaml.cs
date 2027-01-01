@@ -53,6 +53,7 @@ public partial class MainWindow : Window
         private TextBlock? TxtMuezzinStatus => (TextBlock?)FindName("txtMuezzinStatus");
         private CheckBox? ChkUseFajrAthan => (CheckBox?)FindName("chkUseFajrAthan");
         private ComboBox? CmbLanguage => (ComboBox?)FindName("cmbLanguage");
+        private ComboBox? CmbTheme => (ComboBox?)FindName("cmbTheme");
         private Border? BannerTravelDetected => (Border?)FindName("bannerTravelDetected");
         private TextBlock? TxtTravelBannerText => (TextBlock?)FindName("txtTravelBannerText");
         private Button? BtnApplyTravel => (Button?)FindName("btnApplyTravel");
@@ -115,6 +116,8 @@ public partial class MainWindow : Window
             InitializeComponent();
 
             _settings = AppSettings.Load();
+            ThemeService.ApplyTheme(_settings.ThemeMode);
+            ThemeService.OnThemeChanged += OnThemeChanged;
             LocalizationService.ApplyLanguage(_settings.Language, this);
 
             // Force-create the tray icon immediately so it appears even when launched
@@ -152,9 +155,22 @@ public partial class MainWindow : Window
 
         protected override void OnClosed(EventArgs e)
         {
+            ThemeService.OnThemeChanged -= OnThemeChanged;
+            ThemeService.StopListening();
             StopCompassSensor();
             _hotkeyService.Dispose();
             base.OnClosed(e);
+        }
+
+        private void OnThemeChanged()
+        {
+            UpdateNavButtonsVisuals();
+            UpdateAdhkarCategoryButtons();
+            _qiblaTicksBuilt = false;
+            BuildCompassTicks();
+            if (_isQiblaMapMode) DrawQiblaMap();
+            if (_qiblaHasValidCoords) ApplyCompassRotation(animate: false);
+            UpdateUI();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -406,13 +422,13 @@ public partial class MainWindow : Window
         {
             if (isActive)
             {
-                btn.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0F2830"));
-                btn.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00D2B4"));
+                btn.Background = ThemeService.GetBrush("NavActiveBgBrush", "#0F2830");
+                btn.Foreground = ThemeService.GetBrush("AccentCyanBrush", "#00D2B4");
             }
             else
             {
                 btn.Background = Brushes.Transparent;
-                btn.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#94A3B8"));
+                btn.Foreground = ThemeService.GetBrush("SecondaryTextBrush", "#94A3B8");
             }
         }
 
@@ -2064,6 +2080,17 @@ public partial class MainWindow : Window
                         }
                     }
                 }
+                if (CmbTheme is { } themeCmb)
+                {
+                    foreach (ComboBoxItem item in themeCmb.Items)
+                    {
+                        if (string.Equals(item.Tag?.ToString(), _settings.ThemeMode, StringComparison.OrdinalIgnoreCase))
+                        {
+                            themeCmb.SelectedItem = item;
+                            break;
+                        }
+                    }
+                }
             }
             finally
             {
@@ -2439,6 +2466,21 @@ public partial class MainWindow : Window
             return "en";
         }
 
+        private void CmbTheme_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!IsLoaded || _isFilteringLocation || _settings == null) return;
+            ThemeService.ApplyTheme(GetSelectedThemeMode());
+        }
+
+        private string GetSelectedThemeMode()
+        {
+            if (CmbTheme?.SelectedItem is ComboBoxItem item && item.Tag is string mode)
+            {
+                return mode;
+            }
+            return "dark";
+        }
+
         private async void BtnSaveSettings_Click(object sender, RoutedEventArgs e)
         {
             string city = (cmbCity.SelectedItem as string ?? cmbCity.Text).Trim();
@@ -2457,6 +2499,8 @@ public partial class MainWindow : Window
             _settings.AsrJuristic = GetSelectedSchoolId();
             _settings.Language = GetSelectedLanguageCode();
             LocalizationService.ApplyLanguage(_settings.Language, this);
+            _settings.ThemeMode = GetSelectedThemeMode();
+            ThemeService.ApplyTheme(_settings.ThemeMode);
             _settings.Use12HourFormat = chk12HourFormat.IsChecked is true;
             _settings.ShowFastingCard = false;
             _settings.ShowDailyVerse = chkShowDailyVerse.IsChecked is true;

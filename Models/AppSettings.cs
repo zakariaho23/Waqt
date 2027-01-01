@@ -31,6 +31,7 @@ namespace Waqt.Models
 
         // ── Display & Formatting ─────────────────────────────────────────
         public string Language { get; set; } = "en";
+        public string ThemeMode { get; set; } = "dark"; // "dark" | "light" | "system"
         public bool Use12HourFormat { get; set; } = false;
         public bool ShowFastingCard { get; set; } = false;
         public bool ShowDailyVerse { get; set; } = true;

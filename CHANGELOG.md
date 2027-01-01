@@ -4,6 +4,14 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.2.0] — 2027-01-01
+
+### ✨ New Features
+- **Light, Dark & Follow Windows System Themes (`ThemeService`)**: Live theme switching across all 5 tabs (`Today`, `Qibla`, `Month`, `Adhkar`, `Settings`), Fluent styles, hero card, Qibla dial/map, and tray context menu without restarting. Includes a **Theme** selector in **Settings → Display** (`Dark`, `Light`, `Follow Windows System`) that syncs with `AppsUseLightTheme` and responds to live Windows theme changes via `SystemEvents.UserPreferenceChanged`.
+- **Daily Adhkar & Dua Tab (`AdhkarService`)**: Added a dedicated **Adhkar** tab (5th bottom-nav tab) with authentic **Morning** (7), **After Salah** (8), and **Before Sleep** (5) collections featuring vocalized Arabic text, localized English/Turkish translations (auto-hidden in Arabic RTL mode), repetition badges, source references, and one-click Copy buttons.
+
+---
+
 ## [1.1.7] — 2026-12-26
 
 ### ✨ New Features
