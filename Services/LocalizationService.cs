@@ -22,6 +22,7 @@ public static class LocalizationService
         ["Nav_Today"] = "Today",
         ["Nav_Qibla"] = "Qibla",
         ["Nav_Monthly"] = "Imsakiyah",
+        ["Nav_Adhkar"] = "Adhkar",
         ["Nav_Settings"] = "Settings",
         ["Tray_Open"] = "Open Waqt",
         ["Tray_CopyToday"] = "Copy Today's Timetable",
@@ -109,6 +110,13 @@ public static class LocalizationService
         ["Monthly_ColIsha"] = "ISHA",
         ["Monthly_TitleFmt"] = "{0} Imsakiyah",
 
+        // Adhkar
+        ["Adhkar_Title"] = "DAILY ADHKAR & DUA",
+        ["Adhkar_Subtitle"] = "Authentic remembrance for morning, after prayer, and sleep",
+        ["Adhkar_Morning"] = "Morning",
+        ["Adhkar_AfterSalah"] = "After Salah",
+        ["Adhkar_Sleep"] = "Sleep",
+
         // Settings
         ["Set_LocationHeader"] = "LOCATION & CALCULATION",
         ["Set_Country"] = "Country",
@@ -154,6 +162,7 @@ public static class LocalizationService
         ["Nav_Today"] = "اليوم",
         ["Nav_Qibla"] = "القبلة",
         ["Nav_Monthly"] = "الإمساكية",
+        ["Nav_Adhkar"] = "الأذكار",
         ["Nav_Settings"] = "الإعدادات",
         ["Tray_Open"] = "فتح وقت",
         ["Tray_CopyToday"] = "نسخ مواقيت اليوم",
@@ -241,6 +250,13 @@ public static class LocalizationService
         ["Monthly_ColIsha"] = "العشاء",
         ["Monthly_TitleFmt"] = "إمساكية {0}",
 
+        // Adhkar
+        ["Adhkar_Title"] = "الأذكار والأدعية اليومية",
+        ["Adhkar_Subtitle"] = "أذكار مأثورة للصباح وبعد الصلاة وقبل النوم",
+        ["Adhkar_Morning"] = "الصباح",
+        ["Adhkar_AfterSalah"] = "بعد الصلاة",
+        ["Adhkar_Sleep"] = "النوم",
+
         // Settings
         ["Set_LocationHeader"] = "الموقع والحساب",
         ["Set_Country"] = "الدولة",
@@ -286,6 +302,7 @@ public static class LocalizationService
         ["Nav_Today"] = "Bugün",
         ["Nav_Qibla"] = "Kıble",
         ["Nav_Monthly"] = "İmsakiye",
+        ["Nav_Adhkar"] = "Zikir",
         ["Nav_Settings"] = "Ayarlar",
         ["Tray_Open"] = "Waqt'ı Aç",
         ["Tray_CopyToday"] = "Bugünün Vakitlerini Kopyala",
@@ -372,6 +389,13 @@ public static class LocalizationService
         ["Monthly_ColMaghrib"] = "AKŞAM",
         ["Monthly_ColIsha"] = "YATSI",
         ["Monthly_TitleFmt"] = "{0} İmsakiyesi",
+
+        // Adhkar
+        ["Adhkar_Title"] = "GÜNLÜK ZİKİR VE DUALAR",
+        ["Adhkar_Subtitle"] = "Sabah, namaz sonrası ve uyku öncesi sahih zikirler",
+        ["Adhkar_Morning"] = "Sabah",
+        ["Adhkar_AfterSalah"] = "Namaz Sonrası",
+        ["Adhkar_Sleep"] = "Uyku Öncesi",
 
         // Settings
         ["Set_LocationHeader"] = "KONUM VE HESAPLAMA",

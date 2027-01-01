@@ -26,6 +26,7 @@ public partial class MainWindow : Window
             Today,
             Qibla,
             Monthly,
+            Adhkar,
             Settings
         }
 
@@ -85,6 +86,7 @@ public partial class MainWindow : Window
         private bool _isPinned = false;
         private bool _hasShownOnce = false;
         private AppTab _currentTab = AppTab.Today;
+        private AdhkarCategory _currentAdhkarCategory = AdhkarCategory.Morning;
         private bool _isFileDialogOpen = false;
         private bool _isSyncing = false;
 
@@ -302,6 +304,7 @@ public partial class MainWindow : Window
         private void NavToday_Click(object sender, RoutedEventArgs e) => SwitchToTab(AppTab.Today);
         private void NavQibla_Click(object sender, RoutedEventArgs e) => SwitchToTab(AppTab.Qibla);
         private void NavMonthly_Click(object sender, RoutedEventArgs e) => SwitchToTab(AppTab.Monthly);
+        private void NavAdhkar_Click(object sender, RoutedEventArgs e) => SwitchToTab(AppTab.Adhkar);
         private void NavSettings_Click(object sender, RoutedEventArgs e) => SwitchToTab(AppTab.Settings);
 
         private void SwitchToTab(AppTab tab)
@@ -311,6 +314,7 @@ public partial class MainWindow : Window
             DashboardPanel.Visibility = tab == AppTab.Today ? Visibility.Visible : Visibility.Collapsed;
             QiblaPanel.Visibility = tab == AppTab.Qibla ? Visibility.Visible : Visibility.Collapsed;
             MonthlyPanel.Visibility = tab == AppTab.Monthly ? Visibility.Visible : Visibility.Collapsed;
+            AdhkarPanel.Visibility = tab == AppTab.Adhkar ? Visibility.Visible : Visibility.Collapsed;
             SettingsPanel.Visibility = tab == AppTab.Settings ? Visibility.Visible : Visibility.Collapsed;
 
             UpdateNavButtonsVisuals();
@@ -330,6 +334,11 @@ public partial class MainWindow : Window
                 StopCompassSensor();
                 UpdateMonthlyTimetableUI();
             }
+            else if (tab == AppTab.Adhkar)
+            {
+                StopCompassSensor();
+                UpdateAdhkarUI();
+            }
             else if (tab == AppTab.Settings)
             {
                 StopCompassSensor();
@@ -342,7 +351,55 @@ public partial class MainWindow : Window
             SetNavButtonStyle(navBtnToday, _currentTab == AppTab.Today);
             SetNavButtonStyle(navBtnQibla, _currentTab == AppTab.Qibla);
             SetNavButtonStyle(navBtnMonthly, _currentTab == AppTab.Monthly);
+            SetNavButtonStyle(navBtnAdhkar, _currentTab == AppTab.Adhkar);
             SetNavButtonStyle(navBtnSettings, _currentTab == AppTab.Settings);
+        }
+
+        private void UpdateAdhkarUI()
+        {
+            icAdhkar.ItemsSource = AdhkarService.GetEntries(_currentAdhkarCategory, _settings.Language);
+            UpdateAdhkarCategoryButtons();
+            scrollAdhkar.ScrollToHome();
+        }
+
+        private void UpdateAdhkarCategoryButtons()
+        {
+            SetNavButtonStyle(btnAdhkarMorning, _currentAdhkarCategory == AdhkarCategory.Morning);
+            SetNavButtonStyle(btnAdhkarAfterSalah, _currentAdhkarCategory == AdhkarCategory.AfterSalah);
+            SetNavButtonStyle(btnAdhkarSleep, _currentAdhkarCategory == AdhkarCategory.BeforeSleep);
+        }
+
+        private void BtnAdhkarCategory_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is string tag &&
+                Enum.TryParse<AdhkarCategory>(tag, out var category))
+            {
+                _currentAdhkarCategory = category;
+                UpdateAdhkarUI();
+            }
+        }
+
+        private void BtnCopyDhikr_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (sender is Button btn && btn.Tag is string text && !string.IsNullOrEmpty(text))
+                {
+                    Clipboard.SetText(text);
+                    txtAdhkarCopyFeedback.Visibility = Visibility.Visible;
+                    var hideTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.8) };
+                    hideTimer.Tick += (_, _) =>
+                    {
+                        hideTimer.Stop();
+                        txtAdhkarCopyFeedback.Visibility = Visibility.Collapsed;
+                    };
+                    hideTimer.Start();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[MainWindow] Copy dhikr failed: {ex.Message}");
+            }
         }
 
         private static void SetNavButtonStyle(Button btn, bool isActive)
