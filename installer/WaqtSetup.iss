@@ -1,7 +1,7 @@
 ; Waqt — Windows 10/11 Installer Script (Inno Setup 6)
 
 #ifndef AppVersion
-  #define AppVersion "1.2.1"
+  #define AppVersion "1.2.2"
 #endif
 
 #ifndef PublishDir

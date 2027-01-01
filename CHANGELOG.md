@@ -4,6 +4,13 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.2.2] — 2027-01-01
+
+### 🎨 Visual & Assets
+- **Custom Prayer Time Icons**: Replaced the 6 vector icons in the Today timetable (`Fajr`, `Sunrise`, `Dhuhr`, `Asr`, `Maghrib`, `Isha`) with a cohesive set of custom high-resolution RGBA PNG icons (`Resources/Icons/*.png`, trimmed and downsampled from `2000×2000` to `256×256` with `HighQualityBicubic` scaling), rendered at `20×20` with distinct colors across both **Dark** and **Light** themes.
+
+---
+
 ## [1.2.1] — 2027-01-01
 
 ### 🐛 Bug Fixes
