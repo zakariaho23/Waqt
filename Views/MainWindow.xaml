@@ -153,16 +153,10 @@
         <!-- Outer Elevated Window Shell with Drop Shadow -->
         <Border x:Name="MainContainer"
                 Background="{DynamicResource WindowCanvasBrush}"
+                BorderBrush="{DynamicResource ShellBorderBrush}"
                 BorderThickness="1"
                 CornerRadius="16"
                 Margin="8">
-            <Border.BorderBrush>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Color="{DynamicResource CardBorderBrush}" Offset="0" />
-                    <GradientStop Color="{DynamicResource HairlineBorderBrush}" Offset="0.3" />
-                    <GradientStop Color="#151C28" Offset="1" />
-                </LinearGradientBrush>
-            </Border.BorderBrush>
             <Border.Effect>
                 <DropShadowEffect BlurRadius="28" ShadowDepth="4" Direction="270" Color="#000000" Opacity="{DynamicResource ShellShadowOpacity}" />
             </Border.Effect>
