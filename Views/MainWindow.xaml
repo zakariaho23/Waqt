@@ -387,14 +387,15 @@
                                     <Border x:Name="RowFajr" Style="{StaticResource PrayerRowCardStyle}">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="22" />
+                                                <ColumnDefinition Width="24" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="{DynamicResource AccentCyanBrush}"
-                                                  Data="M5,16H19A1,1 0 0,0 20,15A1,1 0 0,0 19,14H5A1,1 0 0,0 4,15A1,1 0 0,0 5,16M12,4A5,5 0 0,0 7,9H17A5,5 0 0,0 12,4M1,18H23V20H1V18Z" />
+                                            <Image Grid.Column="0" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True"
+                                                   Source="pack://application:,,,/Resources/Icons/fajr.png" />
                                             <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Fajr}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
                                             <Border x:Name="TagFajr" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
                                                 <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
@@ -410,14 +411,15 @@
                                     <Border x:Name="RowSunrise" Style="{StaticResource PrayerRowCardStyle}">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="22" />
+                                                <ColumnDefinition Width="24" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#F59E0B"
-                                                  Data="M5,16H19A1,1 0 0,0 20,15A1,1 0 0,0 19,14H5A1,1 0 0,0 4,15A1,1 0 0,0 5,16M12,4L10.5,7H13.5L12,4M1,18H23V20H1V18M12,7A5,5 0 0,0 7,12H17A5,5 0 0,0 12,7Z" />
+                                            <Image Grid.Column="0" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True"
+                                                   Source="pack://application:,,,/Resources/Icons/sunrise.png" />
                                             <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Sunrise}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
                                             <Border x:Name="TagSunrise" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
                                                 <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
@@ -433,14 +435,15 @@
                                     <Border x:Name="RowDhuhr" Style="{StaticResource PrayerRowCardStyle}">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="22" />
+                                                <ColumnDefinition Width="24" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#38BDF8"
-                                                  Data="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,16.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17Z" />
+                                            <Image Grid.Column="0" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True"
+                                                   Source="pack://application:,,,/Resources/Icons/dhuhr.png" />
                                             <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Dhuhr}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
                                             <Border x:Name="TagDhuhr" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
                                                 <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
@@ -456,14 +459,15 @@
                                     <Border x:Name="RowAsr" Style="{StaticResource PrayerRowCardStyle}">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="22" />
+                                                <ColumnDefinition Width="24" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#60A5FA"
-                                                  Data="M12,18C11.11,18 10.26,17.8 9.5,17.45L11.56,12H12A3,3 0 0,0 15,9A3,3 0 0,0 12,6A3,3 0 0,0 9,9C9,9.35 9.06,9.69 9.17,10L7.13,15.42C6.42,14.44 6,13.27 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,15.31L23.5,17.32L22,19.92L18.5,17.91L20,15.31M15.31,20L17.32,23.5L14.72,25L12.71,21.5L15.31,20Z" />
+                                            <Image Grid.Column="0" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True"
+                                                   Source="pack://application:,,,/Resources/Icons/asr.png" />
                                             <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Asr}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
                                             <Border x:Name="TagAsr" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
                                                 <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
@@ -479,14 +483,15 @@
                                     <Border x:Name="RowMaghrib" Style="{StaticResource PrayerRowCardStyle}">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="22" />
+                                                <ColumnDefinition Width="24" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#F97316"
-                                                  Data="M5,16H19A1,1 0 0,0 20,15A1,1 0 0,0 19,14H5A1,1 0 0,0 4,15A1,1 0 0,0 5,16M12,8A5,5 0 0,0 7,13H17A5,5 0 0,0 12,8M12,4L9,7H15L12,4M1,18H23V20H1V18Z" />
+                                            <Image Grid.Column="0" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True"
+                                                   Source="pack://application:,,,/Resources/Icons/maghrib.png" />
                                             <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Maghrib}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
                                             <Border x:Name="TagMaghrib" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
                                                 <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
@@ -502,14 +507,15 @@
                                     <Border x:Name="RowIsha" Style="{StaticResource PrayerRowCardStyle}">
                                         <Grid VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="22" />
+                                                <ColumnDefinition Width="24" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="65" />
                                                 <ColumnDefinition Width="26" />
                                             </Grid.ColumnDefinitions>
-                                            <Path Grid.Column="0" Width="13" Height="13" Stretch="Uniform" Fill="#818CF8"
-                                                  Data="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C18.63,20.03 16.1,21.5 13.2,21.5C8.78,21.5 5.2,17.92 5.2,13.5C5.2,10.6 6.67,8.07 8.9,6.54C9.65,6.01 10.83,6.9 10.75,7.73C10.59,9.45 11.14,11.23 12.33,12.5C13.84,14.11 16.12,14.94 18.06,14.68C18.36,14.64 18.66,15.28 18.97,15.95Z" />
+                                            <Image Grid.Column="0" Width="20" Height="20" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" UseLayoutRounding="True"
+                                                   Source="pack://application:,,,/Resources/Icons/isha.png" />
                                             <TextBlock Grid.Column="1" Text="{DynamicResource Loc_Prayer_Isha}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="6,0,0,0" />
                                             <Border x:Name="TagIsha" Grid.Column="2" Visibility="Collapsed" Background="{DynamicResource AccentCyanBrush}" CornerRadius="3" Padding="4,1" Margin="0,0,6,0">
                                                 <TextBlock Text="{DynamicResource Loc_Dash_NextBadge}" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource WindowCanvasBrush}" />
