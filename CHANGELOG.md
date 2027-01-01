@@ -4,6 +4,13 @@ All notable changes to **Waqt** are documented in this file.
 
 ---
 
+## [1.2.1] — 2027-01-01
+
+### 🐛 Bug Fixes
+- **Startup Render Crash (`UCEERR_MISSINGENDCOMMAND`)**: Fixed `MainContainer.BorderBrush` in `Views/MainWindow.xaml` where two `<GradientStop Color="...">` entries referenced `SolidColorBrush` dynamic resources instead of `Color` values. Replaced with `BorderBrush="{DynamicResource ShellBorderBrush}"` so Light, Dark, and System themes render cleanly without corrupting the WPF render channel.
+
+---
+
 ## [1.2.0] — 2027-01-01
 
 ### ✨ New Features
